@@ -29,12 +29,15 @@ final class PlaceResponse implements ResponseContract
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
-        public readonly PlaceResult $result,
+        public readonly mixed $message,
+        /**
+         * @var PlaceResult
+         */
+        public readonly mixed $result,
     ) {}
 
     /**
@@ -43,9 +46,9 @@ final class PlaceResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            result: PlaceResult::from(($attributes['result'] ?? throw self::missing('result'))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            result: self::object($attributes['result'] ?? null, PlaceResult::from(...)),
         );
     }
 
@@ -54,7 +57,7 @@ final class PlaceResponse implements ResponseContract
         return [
             'code' => $this->code,
             'message' => $this->message,
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
         ];
     }
 }

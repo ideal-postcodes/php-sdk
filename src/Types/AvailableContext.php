@@ -26,24 +26,34 @@ final class AvailableContext implements ResponseContract
     private function __construct(
         /**
          * 3 letter ISO code
+         *
+         * @var string
          */
-        public readonly string $iso3,
+        public readonly mixed $iso3,
         /**
          * 2 letter ISO code
+         *
+         * @var string
          */
-        public readonly string $iso2,
+        public readonly mixed $iso2,
         /**
          * Country descriptor to show in Address Finder
+         *
+         * @var string
          */
-        public readonly string $description,
+        public readonly mixed $description,
         /**
          * Emoji text icon
+         *
+         * @var string
          */
-        public readonly string $emoji,
+        public readonly mixed $emoji,
         /**
          * Indicates availability of reverse geolocation search
+         *
+         * @var bool
          */
-        public readonly bool $rgeo,
+        public readonly mixed $rgeo,
     ) {}
 
     /**
@@ -52,11 +62,11 @@ final class AvailableContext implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            iso3: $attributes['iso_3'] ?? throw self::missing('iso_3'),
-            iso2: $attributes['iso_2'] ?? throw self::missing('iso_2'),
-            description: $attributes['description'] ?? throw self::missing('description'),
-            emoji: $attributes['emoji'] ?? throw self::missing('emoji'),
-            rgeo: $attributes['rgeo'] ?? throw self::missing('rgeo'),
+            iso3: self::string($attributes['iso_3'] ?? null),
+            iso2: self::string($attributes['iso_2'] ?? null),
+            description: self::string($attributes['description'] ?? null),
+            emoji: self::string($attributes['emoji'] ?? null),
+            rgeo: $attributes['rgeo'] ?? null,
         );
     }
 

@@ -30,286 +30,398 @@ final class EcadAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'ecad'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'IRL'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'IE'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Ireland'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'ga'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * Address Line 1
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Address Line 2
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Address Line 3
+         *
+         * @var string
          */
-        public readonly string $line3,
+        public readonly mixed $line3,
         /**
          * Address Line 4
+         *
+         * @var string
          */
-        public readonly string $line4,
+        public readonly mixed $line4,
         /**
          * Address Line 5
+         *
+         * @var string
          */
-        public readonly string $line5,
+        public readonly mixed $line5,
         /**
          * Address Line 6
+         *
+         * @var string
          */
-        public readonly string $line6,
+        public readonly mixed $line6,
         /**
          * Address Line 7
+         *
+         * @var string
          */
-        public readonly string $line7,
+        public readonly mixed $line7,
         /**
          * Address Line 8
+         *
+         * @var string
          */
-        public readonly string $line8,
+        public readonly mixed $line8,
         /**
          * Address Line 9
+         *
+         * @var string
          */
-        public readonly string $line9,
+        public readonly mixed $line9,
         /**
          * The department or division within an organisation, e.g. `Accounts Department`. If the department element exists, then the organisation must also exist.
+         *
+         * @var string
          */
-        public readonly string $department,
+        public readonly mixed $department,
         /**
          * Organisation name, e.g. `Oak Tree Limited`.
+         *
+         * @var string
          */
-        public readonly string $organisation,
+        public readonly mixed $organisation,
         /**
          * The sub-building refers to an apartment, flat or unit within a building, e.g. `Flat 1`.
+         *
+         * @var string
          */
-        public readonly string $subBuildingName,
+        public readonly mixed $subBuildingName,
         /**
          * The name given to the building, e.g. `Rose Cottage`. Prepended by sub building, if any, when the sub building does not appear on a line to itself. The building name is omitted if it is the same as either the Organisation or Building Group.
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * A number associated with the whole building. The building number may have a numeric and an alphanumeric component, which are concatenated e.g. 2A, or alternatively will have a simple building number or a complex building number. The building number always relates to the whole building and not a sub-unit within it. A complex building number may be one of the following: - Dual. Two numbers separated by '/' e.g. 63/64 = 63, 64 - Sequence. An odd or even sequence of numbers with lower and upper bound separated by an underscore '_' e.g. `1_5` = 1,3,5 and `2_6` = 2,4,6 - Range. A range of consecutive numbers with lower and upper bound separated by a dash '-' e.g. `63-66` = 63, 64, 65, 66 The building number never appears on a line by itself and can prepend Building Group, Primary Thoroughfare or Primary Locality.
+         *
+         * @var string
          */
-        public readonly string $buildingNumber,
+        public readonly mixed $buildingNumber,
         /**
          * A building group is a collection of buildings with a collective name, located on or near the same thoroughfare, e.g. `Marrian Terrace`.
+         *
+         * @var string
          */
-        public readonly string $buildingGroup,
+        public readonly mixed $buildingGroup,
         /**
          * The name of the thoroughfare on which premises are located, e.g. `Griffith Road`. It may appear on a line by itself or be appended to either a sub building or building number.
+         *
+         * @var string
          */
-        public readonly string $primaryThoroughfare,
+        public readonly mixed $primaryThoroughfare,
         /**
          * It is never present without a primary thoroughfare. The primary thoroughfare is dependent on the secondary thoroughfare and appears before the secondary thoroughfare in any address.
+         *
+         * @var string
          */
-        public readonly string $secondaryThoroughfare,
+        public readonly mixed $secondaryThoroughfare,
         /**
          * First locality elements which can refer to areas, districts, industrial estates, towns, etc.
+         *
+         * @var string
          */
-        public readonly string $primaryLocality,
+        public readonly mixed $primaryLocality,
         /**
          * Never present without a primary locality. The secondary locality has a wider geographic scope than the primary locality.
+         *
+         * @var string
          */
-        public readonly string $secondaryLocality,
+        public readonly mixed $secondaryLocality,
         /**
          * Also known as the Post Town.
+         *
+         * @var string
          */
-        public readonly string $tertiaryLocality,
+        public readonly mixed $tertiaryLocality,
         /**
          * One of the 26 Counties in the Republic of Ireland. These counties are sub-national divisions used for the purposes of administrative, geographical and political demarcation. Post County is the County associated with the Post Town, not the geographic county in which the building is located. The Post County is normally used as part of the Postal Address with some exceptions e.g. Dublin Postal Districts where the Post County is not used and some Post Towns (e.g. Tipperary, Kildare, etc.) that have the same name as the Post County.
+         *
+         * @var string
          */
-        public readonly string $postCounty,
+        public readonly mixed $postCounty,
         /**
          * The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
+         *
+         * @var string
          */
-        public readonly string $eircode,
+        public readonly mixed $eircode,
         /**
          * The address reference is the An Post GeoDirectory address reference identifier used by the Universal Service Provider.
+         *
+         * @var string
          */
-        public readonly string $addressReference,
+        public readonly mixed $addressReference,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * Unique ECAD identifier for the postal address. Up to 10 digits.
+         *
+         * @var string|null
          */
-        public readonly ?string $ecadId,
+        public readonly mixed $ecadId,
         /**
          * GeoDirectory identifier for the organisation. Empty string if the address has no organisation.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationId,
+        public readonly mixed $organisationId,
         /**
          * GeoDirectory identifier for the address point.
+         *
+         * @var string|null
          */
-        public readonly ?string $addressPointId,
+        public readonly mixed $addressPointId,
         /**
          * GeoDirectory identifier for the building.
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingId,
+        public readonly mixed $buildingId,
         /**
          * GeoDirectory identifier for the building group. Empty string if the address has no building group.
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingGroupId,
+        public readonly mixed $buildingGroupId,
         /**
          * GeoDirectory identifier for the primary thoroughfare.
+         *
+         * @var string|null
          */
-        public readonly ?string $primaryThoroughfareId,
+        public readonly mixed $primaryThoroughfareId,
         /**
          * GeoDirectory identifier for the secondary thoroughfare. Empty string if the address has no secondary thoroughfare.
+         *
+         * @var string|null
          */
-        public readonly ?string $secondaryThoroughfareId,
+        public readonly mixed $secondaryThoroughfareId,
         /**
          * GeoDirectory identifier for the primary locality. Empty string if the address has no primary locality.
+         *
+         * @var string|null
          */
-        public readonly ?string $primaryLocalityId,
+        public readonly mixed $primaryLocalityId,
         /**
          * GeoDirectory identifier for the secondary locality. Empty string if the address has no secondary locality.
+         *
+         * @var string|null
          */
-        public readonly ?string $secondaryLocalityId,
+        public readonly mixed $secondaryLocalityId,
         /**
          * The name of the post town associated with the premises for postal delivery purposes. Returned in the language given by `language`, and mirrors `tertiary_locality` for this dataset.
+         *
+         * @var string|null
          */
-        public readonly ?string $postTown,
+        public readonly mixed $postTown,
         /**
          * GeoDirectory identifier for the post town.
+         *
+         * @var string|null
          */
-        public readonly ?string $postTownId,
+        public readonly mixed $postTownId,
         /**
          * GeoDirectory identifier for the post county. Empty string if the address has no post county.
+         *
+         * @var string|null
          */
-        public readonly ?string $postCountyId,
+        public readonly mixed $postCountyId,
         /**
          * NUA means "non-unique address".
+         *
+         * @var bool|null
          */
-        public readonly ?bool $nua,
+        public readonly mixed $nua,
         /**
          * Gaeltacht refers to a district where the Irish government recognises that the Irish language is the predominant language.
+         *
+         * @var bool|null
          */
-        public readonly ?bool $gaeltacht,
+        public readonly mixed $gaeltacht,
         /**
          * Addresses points can assume one of the following values:
+         *
+         * @var string|null
          */
-        public readonly ?string $addressType,
+        public readonly mixed $addressType,
         /**
          * The building type can assume one of the following values:
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingAddressType,
+        public readonly mixed $buildingAddressType,
         /**
          * The building group type can be:
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingGroupAddressType,
+        public readonly mixed $buildingGroupAddressType,
         /**
          * The locality type can be: - Rural Locality. This is generally a townland. - Industrial Estate. Industrial Estate, Industrial Park, Business Campus, etc. - Shopping District. Shopping Centre. - Housing Estate. Residential Housing Estate. - Village. Based on Census 2011 population < 1,500. - Town. Based on Census 2011 population > 1,500. - Urban Area. Wholly within a village/town/city e.g. Rathmines. - Suburban Locality. This is an area that is both rural and urban, as it is both a townland, and also an area name applied to houses in a town, as the town has extended partially into the townland.
+         *
+         * @var string|null
          */
-        public readonly ?string $primaryLocalityAddressType,
+        public readonly mixed $primaryLocalityAddressType,
         /**
          * The locality type can be: - Rural Locality. This is generally a townland. - Industrial Estate. Industrial Estate, Industrial Park, Business Campus, etc. - Shopping District. Shopping Centre. - Housing Estate. Residential Housing Estate. - Village. Based on Census 2011 population < 1,500. - Town. Based on Census 2011 population > 1,500. - Urban Area. Wholly within a village/town/city e.g. Rathmines. - Suburban Locality. This is an area that is both rural and urban, as it is both a townland, and also an area name applied to houses in a town, as the town has extended partially into the townland.
+         *
+         * @var string|null
          */
-        public readonly ?string $secondaryLocalityAddressType,
+        public readonly mixed $secondaryLocalityAddressType,
         /**
          * Describes the type of building, e.g. detached, semi-detached, bungalow.
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingType,
+        public readonly mixed $buildingType,
         /**
          * A Yes/No field, indicating whether or not the building is a holiday home. Empty string if unknown.
          *
          * @var 'Y'|'N'|''|null
          */
-        public readonly ?string $holidayHome,
+        public readonly mixed $holidayHome,
         /**
          * A Yes/No field, indicating whether or not the building is under construction. Empty string if unknown.
          *
          * @var 'Y'|'N'|''|null
          */
-        public readonly ?string $underConstruction,
+        public readonly mixed $underConstruction,
         /**
          * Can be one of:
          *
          * @var 'R'|'C'|'B'|'U'|''|null
          */
-        public readonly ?string $buildingUse,
+        public readonly mixed $buildingUse,
         /**
          * A Yes/No field, indicating whether the building is vacant. Empty string if unknown.
          *
          * @var 'Y'|'N'|''|null
          */
-        public readonly ?string $vacant,
+        public readonly mixed $vacant,
         /**
          * A Yes/No field, indicating whether the organisation is vacant. Empty string if unknown or the address has no organisation.
          *
          * @var 'Y'|'N'|''|null
          */
-        public readonly ?string $orgVacant,
+        public readonly mixed $orgVacant,
         /**
          * The NACE Code for the Category.
+         *
+         * @var string|null
          */
-        public readonly ?string $naceCode,
+        public readonly mixed $naceCode,
         /**
          * Name of the NACE Category
+         *
+         * @var string|null
          */
-        public readonly ?string $naceCategory,
+        public readonly mixed $naceCategory,
         /**
          * Name of local authority
+         *
+         * @var string|null
          */
-        public readonly ?string $localAuthority,
+        public readonly mixed $localAuthority,
         /**
          * Unique Identifier for the Electoral Division, from the 2017 data.
+         *
+         * @var string|null
          */
-        public readonly ?string $dedId,
+        public readonly mixed $dedId,
         /**
          * Unique Identifier for the Small Area, from the 2017 data.
+         *
+         * @var string|null
          */
-        public readonly ?string $smallAreaId,
+        public readonly mixed $smallAreaId,
         /**
          * Unique Identifier for the townland, from the 2017 data.
+         *
+         * @var string|null
          */
-        public readonly ?string $townlandId,
+        public readonly mixed $townlandId,
         /**
          * Unique Identifier for the Gaeltacht area, from the 2017 data. There are 7 Gaeltacht areas. Empty string if the address is not in a Gaeltacht.
+         *
+         * @var string|null
          */
-        public readonly ?string $gaeltachtId,
+        public readonly mixed $gaeltachtId,
         /**
          * An Post sorting information.
+         *
+         * @var string|null
          */
-        public readonly ?string $postaimPresort61,
+        public readonly mixed $postaimPresort61,
         /**
          * An Post sorting information.
+         *
+         * @var string|null
          */
-        public readonly ?string $postaimPresort152,
+        public readonly mixed $postaimPresort152,
         /**
          * An Post publicity post zone information.
+         *
+         * @var string|null
          */
-        public readonly ?string $publicityPostZone,
+        public readonly mixed $publicityPostZone,
     ) {}
 
     /**
@@ -318,72 +430,72 @@ final class EcadAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            line3: $attributes['line_3'] ?? throw self::missing('line_3'),
-            line4: $attributes['line_4'] ?? throw self::missing('line_4'),
-            line5: $attributes['line_5'] ?? throw self::missing('line_5'),
-            line6: $attributes['line_6'] ?? throw self::missing('line_6'),
-            line7: $attributes['line_7'] ?? throw self::missing('line_7'),
-            line8: $attributes['line_8'] ?? throw self::missing('line_8'),
-            line9: $attributes['line_9'] ?? throw self::missing('line_9'),
-            department: $attributes['department'] ?? throw self::missing('department'),
-            organisation: $attributes['organisation'] ?? throw self::missing('organisation'),
-            subBuildingName: $attributes['sub_building_name'] ?? throw self::missing('sub_building_name'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            buildingNumber: $attributes['building_number'] ?? throw self::missing('building_number'),
-            buildingGroup: $attributes['building_group'] ?? throw self::missing('building_group'),
-            primaryThoroughfare: $attributes['primary_thoroughfare'] ?? throw self::missing('primary_thoroughfare'),
-            secondaryThoroughfare: $attributes['secondary_thoroughfare'] ?? throw self::missing('secondary_thoroughfare'),
-            primaryLocality: $attributes['primary_locality'] ?? throw self::missing('primary_locality'),
-            secondaryLocality: $attributes['secondary_locality'] ?? throw self::missing('secondary_locality'),
-            tertiaryLocality: $attributes['tertiary_locality'] ?? throw self::missing('tertiary_locality'),
-            postCounty: $attributes['post_county'] ?? throw self::missing('post_county'),
-            eircode: $attributes['eircode'] ?? throw self::missing('eircode'),
-            addressReference: $attributes['address_reference'] ?? throw self::missing('address_reference'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            ecadId: $attributes['ecad_id'] ?? null,
-            organisationId: $attributes['organisation_id'] ?? null,
-            addressPointId: $attributes['address_point_id'] ?? null,
-            buildingId: $attributes['building_id'] ?? null,
-            buildingGroupId: $attributes['building_group_id'] ?? null,
-            primaryThoroughfareId: $attributes['primary_thoroughfare_id'] ?? null,
-            secondaryThoroughfareId: $attributes['secondary_thoroughfare_id'] ?? null,
-            primaryLocalityId: $attributes['primary_locality_id'] ?? null,
-            secondaryLocalityId: $attributes['secondary_locality_id'] ?? null,
-            postTown: $attributes['post_town'] ?? null,
-            postTownId: $attributes['post_town_id'] ?? null,
-            postCountyId: $attributes['post_county_id'] ?? null,
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            country: $attributes['country'] ?? null,
+            language: $attributes['language'] ?? null,
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            line3: self::string($attributes['line_3'] ?? null),
+            line4: self::string($attributes['line_4'] ?? null),
+            line5: self::string($attributes['line_5'] ?? null),
+            line6: self::string($attributes['line_6'] ?? null),
+            line7: self::string($attributes['line_7'] ?? null),
+            line8: self::string($attributes['line_8'] ?? null),
+            line9: self::string($attributes['line_9'] ?? null),
+            department: self::string($attributes['department'] ?? null),
+            organisation: self::string($attributes['organisation'] ?? null),
+            subBuildingName: self::string($attributes['sub_building_name'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            buildingNumber: self::string($attributes['building_number'] ?? null),
+            buildingGroup: self::string($attributes['building_group'] ?? null),
+            primaryThoroughfare: self::string($attributes['primary_thoroughfare'] ?? null),
+            secondaryThoroughfare: self::string($attributes['secondary_thoroughfare'] ?? null),
+            primaryLocality: self::string($attributes['primary_locality'] ?? null),
+            secondaryLocality: self::string($attributes['secondary_locality'] ?? null),
+            tertiaryLocality: self::string($attributes['tertiary_locality'] ?? null),
+            postCounty: self::string($attributes['post_county'] ?? null),
+            eircode: self::string($attributes['eircode'] ?? null),
+            addressReference: self::string($attributes['address_reference'] ?? null),
+            longitude: $attributes['longitude'] ?? null,
+            latitude: $attributes['latitude'] ?? null,
+            ecadId: self::string($attributes['ecad_id'] ?? null),
+            organisationId: self::string($attributes['organisation_id'] ?? null),
+            addressPointId: self::string($attributes['address_point_id'] ?? null),
+            buildingId: self::string($attributes['building_id'] ?? null),
+            buildingGroupId: self::string($attributes['building_group_id'] ?? null),
+            primaryThoroughfareId: self::string($attributes['primary_thoroughfare_id'] ?? null),
+            secondaryThoroughfareId: self::string($attributes['secondary_thoroughfare_id'] ?? null),
+            primaryLocalityId: self::string($attributes['primary_locality_id'] ?? null),
+            secondaryLocalityId: self::string($attributes['secondary_locality_id'] ?? null),
+            postTown: self::string($attributes['post_town'] ?? null),
+            postTownId: self::string($attributes['post_town_id'] ?? null),
+            postCountyId: self::string($attributes['post_county_id'] ?? null),
             nua: $attributes['nua'] ?? null,
             gaeltacht: $attributes['gaeltacht'] ?? null,
-            addressType: $attributes['address_type'] ?? null,
-            buildingAddressType: $attributes['building_address_type'] ?? null,
-            buildingGroupAddressType: $attributes['building_group_address_type'] ?? null,
-            primaryLocalityAddressType: $attributes['primary_locality_address_type'] ?? null,
-            secondaryLocalityAddressType: $attributes['secondary_locality_address_type'] ?? null,
-            buildingType: $attributes['building_type'] ?? null,
+            addressType: self::string($attributes['address_type'] ?? null),
+            buildingAddressType: self::string($attributes['building_address_type'] ?? null),
+            buildingGroupAddressType: self::string($attributes['building_group_address_type'] ?? null),
+            primaryLocalityAddressType: self::string($attributes['primary_locality_address_type'] ?? null),
+            secondaryLocalityAddressType: self::string($attributes['secondary_locality_address_type'] ?? null),
+            buildingType: self::string($attributes['building_type'] ?? null),
             holidayHome: $attributes['holiday_home'] ?? null,
             underConstruction: $attributes['under_construction'] ?? null,
             buildingUse: $attributes['building_use'] ?? null,
             vacant: $attributes['vacant'] ?? null,
             orgVacant: $attributes['org_vacant'] ?? null,
-            naceCode: $attributes['nace_code'] ?? null,
-            naceCategory: $attributes['nace_category'] ?? null,
-            localAuthority: $attributes['local_authority'] ?? null,
-            dedId: $attributes['ded_id'] ?? null,
-            smallAreaId: $attributes['small_area_id'] ?? null,
-            townlandId: $attributes['townland_id'] ?? null,
-            gaeltachtId: $attributes['gaeltacht_id'] ?? null,
-            postaimPresort61: $attributes['postaim_presort_61'] ?? null,
-            postaimPresort152: $attributes['postaim_presort_152'] ?? null,
-            publicityPostZone: $attributes['publicity_post_zone'] ?? null,
+            naceCode: self::string($attributes['nace_code'] ?? null),
+            naceCategory: self::string($attributes['nace_category'] ?? null),
+            localAuthority: self::string($attributes['local_authority'] ?? null),
+            dedId: self::string($attributes['ded_id'] ?? null),
+            smallAreaId: self::string($attributes['small_area_id'] ?? null),
+            townlandId: self::string($attributes['townland_id'] ?? null),
+            gaeltachtId: self::string($attributes['gaeltacht_id'] ?? null),
+            postaimPresort61: self::string($attributes['postaim_presort_61'] ?? null),
+            postaimPresort152: self::string($attributes['postaim_presort_152'] ?? null),
+            publicityPostZone: self::string($attributes['publicity_post_zone'] ?? null),
         );
     }
 

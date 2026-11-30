@@ -24,8 +24,14 @@ final class KeyUsageDay implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly string $date,
-        public readonly int $count,
+        /**
+         * @var string
+         */
+        public readonly mixed $date,
+        /**
+         * @var int
+         */
+        public readonly mixed $count,
     ) {}
 
     /**
@@ -34,8 +40,8 @@ final class KeyUsageDay implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            date: $attributes['date'] ?? throw self::missing('date'),
-            count: $attributes['count'] ?? throw self::missing('count'),
+            date: self::string($attributes['date'] ?? null),
+            count: self::int($attributes['count'] ?? null),
         );
     }
 

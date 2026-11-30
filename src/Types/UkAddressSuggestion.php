@@ -33,24 +33,34 @@ final class UkAddressSuggestion implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Address suggestion for a given query.
+         *
+         * @var string
          */
-        public readonly string $suggestion,
+        public readonly mixed $suggestion,
         /**
          * UDPRN stands for 'Unique Delivery Point Reference Number'. Royal Mail assigns a unique UDPRN code for each premise on PAF. Simple, unique reference number for each Delivery Point. Unlikely to be reused when an address expires.
+         *
+         * @var int
          */
-        public readonly int $udprn,
+        public readonly mixed $udprn,
         /**
          * Optionally returned field, representing the UMPRN of a Multiple Residence household
+         *
+         * @var int|null
          */
-        public readonly ?int $umprn,
+        public readonly mixed $umprn,
         /**
          * URLs
+         *
+         * @var UkAddressSuggestionUrls
          */
-        public readonly UkAddressSuggestionUrls $urls,
+        public readonly mixed $urls,
     ) {}
 
     /**
@@ -59,11 +69,11 @@ final class UkAddressSuggestion implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            suggestion: $attributes['suggestion'] ?? throw self::missing('suggestion'),
-            udprn: $attributes['udprn'] ?? throw self::missing('udprn'),
-            umprn: $attributes['umprn'] ?? null,
-            urls: UkAddressSuggestionUrls::from(($attributes['urls'] ?? throw self::missing('urls'))),
+            id: self::string($attributes['id'] ?? null),
+            suggestion: self::string($attributes['suggestion'] ?? null),
+            udprn: self::int($attributes['udprn'] ?? null),
+            umprn: self::int($attributes['umprn'] ?? null),
+            urls: self::object($attributes['urls'] ?? null, UkAddressSuggestionUrls::from(...)),
         );
     }
 
@@ -73,7 +83,7 @@ final class UkAddressSuggestion implements ResponseContract
             'id' => $this->id,
             'suggestion' => $this->suggestion,
             'udprn' => $this->udprn,
-            'urls' => $this->urls->toArray(),
+            'urls' => self::export($this->urls),
         ];
 
         if ($this->umprn !== null) {

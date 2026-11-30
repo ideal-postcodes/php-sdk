@@ -26,12 +26,16 @@ final class ApiKeyMonthlyLimit implements ResponseContract
     private function __construct(
         /**
          * `number` or `null`. The monthly lookup limit currently set on your key. `null` means the limit is currently disabled.
+         *
+         * @var int|null
          */
-        public readonly ?int $limit,
+        public readonly mixed $limit,
         /**
          * Number of lookups performed this month which count towards your monthly limit.
+         *
+         * @var int
          */
-        public readonly int $consumed,
+        public readonly mixed $consumed,
     ) {}
 
     /**
@@ -40,8 +44,8 @@ final class ApiKeyMonthlyLimit implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            limit: $attributes['limit'] ?? null,
-            consumed: $attributes['consumed'] ?? throw self::missing('consumed'),
+            limit: self::int($attributes['limit'] ?? null),
+            consumed: self::int($attributes['consumed'] ?? null),
         );
     }
 

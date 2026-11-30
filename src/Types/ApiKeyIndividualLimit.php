@@ -26,8 +26,10 @@ final class ApiKeyIndividualLimit implements ResponseContract
     private function __construct(
         /**
          * `number` or `null` Limit set on the number of lookups that can be performed from a single IP address. `null` means the limit is currently disabled.
+         *
+         * @var int|null
          */
-        public readonly ?int $limit,
+        public readonly mixed $limit,
     ) {}
 
     /**
@@ -36,7 +38,7 @@ final class ApiKeyIndividualLimit implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            limit: $attributes['limit'] ?? null,
+            limit: self::int($attributes['limit'] ?? null),
         );
     }
 

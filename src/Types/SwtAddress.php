@@ -32,188 +32,266 @@ final class SwtAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'swt'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Switzerland'|'Liechtenstein'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'CHE'|'LIE'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'CH'|'LI'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'de'|'fr'|'it'|'rm'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * Canton name, in the language of the address (e.g. `"Basel-Stadt"`, `"Grigioni"`, `"Grischun"`). For Liechtenstein addresses this is the district.
+         *
+         * @var string
          */
-        public readonly string $canton,
+        public readonly mixed $canton,
         /**
          * House number. Same value as `adr_number`.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * First address line. The building name where present, otherwise the street name and house number.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line. The street name and house number where `line_1` holds a building name.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * Federal building address identifier (Eidgenössischer Gebäudeadressidentifikator).
+         *
+         * @var int
          */
-        public readonly int $adrEgaid,
+        public readonly mixed $adrEgaid,
         /**
          * Federal street identifier (Eidgenössischer Strassenidentifikator). Joins the address to the street directory.
+         *
+         * @var int
          */
-        public readonly int $strEsid,
+        public readonly mixed $strEsid,
         /**
          * Federal building identifier (Eidgenössischer Gebäudeidentifikator).
+         *
+         * @var int
          */
-        public readonly int $bdgEgid,
+        public readonly mixed $bdgEgid,
         /**
          * Entrance identifier within the building.
+         *
+         * @var int
          */
-        public readonly int $adrEdid,
+        public readonly mixed $adrEdid,
         /**
          * Street name label. For French and Italian addresses the leading street type is lowercased (e.g. `"rue de la Gare"`).
+         *
+         * @var string
          */
-        public readonly string $stnLabel,
+        public readonly mixed $stnLabel,
         /**
          * House/address number (e.g. `"12"`, `"12A"`).
+         *
+         * @var string
          */
-        public readonly string $adrNumber,
+        public readonly mixed $adrNumber,
         /**
          * Building category from the Federal Building and Dwelling Register (GWR), e.g. `"residential"`, `"non_residential"`.
+         *
+         * @var string
          */
-        public readonly string $bdgCategory,
+        public readonly mixed $bdgCategory,
         /**
          * Building name.
+         *
+         * @var string
          */
-        public readonly string $bdgName,
+        public readonly mixed $bdgName,
         /**
          * Postal code and locality label (e.g. `"8001 Zürich"`).
+         *
+         * @var string
          */
-        public readonly string $zipLabel,
+        public readonly mixed $zipLabel,
         /**
          * Federal municipality number assigned by the Federal Statistical Office (FSO/BFS).
+         *
+         * @var int
          */
-        public readonly int $comFosnr,
+        public readonly mixed $comFosnr,
         /**
          * Municipality name.
+         *
+         * @var string
          */
-        public readonly string $comName,
+        public readonly mixed $comName,
         /**
          * Canton abbreviation (e.g. `"ZH"`, `"BE"`).
+         *
+         * @var string
          */
-        public readonly string $comCanton,
+        public readonly mixed $comCanton,
         /**
          * Address status from the GWR, e.g. `"real"`, `"projected"`.
+         *
+         * @var string
          */
-        public readonly string $adrStatus,
+        public readonly mixed $adrStatus,
         /**
          * Whether the address is an official address.
+         *
+         * @var bool
          */
-        public readonly bool $adrOfficial,
+        public readonly mixed $adrOfficial,
         /**
          * Date the address record was last modified, formatted `DD.MM.YYYY`.
+         *
+         * @var string
          */
-        public readonly string $adrModified,
+        public readonly mixed $adrModified,
         /**
          * Easting coordinate of the address in the Swiss coordinate system CH1903+/LV95 (EPSG:2056), in metres.
+         *
+         * @var string
          */
-        public readonly string $adrEasting,
+        public readonly mixed $adrEasting,
         /**
          * Northing coordinate of the address in the Swiss coordinate system CH1903+/LV95 (EPSG:2056), in metres.
+         *
+         * @var string
          */
-        public readonly string $adrNorthing,
+        public readonly mixed $adrNorthing,
         /**
          * Street type, e.g. `"Street"`, `"Area"`.
+         *
+         * @var string
          */
-        public readonly string $strType,
+        public readonly mixed $strType,
         /**
          * Street status, e.g. `"real"`, `"projected"`.
+         *
+         * @var string
          */
-        public readonly string $strStatus,
+        public readonly mixed $strStatus,
         /**
          * Whether the street name is official.
+         *
+         * @var bool
          */
-        public readonly bool $strOfficial,
+        public readonly mixed $strOfficial,
         /**
          * Date the street record was last modified, formatted `DD.MM.YYYY`.
+         *
+         * @var string
          */
-        public readonly string $strModified,
+        public readonly mixed $strModified,
         /**
          * Easting coordinate of the street centroid in the Swiss coordinate system CH1903+/LV95 (EPSG:2056), in metres.
+         *
+         * @var string
          */
-        public readonly string $strEasting,
+        public readonly mixed $strEasting,
         /**
          * Northing coordinate of the street centroid in the Swiss coordinate system CH1903+/LV95 (EPSG:2056), in metres.
+         *
+         * @var string
          */
-        public readonly string $strNorthing,
+        public readonly mixed $strNorthing,
         /**
          * Locality name from the Official Directory of Towns and Cities (Amtliches Ortschaftenverzeichnis).
+         *
+         * @var string
          */
-        public readonly string $ortschaftsname,
+        public readonly mixed $ortschaftsname,
         /**
          * 4-digit Swiss postal code, zero padded.
+         *
+         * @var string
          */
-        public readonly string $plz4,
+        public readonly mixed $plz4,
         /**
          * 2-digit supplementary code distinguishing localities that share a 4-digit postal code.
+         *
+         * @var string|null
          */
-        public readonly ?string $zusatzziffer,
+        public readonly mixed $zusatzziffer,
         /**
          * Unique identifier for the postal code record.
+         *
+         * @var int|null
          */
-        public readonly ?int $zipId,
+        public readonly mixed $zipId,
         /**
          * Municipality name (Gemeindename) from the locality directory.
+         *
+         * @var string|null
          */
-        public readonly ?string $gemeindename,
+        public readonly mixed $gemeindename,
         /**
          * Federal municipality number assigned by the Federal Statistical Office (BFS-Nr).
+         *
+         * @var int|null
          */
-        public readonly ?int $bfsNr,
+        public readonly mixed $bfsNr,
         /**
          * Canton abbreviation from the locality directory (e.g. `"ZH"`, `"GE"`).
+         *
+         * @var string
          */
-        public readonly string $kantonskürzel,
+        public readonly mixed $kantonskürzel,
         /**
          * Language of the address, mirroring `language`.
+         *
+         * @var string|null
          */
-        public readonly ?string $sprache,
+        public readonly mixed $sprache,
         /**
          * Date the postal code record became valid, formatted `YYYY-MM-DD`.
+         *
+         * @var string|null
          */
-        public readonly ?string $validity,
+        public readonly mixed $validity,
     ) {}
 
     /**
@@ -222,50 +300,50 @@ final class SwtAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            canton: $attributes['canton'] ?? throw self::missing('canton'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            adrEgaid: $attributes['adr_egaid'] ?? throw self::missing('adr_egaid'),
-            strEsid: $attributes['str_esid'] ?? throw self::missing('str_esid'),
-            bdgEgid: $attributes['bdg_egid'] ?? throw self::missing('bdg_egid'),
-            adrEdid: $attributes['adr_edid'] ?? throw self::missing('adr_edid'),
-            stnLabel: $attributes['stn_label'] ?? throw self::missing('stn_label'),
-            adrNumber: $attributes['adr_number'] ?? throw self::missing('adr_number'),
-            bdgCategory: $attributes['bdg_category'] ?? throw self::missing('bdg_category'),
-            bdgName: $attributes['bdg_name'] ?? throw self::missing('bdg_name'),
-            zipLabel: $attributes['zip_label'] ?? throw self::missing('zip_label'),
-            comFosnr: $attributes['com_fosnr'] ?? throw self::missing('com_fosnr'),
-            comName: $attributes['com_name'] ?? throw self::missing('com_name'),
-            comCanton: $attributes['com_canton'] ?? throw self::missing('com_canton'),
-            adrStatus: $attributes['adr_status'] ?? throw self::missing('adr_status'),
-            adrOfficial: $attributes['adr_official'] ?? throw self::missing('adr_official'),
-            adrModified: $attributes['adr_modified'] ?? throw self::missing('adr_modified'),
-            adrEasting: $attributes['adr_easting'] ?? throw self::missing('adr_easting'),
-            adrNorthing: $attributes['adr_northing'] ?? throw self::missing('adr_northing'),
-            strType: $attributes['str_type'] ?? throw self::missing('str_type'),
-            strStatus: $attributes['str_status'] ?? throw self::missing('str_status'),
-            strOfficial: $attributes['str_official'] ?? throw self::missing('str_official'),
-            strModified: $attributes['str_modified'] ?? throw self::missing('str_modified'),
-            strEasting: $attributes['str_easting'] ?? throw self::missing('str_easting'),
-            strNorthing: $attributes['str_northing'] ?? throw self::missing('str_northing'),
-            ortschaftsname: $attributes['ortschaftsname'] ?? throw self::missing('ortschaftsname'),
-            plz4: $attributes['plz4'] ?? throw self::missing('plz4'),
-            zusatzziffer: $attributes['zusatzziffer'] ?? null,
-            zipId: $attributes['zip_id'] ?? null,
-            gemeindename: $attributes['gemeindename'] ?? null,
-            bfsNr: $attributes['bfs_nr'] ?? null,
-            kantonskürzel: $attributes['kantonskürzel'] ?? throw self::missing('kantonskürzel'),
-            sprache: $attributes['sprache'] ?? null,
-            validity: $attributes['validity'] ?? null,
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            language: $attributes['language'] ?? null,
+            canton: self::string($attributes['canton'] ?? null),
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            adrEgaid: self::int($attributes['adr_egaid'] ?? null),
+            strEsid: self::int($attributes['str_esid'] ?? null),
+            bdgEgid: self::int($attributes['bdg_egid'] ?? null),
+            adrEdid: self::int($attributes['adr_edid'] ?? null),
+            stnLabel: self::string($attributes['stn_label'] ?? null),
+            adrNumber: self::string($attributes['adr_number'] ?? null),
+            bdgCategory: self::string($attributes['bdg_category'] ?? null),
+            bdgName: self::string($attributes['bdg_name'] ?? null),
+            zipLabel: self::string($attributes['zip_label'] ?? null),
+            comFosnr: self::int($attributes['com_fosnr'] ?? null),
+            comName: self::string($attributes['com_name'] ?? null),
+            comCanton: self::string($attributes['com_canton'] ?? null),
+            adrStatus: self::string($attributes['adr_status'] ?? null),
+            adrOfficial: $attributes['adr_official'] ?? null,
+            adrModified: self::string($attributes['adr_modified'] ?? null),
+            adrEasting: self::string($attributes['adr_easting'] ?? null),
+            adrNorthing: self::string($attributes['adr_northing'] ?? null),
+            strType: self::string($attributes['str_type'] ?? null),
+            strStatus: self::string($attributes['str_status'] ?? null),
+            strOfficial: $attributes['str_official'] ?? null,
+            strModified: self::string($attributes['str_modified'] ?? null),
+            strEasting: self::string($attributes['str_easting'] ?? null),
+            strNorthing: self::string($attributes['str_northing'] ?? null),
+            ortschaftsname: self::string($attributes['ortschaftsname'] ?? null),
+            plz4: self::string($attributes['plz4'] ?? null),
+            zusatzziffer: self::string($attributes['zusatzziffer'] ?? null),
+            zipId: self::int($attributes['zip_id'] ?? null),
+            gemeindename: self::string($attributes['gemeindename'] ?? null),
+            bfsNr: self::int($attributes['bfs_nr'] ?? null),
+            kantonskürzel: self::string($attributes['kantonskürzel'] ?? null),
+            sprache: self::string($attributes['sprache'] ?? null),
+            validity: self::string($attributes['validity'] ?? null),
         );
     }
 

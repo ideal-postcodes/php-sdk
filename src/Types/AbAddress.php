@@ -34,178 +34,256 @@ final class AbAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * 3 letter country code (ISO 3166-1)
+         *
+         * @var string
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * Indicates the provenance of an address
          *
          * @var 'ab'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * First Address Line. Often contains premise and thoroughfare information. In the case of a commercial premise, the first line is always the full name of the registered organisation. Never empty.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second Address Line. Often contains thoroughfare and locality information. May be empty
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Third address line. Takes the address elements left after `line_1` and `line_2` are filled; where the address needs more than three lines the remaining elements are joined into `line_3`, comma separated. May be empty.
+         *
+         * @var string
          */
-        public readonly string $line3,
+        public readonly mixed $line3,
         /**
          * A pre-computed string which sensibly combines the building name, sub-building and building number fields into a single, simple premise string. Ideal if you want to pull premise information and thoroughfare information separately instead of using the address lines.
+         *
+         * @var string
          */
-        public readonly string $premise,
+        public readonly mixed $premise,
         /**
          * Unique Property Reference Number (UPRN) assigned by the LLPG Custodian or Ordnance Survey.
+         *
+         * @var string
          */
-        public readonly string $uprn,
+        public readonly mixed $uprn,
         /**
          * Royal Mail's Unique Delivery Point Reference Number (UDPRN). `0` where the record has no matching PAF delivery point.
+         *
+         * @var int
          */
-        public readonly int $udprn,
+        public readonly mixed $udprn,
         /**
          * UPRN of the parent record where a parent-child relationship exists. Empty where the record has no parent.
+         *
+         * @var string
          */
-        public readonly string $parentUprn,
+        public readonly mixed $parentUprn,
         /**
          * Unique Street Reference Number assigned by the Street Name and Numbering Custodian or by Ordnance Survey, depending on the address record.
+         *
+         * @var int
          */
-        public readonly int $usrn,
+        public readonly mixed $usrn,
         /**
          * The Topographic Identifier taken from OS MasterMap Topography Layer. This TOID is assigned to the UPRN by performing a spatial intersection between the two identifiers. It consists of the letters 'osgb' followed by up to sixteen digits. May be empty.
+         *
+         * @var string
          */
-        public readonly string $toid,
+        public readonly mixed $toid,
         /**
          * A code that describes the classification of the address record to a maximum of a secondary level. The first letter is the primary class (e.g. `R` residential, `C` commercial, `L` land), the second the secondary class (e.g. `RD` dwelling).
+         *
+         * @var string
          */
-        public readonly string $classificationCode,
+        public readonly mixed $classificationCode,
         /**
          * A value in metres defining the x location in accordance with the British National Grid.
+         *
+         * @var float
          */
-        public readonly float $eastings,
+        public readonly mixed $eastings,
         /**
          * A value in metres defining the y location in accordance with the British National Grid.
+         *
+         * @var float
          */
-        public readonly float $northings,
+        public readonly mixed $northings,
         /**
          * A value defining the Latitude location in accordance with the ETRS89 coordinate reference system.
+         *
+         * @var float
          */
-        public readonly float $latitude,
+        public readonly mixed $latitude,
         /**
          * A value defining the Longitude location in accordance with the ETRS89 coordinate reference system.
+         *
+         * @var float
          */
-        public readonly float $longitude,
+        public readonly mixed $longitude,
         /**
          * A single attribute containing text concatenation of the address elements separated by a comma.
+         *
+         * @var string
          */
-        public readonly string $singleAddressLine,
+        public readonly mixed $singleAddressLine,
         /**
          * Street / Road name for the address record.
+         *
+         * @var string
          */
-        public readonly string $streetName,
+        public readonly mixed $streetName,
         /**
          * A locality defines an area or geographical identifier within a town, village or hamlet. Locality represents the lower level geographical area. The locality field should be used in conjunction with the town name and street description fields to uniquely identify geographic area where there may be more than one within an administrative area.
+         *
+         * @var string
          */
-        public readonly string $locality,
+        public readonly mixed $locality,
         /**
          * Geographical town name assigned by the Local Authority. Note this can differ from the post town assigned by Royal Mail.
+         *
+         * @var string
          */
-        public readonly string $townName,
+        public readonly mixed $townName,
         /**
          * A two-character code uniquely identifying an individual delivery point within a postcode, assigned by Royal Mail. May be empty.
+         *
+         * @var string
          */
-        public readonly string $deliveryPointSuffix,
+        public readonly mixed $deliveryPointSuffix,
         /**
          * The town or city in which the Royal Mail sorting office servicing this address record is located.
+         *
+         * @var string
          */
-        public readonly string $postTown,
+        public readonly mixed $postTown,
         /**
          * The Office for National Statistics Governmental Statistical Service (GSS) code representing the contributing Local Authority.
+         *
+         * @var string
          */
-        public readonly string $gssCode,
+        public readonly mixed $gssCode,
         /**
          * Representative Point Code describes the accuracy of the coordinate that has been allocated to the UPRN as indicated by the Local Authority and enhanced using large scale OS data.
+         *
+         * @var int
          */
-        public readonly int $rpc,
+        public readonly mixed $rpc,
         /**
          * The latest date on which any of the attributes on this record were last changed.
+         *
+         * @var string
          */
-        public readonly string $lastUpdateDate,
+        public readonly mixed $lastUpdateDate,
         /**
          * Third level of geographic area name to record island names where appropriate. May be empty.
+         *
+         * @var string
          */
-        public readonly string $island,
+        public readonly mixed $island,
         /**
          * The type of change last applied to the record. `I` insert, `U` update, `D` delete.
          *
          * @var 'I'|'U'|'D'
          */
-        public readonly string $changeCode,
+        public readonly mixed $changeCode,
         /**
          * The building name is a description applied to a single address or a group of addresses. May be empty.
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * The building number is a number or range of numbers given to a single address or a group of addresses. May be empty.
+         *
+         * @var string
          */
-        public readonly string $buildingNumber,
+        public readonly mixed $buildingNumber,
         /**
          * The sub-building name and/or number for the address record. May be empty.
+         *
+         * @var string
          */
-        public readonly string $subBuilding,
+        public readonly mixed $subBuilding,
         /**
          * A postcode assigned by Royal Mail for the address record.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Text concatenation of 'PO BOX' and the Post Office Box (PO Box) number or 'BFPO' and the British Forces Post Office number. May be empty.
+         *
+         * @var string
          */
-        public readonly string $poBox,
+        public readonly mixed $poBox,
         /**
          * The organisation name is the business name given, when appropriate, to an address record. May be empty.
+         *
+         * @var string
          */
-        public readonly string $organisation,
+        public readonly mixed $organisation,
         /**
          * Full country names (ISO 3166)
+         *
+         * @var string
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * Since postal, administrative or traditional counties may not apply to some addresses, the county field is designed to return whatever county data is available. Normally, the postal county is returned. If this is not present, the county field will fall back to the administrative county. If the administrative county is also not present, the county field will fall back to the traditional county. May be empty in cases where no administrative, postal or traditional county present.
+         *
+         * @var string
          */
-        public readonly string $county,
+        public readonly mixed $county,
         /**
          * The current district/unitary authority to which the postcode has been assigned.
+         *
+         * @var string
          */
-        public readonly string $district,
+        public readonly mixed $district,
         /**
          * The current administrative/electoral area to which the postcode has been assigned. May be empty for a small number of addresses.
+         *
+         * @var string
          */
-        public readonly string $ward,
+        public readonly mixed $ward,
         /**
          * Traditional counties are provided by the Association of British Counties. It is historical data, and can date from the 1800s. May be empty.
+         *
+         * @var string
          */
-        public readonly string $traditionalCounty,
+        public readonly mixed $traditionalCounty,
         /**
          * The current administrative county to which the postcode has been assigned.
+         *
+         * @var string
          */
-        public readonly string $administrativeCounty,
+        public readonly mixed $administrativeCounty,
         /**
          * Postal counties were used for the distribution of mail before the Postcode system was introduced in the 1970s. The Former Postal County was the Administrative County at the time. This data rarely changes. May be empty.
+         *
+         * @var string
          */
-        public readonly string $postalCounty,
+        public readonly mixed $postalCounty,
     ) {}
 
     /**
@@ -214,48 +292,48 @@ final class AbAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            line3: $attributes['line_3'] ?? throw self::missing('line_3'),
-            premise: $attributes['premise'] ?? throw self::missing('premise'),
-            uprn: $attributes['uprn'] ?? throw self::missing('uprn'),
-            udprn: $attributes['udprn'] ?? throw self::missing('udprn'),
-            parentUprn: $attributes['parent_uprn'] ?? throw self::missing('parent_uprn'),
-            usrn: $attributes['usrn'] ?? throw self::missing('usrn'),
-            toid: $attributes['toid'] ?? throw self::missing('toid'),
-            classificationCode: $attributes['classification_code'] ?? throw self::missing('classification_code'),
-            eastings: $attributes['eastings'] ?? throw self::missing('eastings'),
-            northings: $attributes['northings'] ?? throw self::missing('northings'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            singleAddressLine: $attributes['single_address_line'] ?? throw self::missing('single_address_line'),
-            streetName: $attributes['street_name'] ?? throw self::missing('street_name'),
-            locality: $attributes['locality'] ?? throw self::missing('locality'),
-            townName: $attributes['town_name'] ?? throw self::missing('town_name'),
-            deliveryPointSuffix: $attributes['delivery_point_suffix'] ?? throw self::missing('delivery_point_suffix'),
-            postTown: $attributes['post_town'] ?? throw self::missing('post_town'),
-            gssCode: $attributes['gss_code'] ?? throw self::missing('gss_code'),
-            rpc: $attributes['rpc'] ?? throw self::missing('rpc'),
-            lastUpdateDate: $attributes['last_update_date'] ?? throw self::missing('last_update_date'),
-            island: $attributes['island'] ?? throw self::missing('island'),
-            changeCode: $attributes['change_code'] ?? throw self::missing('change_code'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            buildingNumber: $attributes['building_number'] ?? throw self::missing('building_number'),
-            subBuilding: $attributes['sub_building'] ?? throw self::missing('sub_building'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            poBox: $attributes['po_box'] ?? throw self::missing('po_box'),
-            organisation: $attributes['organisation'] ?? throw self::missing('organisation'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            county: $attributes['county'] ?? throw self::missing('county'),
-            district: $attributes['district'] ?? throw self::missing('district'),
-            ward: $attributes['ward'] ?? throw self::missing('ward'),
-            traditionalCounty: $attributes['traditional_county'] ?? throw self::missing('traditional_county'),
-            administrativeCounty: $attributes['administrative_county'] ?? throw self::missing('administrative_county'),
-            postalCounty: $attributes['postal_county'] ?? throw self::missing('postal_county'),
+            id: self::string($attributes['id'] ?? null),
+            countryIso: self::string($attributes['country_iso'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            language: $attributes['language'] ?? null,
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            line3: self::string($attributes['line_3'] ?? null),
+            premise: self::string($attributes['premise'] ?? null),
+            uprn: self::string($attributes['uprn'] ?? null),
+            udprn: self::int($attributes['udprn'] ?? null),
+            parentUprn: self::string($attributes['parent_uprn'] ?? null),
+            usrn: self::int($attributes['usrn'] ?? null),
+            toid: self::string($attributes['toid'] ?? null),
+            classificationCode: self::string($attributes['classification_code'] ?? null),
+            eastings: self::float($attributes['eastings'] ?? null),
+            northings: self::float($attributes['northings'] ?? null),
+            latitude: self::float($attributes['latitude'] ?? null),
+            longitude: self::float($attributes['longitude'] ?? null),
+            singleAddressLine: self::string($attributes['single_address_line'] ?? null),
+            streetName: self::string($attributes['street_name'] ?? null),
+            locality: self::string($attributes['locality'] ?? null),
+            townName: self::string($attributes['town_name'] ?? null),
+            deliveryPointSuffix: self::string($attributes['delivery_point_suffix'] ?? null),
+            postTown: self::string($attributes['post_town'] ?? null),
+            gssCode: self::string($attributes['gss_code'] ?? null),
+            rpc: self::int($attributes['rpc'] ?? null),
+            lastUpdateDate: self::string($attributes['last_update_date'] ?? null),
+            island: self::string($attributes['island'] ?? null),
+            changeCode: $attributes['change_code'] ?? null,
+            buildingName: self::string($attributes['building_name'] ?? null),
+            buildingNumber: self::string($attributes['building_number'] ?? null),
+            subBuilding: self::string($attributes['sub_building'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            poBox: self::string($attributes['po_box'] ?? null),
+            organisation: self::string($attributes['organisation'] ?? null),
+            country: self::string($attributes['country'] ?? null),
+            county: self::string($attributes['county'] ?? null),
+            district: self::string($attributes['district'] ?? null),
+            ward: self::string($attributes['ward'] ?? null),
+            traditionalCounty: self::string($attributes['traditional_county'] ?? null),
+            administrativeCounty: self::string($attributes['administrative_county'] ?? null),
+            postalCounty: self::string($attributes['postal_county'] ?? null),
         );
     }
 

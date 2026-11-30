@@ -27,35 +27,49 @@ final class InvalidPhoneNumber implements ResponseContract
         /**
          * @var false
          */
-        public readonly bool $valid,
+        public readonly mixed $valid,
         /**
          * Phone number formatted to local standard
+         *
+         * @var null
          */
-        public readonly null $nationalFormat,
+        public readonly mixed $nationalFormat,
         /**
          * Phone number formatted to international standard
+         *
+         * @var null
          */
-        public readonly null $internationalFormat,
+        public readonly mixed $internationalFormat,
         /**
          * Country code in 3 letter ISO format
+         *
+         * @var null
          */
-        public readonly null $isoCountry,
+        public readonly mixed $isoCountry,
         /**
          * Country code in 2 letter ISO format
+         *
+         * @var null
          */
-        public readonly null $isoCountry2,
+        public readonly mixed $isoCountry2,
         /**
          * Full country name
+         *
+         * @var null
          */
-        public readonly null $country,
+        public readonly mixed $country,
         /**
          * Representation of current phone carrier information like network code, name, country, network type
+         *
+         * @var null
          */
-        public readonly null $currentCarrier,
+        public readonly mixed $currentCarrier,
         /**
          * Representation of original phone carrier information like network code, name, country, network type
+         *
+         * @var null
          */
-        public readonly null $originalCarrier,
+        public readonly mixed $originalCarrier,
     ) {}
 
     /**
@@ -64,7 +78,7 @@ final class InvalidPhoneNumber implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            valid: $attributes['valid'] ?? throw self::missing('valid'),
+            valid: $attributes['valid'] ?? null,
             nationalFormat: $attributes['national_format'] ?? null,
             internationalFormat: $attributes['international_format'] ?? null,
             isoCountry: $attributes['iso_country'] ?? null,

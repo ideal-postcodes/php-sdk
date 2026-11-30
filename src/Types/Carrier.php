@@ -26,22 +26,28 @@ final class Carrier implements ResponseContract
     private function __construct(
         /**
          * The [Mobile Country Code](https://en.wikipedia.org/wiki/Mobile_country_code) for the carrier.
+         *
+         * @var string|null
          */
-        public readonly ?string $networkCode,
+        public readonly mixed $networkCode,
         /**
          * The full name of the carrier that number is associated with.
+         *
+         * @var string|null
          */
-        public readonly ?string $name,
+        public readonly mixed $name,
         /**
          * Country that number is associated with. In ISO 3166-1 alpha-2 format.
+         *
+         * @var string|null
          */
-        public readonly ?string $country,
+        public readonly mixed $country,
         /**
          * Type of network that number is associated with.
          *
          * @var 'mobile'|'landline'|'landline_premium'|'landline_tollfree'|'virtual'|'unknown'|'pager'|'mobile_or_landline'|'shared_cost'|'uan'|'voicemail'|null
          */
-        public readonly ?string $networkType,
+        public readonly mixed $networkType,
     ) {}
 
     /**
@@ -50,9 +56,9 @@ final class Carrier implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            networkCode: $attributes['network_code'] ?? null,
-            name: $attributes['name'] ?? null,
-            country: $attributes['country'] ?? null,
+            networkCode: self::string($attributes['network_code'] ?? null),
+            name: self::string($attributes['name'] ?? null),
+            country: self::string($attributes['country'] ?? null),
             networkType: $attributes['network_type'] ?? null,
         );
     }

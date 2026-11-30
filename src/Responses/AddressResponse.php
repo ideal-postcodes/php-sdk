@@ -29,12 +29,15 @@ final class AddressResponse implements ResponseContract
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
-        public readonly AddressResult $result,
+        public readonly mixed $message,
+        /**
+         * @var AddressResult
+         */
+        public readonly mixed $result,
     ) {}
 
     /**
@@ -43,9 +46,9 @@ final class AddressResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            result: AddressResult::from(($attributes['result'] ?? throw self::missing('result'))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            result: self::object($attributes['result'] ?? null, AddressResult::from(...)),
         );
     }
 
@@ -54,7 +57,7 @@ final class AddressResponse implements ResponseContract
         return [
             'code' => $this->code,
             'message' => $this->message,
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
         ];
     }
 }

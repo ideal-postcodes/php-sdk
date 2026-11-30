@@ -34,63 +34,86 @@ final class ApiKeyDetails implements ResponseContract
     private function __construct(
         /**
          * A name for the key
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * A list of available contexts for a key
          *
          * @var list<AvailableContext>
          */
-        public readonly array $contexts,
-        public readonly int $lookupsRemaining,
+        public readonly mixed $contexts,
+        /**
+         * @var int
+         */
+        public readonly mixed $lookupsRemaining,
         /**
          * API Key Daily Limit
+         *
+         * @var ApiKeyDailyLimit
          */
-        public readonly ApiKeyDailyLimit $dailyLimit,
+        public readonly mixed $dailyLimit,
         /**
          * API Key Monthly Limit
+         *
+         * @var ApiKeyMonthlyLimit
          */
-        public readonly ApiKeyMonthlyLimit $monthlyLimit,
+        public readonly mixed $monthlyLimit,
         /**
          * API Key Individual Limit
+         *
+         * @var ApiKeyIndividualLimit
          */
-        public readonly ApiKeyIndividualLimit $individualLimit,
+        public readonly mixed $individualLimit,
         /**
          * A list of allowed URLs. An empty list disables the check.
          *
          * @var list<string>
          */
-        public readonly array $allowedUrls,
+        public readonly mixed $allowedUrls,
         /**
          * Number of days to preserve personal data stored in your key usage history. Set to 0 to prevent personal data storage
+         *
+         * @var int
          */
-        public readonly int $redactDays,
+        public readonly mixed $redactDays,
         /**
          * API Key Notifications
+         *
+         * @var ApiKeyNotifications
          */
-        public readonly ApiKeyNotifications $notifications,
+        public readonly mixed $notifications,
         /**
          * Indicates which datasets are available and added by default to the address responses
+         *
+         * @var ApiKeyDatasets
          */
-        public readonly ApiKeyDatasets $datasets,
+        public readonly mixed $datasets,
         /**
          * Automated topup status
+         *
+         * @var ApiKeyAutomatedTopup
          */
-        public readonly ApiKeyAutomatedTopup $automatedTopups,
+        public readonly mixed $automatedTopups,
         /**
          * Current balance purchases attached to key.
          *
          * @var list<ApiKeyCurrentPurchase>
          */
-        public readonly array $currentPurchases,
+        public readonly mixed $currentPurchases,
         /**
          * Accept IP addresses forwarded in the `IDPC-Source-IP` header
+         *
+         * @var bool
          */
-        public readonly bool $ipForwarding,
+        public readonly mixed $ipForwarding,
         /**
          * Whether the key is enrolled in the premier support programme and monitored closely by our devops team. Read-only; managed by our team.
+         *
+         * @var bool
          */
-        public readonly bool $premierSupport,
+        public readonly mixed $premierSupport,
     ) {}
 
     /**
@@ -99,20 +122,20 @@ final class ApiKeyDetails implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            name: $attributes['name'] ?? throw self::missing('name'),
-            contexts: array_map(static fn ($item) => AvailableContext::from($item), ($attributes['contexts'] ?? throw self::missing('contexts'))),
-            lookupsRemaining: $attributes['lookups_remaining'] ?? throw self::missing('lookups_remaining'),
-            dailyLimit: ApiKeyDailyLimit::from(($attributes['daily_limit'] ?? throw self::missing('daily_limit'))),
-            monthlyLimit: ApiKeyMonthlyLimit::from(($attributes['monthly_limit'] ?? throw self::missing('monthly_limit'))),
-            individualLimit: ApiKeyIndividualLimit::from(($attributes['individual_limit'] ?? throw self::missing('individual_limit'))),
-            allowedUrls: $attributes['allowed_urls'] ?? throw self::missing('allowed_urls'),
-            redactDays: $attributes['redact_days'] ?? throw self::missing('redact_days'),
-            notifications: ApiKeyNotifications::from(($attributes['notifications'] ?? throw self::missing('notifications'))),
-            datasets: ApiKeyDatasets::from(($attributes['datasets'] ?? throw self::missing('datasets'))),
-            automatedTopups: ApiKeyAutomatedTopup::from(($attributes['automated_topups'] ?? throw self::missing('automated_topups'))),
-            currentPurchases: array_map(static fn ($item) => ApiKeyCurrentPurchase::from($item), ($attributes['current_purchases'] ?? throw self::missing('current_purchases'))),
-            ipForwarding: $attributes['ip_forwarding'] ?? throw self::missing('ip_forwarding'),
-            premierSupport: $attributes['premier_support'] ?? throw self::missing('premier_support'),
+            name: self::string($attributes['name'] ?? null),
+            contexts: self::map($attributes['contexts'] ?? [], static fn ($item) => self::object($item, AvailableContext::from(...))),
+            lookupsRemaining: self::int($attributes['lookups_remaining'] ?? null),
+            dailyLimit: self::object($attributes['daily_limit'] ?? null, ApiKeyDailyLimit::from(...)),
+            monthlyLimit: self::object($attributes['monthly_limit'] ?? null, ApiKeyMonthlyLimit::from(...)),
+            individualLimit: self::object($attributes['individual_limit'] ?? null, ApiKeyIndividualLimit::from(...)),
+            allowedUrls: self::map($attributes['allowed_urls'] ?? [], static fn ($item) => self::string($item)),
+            redactDays: self::int($attributes['redact_days'] ?? null),
+            notifications: self::object($attributes['notifications'] ?? null, ApiKeyNotifications::from(...)),
+            datasets: self::object($attributes['datasets'] ?? null, ApiKeyDatasets::from(...)),
+            automatedTopups: self::object($attributes['automated_topups'] ?? null, ApiKeyAutomatedTopup::from(...)),
+            currentPurchases: self::map($attributes['current_purchases'] ?? [], static fn ($item) => self::object($item, ApiKeyCurrentPurchase::from(...))),
+            ipForwarding: $attributes['ip_forwarding'] ?? null,
+            premierSupport: $attributes['premier_support'] ?? null,
         );
     }
 
@@ -120,17 +143,17 @@ final class ApiKeyDetails implements ResponseContract
     {
         return [
             'name' => $this->name,
-            'contexts' => array_map(static fn ($item) => $item->toArray(), $this->contexts),
+            'contexts' => self::exportList($this->contexts),
             'lookups_remaining' => $this->lookupsRemaining,
-            'daily_limit' => $this->dailyLimit->toArray(),
-            'monthly_limit' => $this->monthlyLimit->toArray(),
-            'individual_limit' => $this->individualLimit->toArray(),
+            'daily_limit' => self::export($this->dailyLimit),
+            'monthly_limit' => self::export($this->monthlyLimit),
+            'individual_limit' => self::export($this->individualLimit),
             'allowed_urls' => $this->allowedUrls,
             'redact_days' => $this->redactDays,
-            'notifications' => $this->notifications->toArray(),
-            'datasets' => $this->datasets->toArray(),
-            'automated_topups' => $this->automatedTopups->toArray(),
-            'current_purchases' => array_map(static fn ($item) => $item->toArray(), $this->currentPurchases),
+            'notifications' => self::export($this->notifications),
+            'datasets' => self::export($this->datasets),
+            'automated_topups' => self::export($this->automatedTopups),
+            'current_purchases' => self::exportList($this->currentPurchases),
             'ip_forwarding' => $this->ipForwarding,
             'premier_support' => $this->premierSupport,
         ];

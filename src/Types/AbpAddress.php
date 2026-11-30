@@ -34,472 +34,700 @@ final class AbpAddress implements ResponseContract
     private function __construct(
         /**
          * Unique Property Reference Number - a persistent identifier for a Basic Land and Property Unit (BLPU). Up to 12 digits. Primary key for the BLPU spine. Carried as a string to preserve precision (12-digit values can exceed Number.MAX_SAFE_INTEGER).
+         *
+         * @var string
          */
-        public readonly string $uprn,
+        public readonly mixed $uprn,
         /**
          * UPRN of the parent record where a parent-child relationship exists (flats sharing a building entrance, sub-units of a parent property).
+         *
+         * @var string|null
          */
-        public readonly ?string $parentUprn,
+        public readonly mixed $parentUprn,
         /**
          * Logical lifecycle status of the BLPU. `1` Approved, `6` Provisional, `8` Historical. BLPU records do not take value `3` (alternative).
+         *
+         * @var int
          */
-        public readonly int $logicalStatus,
+        public readonly mixed $logicalStatus,
         /**
          * Physical state of the BLPU. `1` Under construction, `2` In use, `3` Unoccupied / vacant / derelict, `4` No longer existing, `6` Planning permission granted.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuState,
+        public readonly mixed $blpuState,
         /**
          * Date the BLPU achieved its current state.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuStateDate,
+        public readonly mixed $blpuStateDate,
         /**
          * Country containing the BLPU, determined by intersection with OS Boundary-Line. `E` England, `W` Wales, `S` Scotland, `N` Northern Ireland, `L` Channel Islands, `M` Isle of Man, `J` not assigned to a country.
+         *
+         * @var string
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * Latitude coordinate in the ETRS89 coordinate reference system.
+         *
+         * @var float
          */
-        public readonly float $latitude,
+        public readonly mixed $latitude,
         /**
          * Longitude coordinate in the ETRS89 coordinate reference system.
+         *
+         * @var float
          */
-        public readonly float $longitude,
+        public readonly mixed $longitude,
         /**
          * X location in metres on the OSGB36 British National Grid (precision 8, scale 2).
+         *
+         * @var float
          */
-        public readonly float $xCoordinate,
+        public readonly mixed $xCoordinate,
         /**
          * Y location in metres on the OSGB36 British National Grid (precision 9, scale 2).
+         *
+         * @var float
          */
-        public readonly float $yCoordinate,
+        public readonly mixed $yCoordinate,
         /**
          * Representative Point Code - reliability of the BLPU's coordinate, as assessed by the local authority custodian. `1` Central internal, `2` General internal, `3` Transitional, `4` Street location, `5` Postcode unit, `9` Low accuracy.
+         *
+         * @var int|null
          */
-        public readonly ?int $rpc,
+        public readonly mixed $rpc,
         /**
          * 4-digit identifier of the Local Authority responsible for maintaining the record.
+         *
+         * @var int
          */
-        public readonly int $localCustodianCode,
+        public readonly mixed $localCustodianCode,
         /**
          * Whether the address can receive mail per AddressBase rules. `D` linked to PAF, `N` not a postal address, `C` postal with a PAF-linked parent, `L` postal based on Local Authority information.
+         *
+         * @var string
          */
-        public readonly string $addressbasePostal,
+        public readonly mixed $addressbasePostal,
         /**
          * Royal Mail PAF postcode, locally assigned by the custodian, or spatially derived where no PAF match exists. Up to 8 characters.
+         *
+         * @var string
          */
-        public readonly string $postcodeLocator,
+        public readonly mixed $postcodeLocator,
         /**
          * Count of child UPRNs for this record where parent-child relationships exist.
+         *
+         * @var int
          */
-        public readonly int $multiOccCount,
+        public readonly mixed $multiOccCount,
         /**
          * Date the address record was inserted into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuStartDate,
+        public readonly mixed $blpuStartDate,
         /**
          * Date the address record was closed in the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuEndDate,
+        public readonly mixed $blpuEndDate,
         /**
          * Date of the most recent attribute change on the BLPU record.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuLastUpdateDate,
+        public readonly mixed $blpuLastUpdateDate,
         /**
          * Date the record was inserted into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $blpuEntryDate,
+        public readonly mixed $blpuEntryDate,
         /**
          * Royal Mail's Unique Delivery Point Reference Number - primary key for the Delivery Point Address (DPA) record. Up to 8 digits. NULL for non-postal UPRNs.
+         *
+         * @var string|null
          */
-        public readonly ?string $udprn,
+        public readonly mixed $udprn,
         /**
          * Royal Mail-recognised organisation name from DPA, falling back to the AddressBase Organisation record's `organisation` when DPA is absent. Title-cased.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationName,
+        public readonly mixed $organisationName,
         /**
          * Registered legal name from the AddressBase Organisation record.
+         *
+         * @var string|null
          */
-        public readonly ?string $legalName,
+        public readonly mixed $legalName,
         /**
          * Subdivision of an organisation that receives mail at a distinct delivery point. Requires `organisation_name` to be present. Title-cased.
+         *
+         * @var string|null
          */
-        public readonly ?string $departmentName,
+        public readonly mixed $departmentName,
         /**
          * Property subdivision identifier (e.g. flat number). Requires `building_name` or `building_number`. Title-cased. Falls back to the LPI's `sao_text` when there is no delivery point.
+         *
+         * @var string|null
          */
-        public readonly ?string $subBuildingName,
+        public readonly mixed $subBuildingName,
         /**
          * Descriptive name applied to a single building or small group of buildings. Title-cased. Falls back to the LPI's SAO number/range plus `pao_text` when there is no delivery point.
+         *
+         * @var string|null
          */
-        public readonly ?string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * Numeric identifier for a single building or small group of buildings. Complex number formats (e.g. "12A") go in `building_name` or `sub_building_name`. Falls back to the LPI's `pao_start_number` when there is no delivery point and that number is a bare integer - a suffixed or ranged PAO number is folded onto `thoroughfare` instead.
+         *
+         * @var int|null
          */
-        public readonly ?int $buildingNumber,
+        public readonly mixed $buildingNumber,
         /**
          * Named thoroughfare within another named thoroughfare. Requires `thoroughfare` to be present. Title-cased.
+         *
+         * @var string|null
          */
-        public readonly ?string $dependentThoroughfare,
+        public readonly mixed $dependentThoroughfare,
         /**
          * Road, track or named access route with Royal Mail delivery points. Title-cased. Falls back to the LPI street's `street_description` (with a suffixed or ranged PAO number prefixed) when there is no delivery point.
+         *
+         * @var string|null
          */
-        public readonly ?string $thoroughfare,
+        public readonly mixed $thoroughfare,
         /**
          * Estate or area name used to distinguish similar thoroughfares within a dependent locality. Requires `dependent_locality`. Title-cased.
+         *
+         * @var string|null
          */
-        public readonly ?string $doubleDependentLocality,
+        public readonly mixed $doubleDependentLocality,
         /**
          * Subdivision of a post town to differentiate same-name thoroughfares. Title-cased. Falls back to the LPI street's `street_locality` when there is no delivery point.
+         *
+         * @var string|null
          */
-        public readonly ?string $dependentLocality,
+        public readonly mixed $dependentLocality,
         /**
          * Town or city of the Royal Mail sorting office serving this record. Capitalised. Falls back to the LPI street's `street_town` when there is no delivery point; NULL when neither is present.
+         *
+         * @var string|null
          */
-        public readonly ?string $postTown,
+        public readonly mixed $postTown,
         /**
          * Royal Mail postcode from DPA, falling back to BLPU's `postcode_locator` when no Royal Mail delivery point exists. Uppercased, with single space between outward and inward portions.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Royal Mail postal-user category. `S` Small user (e.g. a residential property), `L` Large user (e.g. a large commercial company).
+         *
+         * @var string|null
          */
-        public readonly ?string $postcodeType,
+        public readonly mixed $postcodeType,
         /**
          * Two-character code uniquely identifying an individual delivery point within a postcode (Royal Mail DPS).
+         *
+         * @var string|null
          */
-        public readonly ?string $deliveryPointSuffix,
+        public readonly mixed $deliveryPointSuffix,
         /**
          * Post Office Box number.
+         *
+         * @var string|null
          */
-        public readonly ?string $poBoxNumber,
+        public readonly mixed $poBoxNumber,
         /**
          * Welsh translation of `dependent_thoroughfare`. Requires `welsh_thoroughfare`.
+         *
+         * @var string|null
          */
-        public readonly ?string $welshDependentThoroughfare,
+        public readonly mixed $welshDependentThoroughfare,
         /**
          * Welsh translation of `thoroughfare`.
+         *
+         * @var string|null
          */
-        public readonly ?string $welshThoroughfare,
+        public readonly mixed $welshThoroughfare,
         /**
          * Welsh translation of `double_dependent_locality`. Requires `welsh_dependent_locality`.
+         *
+         * @var string|null
          */
-        public readonly ?string $welshDoubleDependentLocality,
+        public readonly mixed $welshDoubleDependentLocality,
         /**
          * Welsh translation of `dependent_locality`.
+         *
+         * @var string|null
          */
-        public readonly ?string $welshDependentLocality,
+        public readonly mixed $welshDependentLocality,
         /**
          * Welsh translation of `post_town`.
+         *
+         * @var string|null
          */
-        public readonly ?string $welshPostTown,
+        public readonly mixed $welshPostTown,
         /**
          * Date the PAF record was processed into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $dpaProcessDate,
+        public readonly mixed $dpaProcessDate,
         /**
          * Date the address record was matched to the Delivery Point Address.
+         *
+         * @var string|null
          */
-        public readonly ?string $dpaStartDate,
+        public readonly mixed $dpaStartDate,
         /**
          * Date the PAF record no longer existed in the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $dpaEndDate,
+        public readonly mixed $dpaEndDate,
         /**
          * Date any attribute on the DPA record was last changed.
+         *
+         * @var string|null
          */
-        public readonly ?string $dpaLastUpdateDate,
+        public readonly mixed $dpaLastUpdateDate,
         /**
          * Date the PAF record was first loaded by GeoPlace.
+         *
+         * @var string|null
          */
-        public readonly ?string $dpaEntryDate,
+        public readonly mixed $dpaEntryDate,
         /**
          * Current AddressBase classification code, passed through verbatim at whatever level the custodian recorded. Usually tertiary (e.g. `RD03` semi-detached, `RD04` terraced, `RD06` self-contained flat, `CR01` retail), but can be quaternary (`LP03PA`), secondary (`RD`) or primary (`C`). Match on prefix rather than equality. Top-level categories: `R` Residential, `C` Commercial, `L` Land, `M` Military, `O` Other, `P` Parent shell, `U` Unclassified, `X` Dual use, `Z` Object of interest. NULL when no current classification row exists for the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $classificationCode,
+        public readonly mixed $classificationCode,
         /**
          * Name of the classification scheme applied to this record.
+         *
+         * @var string|null
          */
-        public readonly ?string $classScheme,
+        public readonly mixed $classScheme,
         /**
          * Version number of the classification scheme in use (e.g. `1.0`).
+         *
+         * @var float|null
          */
-        public readonly ?float $schemeVersion,
+        public readonly mixed $schemeVersion,
         /**
          * Date the classification record was first loaded into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $classificationStartDate,
+        public readonly mixed $classificationStartDate,
         /**
          * Date the classification record ceased to exist.
+         *
+         * @var string|null
          */
-        public readonly ?string $classificationEndDate,
+        public readonly mixed $classificationEndDate,
         /**
          * Date of the most recent attribute change on the classification record.
+         *
+         * @var string|null
          */
-        public readonly ?string $classificationLastUpdateDate,
+        public readonly mixed $classificationLastUpdateDate,
         /**
          * Date the associated address record was inserted into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $classificationEntryDate,
+        public readonly mixed $classificationEntryDate,
         /**
          * Date the organisation record was initially loaded into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationStartDate,
+        public readonly mixed $organisationStartDate,
         /**
          * Date the organisation record ceased to exist.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationEndDate,
+        public readonly mixed $organisationEndDate,
         /**
          * Date of the most recent attribute change on the organisation record.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationLastUpdateDate,
+        public readonly mixed $organisationLastUpdateDate,
         /**
          * Date the UPRN was entered into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $organisationEntryDate,
+        public readonly mixed $organisationEntryDate,
         /**
          * Unique identifier and primary key for the LPI record.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiKey,
+        public readonly mixed $lpiKey,
         /**
          * Language used for this LPI record. `ENG` English, `CYM` Welsh, `GAE` Gaelic (Scottish), `BIL` Bilingual.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiLanguage,
+        public readonly mixed $lpiLanguage,
         /**
          * Logical status of the LPI record. `1` Approved, `3` Alternative, `6` Provisional, `8` Historical.
+         *
+         * @var int|null
          */
-        public readonly ?int $lpiLogicalStatus,
+        public readonly mixed $lpiLogicalStatus,
         /**
          * Date the LPI was first loaded into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiStartDate,
+        public readonly mixed $lpiStartDate,
         /**
          * Date the LPI record ceased to exist.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiEndDate,
+        public readonly mixed $lpiEndDate,
         /**
          * Date of the most recent attribute change on the LPI record.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiLastUpdateDate,
+        public readonly mixed $lpiLastUpdateDate,
         /**
          * Date the LPI record was inserted into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $lpiEntryDate,
+        public readonly mixed $lpiEntryDate,
         /**
          * Number of the Secondary Addressable Object, or range start. Requires `pao_start_number` or `pao_text` to be present.
+         *
+         * @var int|null
          */
-        public readonly ?int $saoStartNumber,
+        public readonly mixed $saoStartNumber,
         /**
          * Suffix appended to `sao_start_number`. Requires `sao_start_number`.
+         *
+         * @var string|null
          */
-        public readonly ?string $saoStartSuffix,
+        public readonly mixed $saoStartSuffix,
         /**
          * End number of the SAO range. Requires `sao_start_number`.
+         *
+         * @var int|null
          */
-        public readonly ?int $saoEndNumber,
+        public readonly mixed $saoEndNumber,
         /**
          * Suffix appended to `sao_end_number`. Requires `sao_end_number`.
+         *
+         * @var string|null
          */
-        public readonly ?string $saoEndSuffix,
+        public readonly mixed $saoEndSuffix,
         /**
          * Building name or description for the Secondary Addressable Object (e.g. "FLAT 1", "UNIT B"). Requires `pao_start_number` or `pao_text`.
+         *
+         * @var string|null
          */
-        public readonly ?string $saoText,
+        public readonly mixed $saoText,
         /**
          * Number of the Primary Addressable Object, or range start. Mandatory if `pao_text` is absent.
+         *
+         * @var int|null
          */
-        public readonly ?int $paoStartNumber,
+        public readonly mixed $paoStartNumber,
         /**
          * Suffix appended to `pao_start_number`. Requires `pao_start_number`.
+         *
+         * @var string|null
          */
-        public readonly ?string $paoStartSuffix,
+        public readonly mixed $paoStartSuffix,
         /**
          * End number of the PAO range. Requires `pao_start_number`.
+         *
+         * @var int|null
          */
-        public readonly ?int $paoEndNumber,
+        public readonly mixed $paoEndNumber,
         /**
          * Suffix appended to `pao_end_number`. Requires `pao_end_number`.
+         *
+         * @var string|null
          */
-        public readonly ?string $paoEndSuffix,
+        public readonly mixed $paoEndSuffix,
         /**
          * Building name or description for the Primary Addressable Object. Mandatory if `pao_start_number` is absent.
+         *
+         * @var string|null
          */
-        public readonly ?string $paoText,
+        public readonly mixed $paoText,
         /**
          * Unique Street Reference Number linking this LPI to its Street record. Up to 8 digits.
+         *
+         * @var string|null
          */
-        public readonly ?string $usrn,
+        public readonly mixed $usrn,
         /**
          * Confidence of the LPI to Street linkage. `1` Matched manually to the nearest accessible Street, `2` Matched spatially to the nearest USRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $usrnMatchIndicator,
+        public readonly mixed $usrnMatchIndicator,
         /**
          * Third-level geographic area name such as island or property group.
+         *
+         * @var string|null
          */
-        public readonly ?string $areaName,
+        public readonly mixed $areaName,
         /**
          * Vertical position of the property (e.g. "GROUND FLOOR").
+         *
+         * @var string|null
          */
-        public readonly ?string $level,
+        public readonly mixed $level,
         /**
          * Whether the LPI corresponds to an entry in the official Street Name and Numbering register. `Y` Official address, `N` Unofficial address.
+         *
+         * @var string|null
          */
-        public readonly ?string $officialFlag,
+        public readonly mixed $officialFlag,
         /**
          * Description of the street record type. `1` Official designated Street Name, `2` Street Description, `3` Numbered Street, `4` Unofficial Street Description, `9` Description used for LLPG Access.
+         *
+         * @var int|null
          */
-        public readonly ?int $streetRecordType,
+        public readonly mixed $streetRecordType,
         /**
          * Code identifying the Street Naming and Numbering Authority or Local Highway Authority (DfT-allocated).
+         *
+         * @var int|null
          */
-        public readonly ?int $swaOrgRefNaming,
+        public readonly mixed $swaOrgRefNaming,
         /**
          * Current state of the street. `1` Under construction, `2` Open, `4` Permanently closed.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetState,
+        public readonly mixed $streetState,
         /**
          * Date when the street achieved its current state.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetStateDate,
+        public readonly mixed $streetStateDate,
         /**
          * Surface finish of the street. `1` Metalled, `2` Unmetalled, `3` Mixed.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetSurface,
+        public readonly mixed $streetSurface,
         /**
          * Primary classification of the street record. `4` Pedestrian way or footpath, `6` Cycletrack or cycleway, `8` All vehicles, `9` Restricted byway, `10` Bridleway.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetClassification,
+        public readonly mixed $streetClassification,
         /**
          * Date this street record or version was inserted into the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetStartDate,
+        public readonly mixed $streetStartDate,
         /**
          * Date when any attribute of the street record was last changed.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetLastUpdateDate,
+        public readonly mixed $streetLastUpdateDate,
         /**
          * Date the street record was entered into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetRecordEntryDate,
+        public readonly mixed $streetRecordEntryDate,
         /**
          * X coordinate (BNG) for the street start point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetStartX,
+        public readonly mixed $streetStartX,
         /**
          * Y coordinate (BNG) for the street start point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetStartY,
+        public readonly mixed $streetStartY,
         /**
          * Latitude (ETRS89) for the street start point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetStartLat,
+        public readonly mixed $streetStartLat,
         /**
          * Longitude (ETRS89) for the street start point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetStartLong,
+        public readonly mixed $streetStartLong,
         /**
          * X coordinate (BNG) for the street end point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetEndX,
+        public readonly mixed $streetEndX,
         /**
          * Y coordinate (BNG) for the street end point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetEndY,
+        public readonly mixed $streetEndY,
         /**
          * Latitude (ETRS89) for the street end point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetEndLat,
+        public readonly mixed $streetEndLat,
         /**
          * Longitude (ETRS89) for the street end point.
+         *
+         * @var float|null
          */
-        public readonly ?float $streetEndLong,
+        public readonly mixed $streetEndLong,
         /**
          * Accuracy of street-coordinate data capture, in metres.
+         *
+         * @var int|null
          */
-        public readonly ?int $streetTolerance,
+        public readonly mixed $streetTolerance,
         /**
          * Street name, description or street number.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetDescription,
+        public readonly mixed $streetDescription,
         /**
          * Geographical area within a town.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetLocality,
+        public readonly mixed $streetLocality,
         /**
          * Name of the town. Required for Street Record Types `1` and `2`; optional for types `3`, `4` and `9`.
+         *
+         * @var string|null
          */
-        public readonly ?string $streetTown,
+        public readonly mixed $streetTown,
         /**
          * Local Highway Authority name (administrative area / county / unitary authority). Field name spelling preserved verbatim from OS (`ADMINSTRATIVE_AREA`).
+         *
+         * @var string|null
          */
-        public readonly ?string $adminstrativeArea,
+        public readonly mixed $adminstrativeArea,
         /**
          * Language of the street descriptor. `ENG` English, `CYM` Welsh, `GAE` Gaelic (Scottish), `BIL` Bilingual.
+         *
+         * @var string|null
          */
-        public readonly ?string $sdLanguage,
+        public readonly mixed $sdLanguage,
         /**
          * Date the street descriptor record was first created in the database.
+         *
+         * @var string|null
          */
-        public readonly ?string $sdStartDate,
+        public readonly mixed $sdStartDate,
         /**
          * Date the street descriptor record ceased to exist.
+         *
+         * @var string|null
          */
-        public readonly ?string $sdEndDate,
+        public readonly mixed $sdEndDate,
         /**
          * Date of the most recent attribute change on the street descriptor record.
+         *
+         * @var string|null
          */
-        public readonly ?string $sdLastUpdateDate,
+        public readonly mixed $sdLastUpdateDate,
         /**
          * Date the street descriptor record was entered into the Local Authority database.
+         *
+         * @var string|null
          */
-        public readonly ?string $sdEntryDate,
+        public readonly mixed $sdEntryDate,
         /**
          * OS MasterMap Topography Layer TOID (cross-reference source `7666MT`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $toid,
+        public readonly mixed $toid,
         /**
          * OS MasterMap Address Layer 2 TOID (cross-reference source `7666MA`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $toidAddress,
+        public readonly mixed $toidAddress,
         /**
          * OS MasterMap Highways TOID (cross-reference source `7666MI`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $toidHighways,
+        public readonly mixed $toidHighways,
         /**
          * Centrally created Valuation Office Agency council tax reference (cross-reference source `7666VC`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $councilTaxRef,
+        public readonly mixed $councilTaxRef,
         /**
          * Centrally created Valuation Office Agency non-domestic rates reference (cross-reference source `7666VN`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $ndrRef,
+        public readonly mixed $ndrRef,
         /**
          * Office for National Statistics ward code (cross-reference source `7666OW`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $onsWardCode,
+        public readonly mixed $onsWardCode,
         /**
          * Office for National Statistics parish code (cross-reference source `7666OP`) linked to the UPRN.
+         *
+         * @var string|null
          */
-        public readonly ?string $onsParishCode,
+        public readonly mixed $onsParishCode,
         /**
          * Stable identifier for the record, `abp_` prefixed to the UPRN. Accepted by the resolve endpoints.
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Dataset this record belongs to.
          *
          * @var 'abp'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * ISO 3166-1 alpha-3 code for the country covered by the dataset. Always `GBR` - use `country` for the England / Wales / Scotland split.
          *
          * @var 'GBR'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * Single-line address used for autocomplete suggestions: the address line components, then the post town, then the outward half of the postcode, comma separated. Repeated components are collapsed.
+         *
+         * @var string
          */
-        public readonly string $suggestionLine,
+        public readonly mixed $suggestionLine,
     ) {}
 
     /**
@@ -508,122 +736,122 @@ final class AbpAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            uprn: $attributes['uprn'] ?? throw self::missing('uprn'),
-            parentUprn: $attributes['parent_uprn'] ?? null,
-            logicalStatus: $attributes['logical_status'] ?? throw self::missing('logical_status'),
-            blpuState: $attributes['blpu_state'] ?? null,
-            blpuStateDate: $attributes['blpu_state_date'] ?? null,
-            country: $attributes['country'] ?? throw self::missing('country'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            xCoordinate: $attributes['x_coordinate'] ?? throw self::missing('x_coordinate'),
-            yCoordinate: $attributes['y_coordinate'] ?? throw self::missing('y_coordinate'),
-            rpc: $attributes['rpc'] ?? null,
-            localCustodianCode: $attributes['local_custodian_code'] ?? throw self::missing('local_custodian_code'),
-            addressbasePostal: $attributes['addressbase_postal'] ?? throw self::missing('addressbase_postal'),
-            postcodeLocator: $attributes['postcode_locator'] ?? throw self::missing('postcode_locator'),
-            multiOccCount: $attributes['multi_occ_count'] ?? throw self::missing('multi_occ_count'),
-            blpuStartDate: $attributes['blpu_start_date'] ?? null,
-            blpuEndDate: $attributes['blpu_end_date'] ?? null,
-            blpuLastUpdateDate: $attributes['blpu_last_update_date'] ?? null,
-            blpuEntryDate: $attributes['blpu_entry_date'] ?? null,
-            udprn: $attributes['udprn'] ?? null,
-            organisationName: $attributes['organisation_name'] ?? null,
-            legalName: $attributes['legal_name'] ?? null,
-            departmentName: $attributes['department_name'] ?? null,
-            subBuildingName: $attributes['sub_building_name'] ?? null,
-            buildingName: $attributes['building_name'] ?? null,
-            buildingNumber: $attributes['building_number'] ?? null,
-            dependentThoroughfare: $attributes['dependent_thoroughfare'] ?? null,
-            thoroughfare: $attributes['thoroughfare'] ?? null,
-            doubleDependentLocality: $attributes['double_dependent_locality'] ?? null,
-            dependentLocality: $attributes['dependent_locality'] ?? null,
-            postTown: $attributes['post_town'] ?? null,
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            postcodeType: $attributes['postcode_type'] ?? null,
-            deliveryPointSuffix: $attributes['delivery_point_suffix'] ?? null,
-            poBoxNumber: $attributes['po_box_number'] ?? null,
-            welshDependentThoroughfare: $attributes['welsh_dependent_thoroughfare'] ?? null,
-            welshThoroughfare: $attributes['welsh_thoroughfare'] ?? null,
-            welshDoubleDependentLocality: $attributes['welsh_double_dependent_locality'] ?? null,
-            welshDependentLocality: $attributes['welsh_dependent_locality'] ?? null,
-            welshPostTown: $attributes['welsh_post_town'] ?? null,
-            dpaProcessDate: $attributes['dpa_process_date'] ?? null,
-            dpaStartDate: $attributes['dpa_start_date'] ?? null,
-            dpaEndDate: $attributes['dpa_end_date'] ?? null,
-            dpaLastUpdateDate: $attributes['dpa_last_update_date'] ?? null,
-            dpaEntryDate: $attributes['dpa_entry_date'] ?? null,
-            classificationCode: $attributes['classification_code'] ?? null,
-            classScheme: $attributes['class_scheme'] ?? null,
-            schemeVersion: $attributes['scheme_version'] ?? null,
-            classificationStartDate: $attributes['classification_start_date'] ?? null,
-            classificationEndDate: $attributes['classification_end_date'] ?? null,
-            classificationLastUpdateDate: $attributes['classification_last_update_date'] ?? null,
-            classificationEntryDate: $attributes['classification_entry_date'] ?? null,
-            organisationStartDate: $attributes['organisation_start_date'] ?? null,
-            organisationEndDate: $attributes['organisation_end_date'] ?? null,
-            organisationLastUpdateDate: $attributes['organisation_last_update_date'] ?? null,
-            organisationEntryDate: $attributes['organisation_entry_date'] ?? null,
-            lpiKey: $attributes['lpi_key'] ?? null,
-            lpiLanguage: $attributes['lpi_language'] ?? null,
-            lpiLogicalStatus: $attributes['lpi_logical_status'] ?? null,
-            lpiStartDate: $attributes['lpi_start_date'] ?? null,
-            lpiEndDate: $attributes['lpi_end_date'] ?? null,
-            lpiLastUpdateDate: $attributes['lpi_last_update_date'] ?? null,
-            lpiEntryDate: $attributes['lpi_entry_date'] ?? null,
-            saoStartNumber: $attributes['sao_start_number'] ?? null,
-            saoStartSuffix: $attributes['sao_start_suffix'] ?? null,
-            saoEndNumber: $attributes['sao_end_number'] ?? null,
-            saoEndSuffix: $attributes['sao_end_suffix'] ?? null,
-            saoText: $attributes['sao_text'] ?? null,
-            paoStartNumber: $attributes['pao_start_number'] ?? null,
-            paoStartSuffix: $attributes['pao_start_suffix'] ?? null,
-            paoEndNumber: $attributes['pao_end_number'] ?? null,
-            paoEndSuffix: $attributes['pao_end_suffix'] ?? null,
-            paoText: $attributes['pao_text'] ?? null,
-            usrn: $attributes['usrn'] ?? null,
-            usrnMatchIndicator: $attributes['usrn_match_indicator'] ?? null,
-            areaName: $attributes['area_name'] ?? null,
-            level: $attributes['level'] ?? null,
-            officialFlag: $attributes['official_flag'] ?? null,
-            streetRecordType: $attributes['street_record_type'] ?? null,
-            swaOrgRefNaming: $attributes['swa_org_ref_naming'] ?? null,
-            streetState: $attributes['street_state'] ?? null,
-            streetStateDate: $attributes['street_state_date'] ?? null,
-            streetSurface: $attributes['street_surface'] ?? null,
-            streetClassification: $attributes['street_classification'] ?? null,
-            streetStartDate: $attributes['street_start_date'] ?? null,
-            streetLastUpdateDate: $attributes['street_last_update_date'] ?? null,
-            streetRecordEntryDate: $attributes['street_record_entry_date'] ?? null,
-            streetStartX: $attributes['street_start_x'] ?? null,
-            streetStartY: $attributes['street_start_y'] ?? null,
-            streetStartLat: $attributes['street_start_lat'] ?? null,
-            streetStartLong: $attributes['street_start_long'] ?? null,
-            streetEndX: $attributes['street_end_x'] ?? null,
-            streetEndY: $attributes['street_end_y'] ?? null,
-            streetEndLat: $attributes['street_end_lat'] ?? null,
-            streetEndLong: $attributes['street_end_long'] ?? null,
-            streetTolerance: $attributes['street_tolerance'] ?? null,
-            streetDescription: $attributes['street_description'] ?? null,
-            streetLocality: $attributes['street_locality'] ?? null,
-            streetTown: $attributes['street_town'] ?? null,
-            adminstrativeArea: $attributes['adminstrative_area'] ?? null,
-            sdLanguage: $attributes['sd_language'] ?? null,
-            sdStartDate: $attributes['sd_start_date'] ?? null,
-            sdEndDate: $attributes['sd_end_date'] ?? null,
-            sdLastUpdateDate: $attributes['sd_last_update_date'] ?? null,
-            sdEntryDate: $attributes['sd_entry_date'] ?? null,
-            toid: $attributes['toid'] ?? null,
-            toidAddress: $attributes['toid_address'] ?? null,
-            toidHighways: $attributes['toid_highways'] ?? null,
-            councilTaxRef: $attributes['council_tax_ref'] ?? null,
-            ndrRef: $attributes['ndr_ref'] ?? null,
-            onsWardCode: $attributes['ons_ward_code'] ?? null,
-            onsParishCode: $attributes['ons_parish_code'] ?? null,
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            suggestionLine: $attributes['suggestion_line'] ?? throw self::missing('suggestion_line'),
+            uprn: self::string($attributes['uprn'] ?? null),
+            parentUprn: self::string($attributes['parent_uprn'] ?? null),
+            logicalStatus: self::int($attributes['logical_status'] ?? null),
+            blpuState: self::string($attributes['blpu_state'] ?? null),
+            blpuStateDate: self::string($attributes['blpu_state_date'] ?? null),
+            country: self::string($attributes['country'] ?? null),
+            latitude: self::float($attributes['latitude'] ?? null),
+            longitude: self::float($attributes['longitude'] ?? null),
+            xCoordinate: self::float($attributes['x_coordinate'] ?? null),
+            yCoordinate: self::float($attributes['y_coordinate'] ?? null),
+            rpc: self::int($attributes['rpc'] ?? null),
+            localCustodianCode: self::int($attributes['local_custodian_code'] ?? null),
+            addressbasePostal: self::string($attributes['addressbase_postal'] ?? null),
+            postcodeLocator: self::string($attributes['postcode_locator'] ?? null),
+            multiOccCount: self::int($attributes['multi_occ_count'] ?? null),
+            blpuStartDate: self::string($attributes['blpu_start_date'] ?? null),
+            blpuEndDate: self::string($attributes['blpu_end_date'] ?? null),
+            blpuLastUpdateDate: self::string($attributes['blpu_last_update_date'] ?? null),
+            blpuEntryDate: self::string($attributes['blpu_entry_date'] ?? null),
+            udprn: self::string($attributes['udprn'] ?? null),
+            organisationName: self::string($attributes['organisation_name'] ?? null),
+            legalName: self::string($attributes['legal_name'] ?? null),
+            departmentName: self::string($attributes['department_name'] ?? null),
+            subBuildingName: self::string($attributes['sub_building_name'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            buildingNumber: self::int($attributes['building_number'] ?? null),
+            dependentThoroughfare: self::string($attributes['dependent_thoroughfare'] ?? null),
+            thoroughfare: self::string($attributes['thoroughfare'] ?? null),
+            doubleDependentLocality: self::string($attributes['double_dependent_locality'] ?? null),
+            dependentLocality: self::string($attributes['dependent_locality'] ?? null),
+            postTown: self::string($attributes['post_town'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            postcodeType: self::string($attributes['postcode_type'] ?? null),
+            deliveryPointSuffix: self::string($attributes['delivery_point_suffix'] ?? null),
+            poBoxNumber: self::string($attributes['po_box_number'] ?? null),
+            welshDependentThoroughfare: self::string($attributes['welsh_dependent_thoroughfare'] ?? null),
+            welshThoroughfare: self::string($attributes['welsh_thoroughfare'] ?? null),
+            welshDoubleDependentLocality: self::string($attributes['welsh_double_dependent_locality'] ?? null),
+            welshDependentLocality: self::string($attributes['welsh_dependent_locality'] ?? null),
+            welshPostTown: self::string($attributes['welsh_post_town'] ?? null),
+            dpaProcessDate: self::string($attributes['dpa_process_date'] ?? null),
+            dpaStartDate: self::string($attributes['dpa_start_date'] ?? null),
+            dpaEndDate: self::string($attributes['dpa_end_date'] ?? null),
+            dpaLastUpdateDate: self::string($attributes['dpa_last_update_date'] ?? null),
+            dpaEntryDate: self::string($attributes['dpa_entry_date'] ?? null),
+            classificationCode: self::string($attributes['classification_code'] ?? null),
+            classScheme: self::string($attributes['class_scheme'] ?? null),
+            schemeVersion: self::float($attributes['scheme_version'] ?? null),
+            classificationStartDate: self::string($attributes['classification_start_date'] ?? null),
+            classificationEndDate: self::string($attributes['classification_end_date'] ?? null),
+            classificationLastUpdateDate: self::string($attributes['classification_last_update_date'] ?? null),
+            classificationEntryDate: self::string($attributes['classification_entry_date'] ?? null),
+            organisationStartDate: self::string($attributes['organisation_start_date'] ?? null),
+            organisationEndDate: self::string($attributes['organisation_end_date'] ?? null),
+            organisationLastUpdateDate: self::string($attributes['organisation_last_update_date'] ?? null),
+            organisationEntryDate: self::string($attributes['organisation_entry_date'] ?? null),
+            lpiKey: self::string($attributes['lpi_key'] ?? null),
+            lpiLanguage: self::string($attributes['lpi_language'] ?? null),
+            lpiLogicalStatus: self::int($attributes['lpi_logical_status'] ?? null),
+            lpiStartDate: self::string($attributes['lpi_start_date'] ?? null),
+            lpiEndDate: self::string($attributes['lpi_end_date'] ?? null),
+            lpiLastUpdateDate: self::string($attributes['lpi_last_update_date'] ?? null),
+            lpiEntryDate: self::string($attributes['lpi_entry_date'] ?? null),
+            saoStartNumber: self::int($attributes['sao_start_number'] ?? null),
+            saoStartSuffix: self::string($attributes['sao_start_suffix'] ?? null),
+            saoEndNumber: self::int($attributes['sao_end_number'] ?? null),
+            saoEndSuffix: self::string($attributes['sao_end_suffix'] ?? null),
+            saoText: self::string($attributes['sao_text'] ?? null),
+            paoStartNumber: self::int($attributes['pao_start_number'] ?? null),
+            paoStartSuffix: self::string($attributes['pao_start_suffix'] ?? null),
+            paoEndNumber: self::int($attributes['pao_end_number'] ?? null),
+            paoEndSuffix: self::string($attributes['pao_end_suffix'] ?? null),
+            paoText: self::string($attributes['pao_text'] ?? null),
+            usrn: self::string($attributes['usrn'] ?? null),
+            usrnMatchIndicator: self::string($attributes['usrn_match_indicator'] ?? null),
+            areaName: self::string($attributes['area_name'] ?? null),
+            level: self::string($attributes['level'] ?? null),
+            officialFlag: self::string($attributes['official_flag'] ?? null),
+            streetRecordType: self::int($attributes['street_record_type'] ?? null),
+            swaOrgRefNaming: self::int($attributes['swa_org_ref_naming'] ?? null),
+            streetState: self::string($attributes['street_state'] ?? null),
+            streetStateDate: self::string($attributes['street_state_date'] ?? null),
+            streetSurface: self::string($attributes['street_surface'] ?? null),
+            streetClassification: self::string($attributes['street_classification'] ?? null),
+            streetStartDate: self::string($attributes['street_start_date'] ?? null),
+            streetLastUpdateDate: self::string($attributes['street_last_update_date'] ?? null),
+            streetRecordEntryDate: self::string($attributes['street_record_entry_date'] ?? null),
+            streetStartX: self::float($attributes['street_start_x'] ?? null),
+            streetStartY: self::float($attributes['street_start_y'] ?? null),
+            streetStartLat: self::float($attributes['street_start_lat'] ?? null),
+            streetStartLong: self::float($attributes['street_start_long'] ?? null),
+            streetEndX: self::float($attributes['street_end_x'] ?? null),
+            streetEndY: self::float($attributes['street_end_y'] ?? null),
+            streetEndLat: self::float($attributes['street_end_lat'] ?? null),
+            streetEndLong: self::float($attributes['street_end_long'] ?? null),
+            streetTolerance: self::int($attributes['street_tolerance'] ?? null),
+            streetDescription: self::string($attributes['street_description'] ?? null),
+            streetLocality: self::string($attributes['street_locality'] ?? null),
+            streetTown: self::string($attributes['street_town'] ?? null),
+            adminstrativeArea: self::string($attributes['adminstrative_area'] ?? null),
+            sdLanguage: self::string($attributes['sd_language'] ?? null),
+            sdStartDate: self::string($attributes['sd_start_date'] ?? null),
+            sdEndDate: self::string($attributes['sd_end_date'] ?? null),
+            sdLastUpdateDate: self::string($attributes['sd_last_update_date'] ?? null),
+            sdEntryDate: self::string($attributes['sd_entry_date'] ?? null),
+            toid: self::string($attributes['toid'] ?? null),
+            toidAddress: self::string($attributes['toid_address'] ?? null),
+            toidHighways: self::string($attributes['toid_highways'] ?? null),
+            councilTaxRef: self::string($attributes['council_tax_ref'] ?? null),
+            ndrRef: self::string($attributes['ndr_ref'] ?? null),
+            onsWardCode: self::string($attributes['ons_ward_code'] ?? null),
+            onsParishCode: self::string($attributes['ons_parish_code'] ?? null),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            suggestionLine: self::string($attributes['suggestion_line'] ?? null),
         );
     }
 

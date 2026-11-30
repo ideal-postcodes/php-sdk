@@ -27,22 +27,28 @@ final class KeyUsageResult implements ResponseContract
     private function __construct(
         /**
          * Start date in ISO 8601 format.
+         *
+         * @var string
          */
-        public readonly string $start,
+        public readonly mixed $start,
         /**
          * End date in ISO 8601 format.
+         *
+         * @var string
          */
-        public readonly string $end,
+        public readonly mixed $end,
         /**
          * Total of paid lookups performed in specified period.
+         *
+         * @var int
          */
-        public readonly int $total,
+        public readonly mixed $total,
         /**
          * An array of objects representing number of paid lookups made on specific days, ordered by date. Each object contains a `date` attribute, which represents the day and a `count` attribute, which represents the number of paid lookups made on that day.
          *
          * @var list<KeyUsageDay>
          */
-        public readonly array $dailyCount,
+        public readonly mixed $dailyCount,
     ) {}
 
     /**
@@ -51,10 +57,10 @@ final class KeyUsageResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            start: $attributes['start'] ?? throw self::missing('start'),
-            end: $attributes['end'] ?? throw self::missing('end'),
-            total: $attributes['total'] ?? throw self::missing('total'),
-            dailyCount: array_map(static fn ($item) => KeyUsageDay::from($item), ($attributes['dailyCount'] ?? throw self::missing('dailyCount'))),
+            start: self::string($attributes['start'] ?? null),
+            end: self::string($attributes['end'] ?? null),
+            total: self::int($attributes['total'] ?? null),
+            dailyCount: self::map($attributes['dailyCount'] ?? [], static fn ($item) => self::object($item, KeyUsageDay::from(...))),
         );
     }
 
@@ -64,7 +70,7 @@ final class KeyUsageResult implements ResponseContract
             'start' => $this->start,
             'end' => $this->end,
             'total' => $this->total,
-            'dailyCount' => array_map(static fn ($item) => $item->toArray(), $this->dailyCount),
+            'dailyCount' => self::exportList($this->dailyCount),
         ];
     }
 }

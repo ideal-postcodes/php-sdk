@@ -37,134 +37,184 @@ final class FodbosaAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Dataset the address originates from.
          *
          * @var 'fodbosa'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Belgium'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'BEL'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'BE'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'de'|'fr'|'nl'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * House number, duplicated from `house_number` for consistency with other datasets. It does not identify the address on its own: boxes on the same number differ only by `box_number`.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * First address line. Street name, house number and, where present, box number, rendered in the address language.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * X coordinate of the address in the BD72 / Belgian Lambert 72 (EPSG:31370) coordinate system.
+         *
+         * @var string
          */
-        public readonly string $epsg31370X,
+        public readonly mixed $epsg31370X,
         /**
          * Y coordinate of the address in the BD72 / Belgian Lambert 72 (EPSG:31370) coordinate system.
+         *
+         * @var string
          */
-        public readonly string $epsg31370Y,
+        public readonly mixed $epsg31370Y,
         /**
          * Latitude of the address in the WGS84 (EPSG:4326) coordinate system. String form of `latitude`.
+         *
+         * @var string
          */
-        public readonly string $epsg4326Lat,
+        public readonly mixed $epsg4326Lat,
         /**
          * Longitude of the address in the WGS84 (EPSG:4326) coordinate system. String form of `longitude`.
+         *
+         * @var string
          */
-        public readonly string $epsg4326Lon,
+        public readonly mixed $epsg4326Lon,
         /**
          * Address local identifier assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $addressId,
+        public readonly mixed $addressId,
         /**
          * Box or apartment number.
+         *
+         * @var string
          */
-        public readonly string $boxNumber,
+        public readonly mixed $boxNumber,
         /**
          * House number.
+         *
+         * @var string
          */
-        public readonly string $houseNumber,
+        public readonly mixed $houseNumber,
         /**
          * Municipality local identifier (NIS code) assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $municipalityId,
+        public readonly mixed $municipalityId,
         /**
          * Municipality name in German.
+         *
+         * @var string
          */
-        public readonly string $municipalityNameDe,
+        public readonly mixed $municipalityNameDe,
         /**
          * Municipality name in French.
+         *
+         * @var string
          */
-        public readonly string $municipalityNameFr,
+        public readonly mixed $municipalityNameFr,
         /**
          * Municipality name in Dutch.
+         *
+         * @var string
          */
-        public readonly string $municipalityNameNl,
+        public readonly mixed $municipalityNameNl,
         /**
          * Postal code. 4 digits, first digit non-zero.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Post town name in French.
+         *
+         * @var string
          */
-        public readonly string $postnameFr,
+        public readonly mixed $postnameFr,
         /**
          * Post town name in Dutch.
+         *
+         * @var string
          */
-        public readonly string $postnameNl,
+        public readonly mixed $postnameNl,
         /**
          * Street local identifier assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $streetId,
+        public readonly mixed $streetId,
         /**
          * Street name in German.
+         *
+         * @var string
          */
-        public readonly string $streetnameDe,
+        public readonly mixed $streetnameDe,
         /**
          * Street name in French.
+         *
+         * @var string
          */
-        public readonly string $streetnameFr,
+        public readonly mixed $streetnameFr,
         /**
          * Street name in Dutch.
+         *
+         * @var string
          */
-        public readonly string $streetnameNl,
+        public readonly mixed $streetnameNl,
         /**
          * ISO 3166-2 code of the region in which the address is located. One of `BE-BRU` (Brussels Capital Region), `BE-VLG` (Flanders) or `BE-WAL` (Wallonia).
+         *
+         * @var string
          */
-        public readonly string $regionCode,
+        public readonly mixed $regionCode,
         /**
          * Address lifecycle status assigned by the data supplier. Only `current` addresses are indexed and served, so this is always `current`. The supplier's remaining codes (`proposed`, `reserved`, `retired`, `rejected`) are filtered out.
+         *
+         * @var string
          */
-        public readonly string $status,
+        public readonly mixed $status,
     ) {}
 
     /**
@@ -173,36 +223,36 @@ final class FodbosaAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            epsg31370X: $attributes['epsg_31370_x'] ?? throw self::missing('epsg_31370_x'),
-            epsg31370Y: $attributes['epsg_31370_y'] ?? throw self::missing('epsg_31370_y'),
-            epsg4326Lat: $attributes['epsg_4326_lat'] ?? throw self::missing('epsg_4326_lat'),
-            epsg4326Lon: $attributes['epsg_4326_lon'] ?? throw self::missing('epsg_4326_lon'),
-            addressId: $attributes['address_id'] ?? throw self::missing('address_id'),
-            boxNumber: $attributes['box_number'] ?? throw self::missing('box_number'),
-            houseNumber: $attributes['house_number'] ?? throw self::missing('house_number'),
-            municipalityId: $attributes['municipality_id'] ?? throw self::missing('municipality_id'),
-            municipalityNameDe: $attributes['municipality_name_de'] ?? throw self::missing('municipality_name_de'),
-            municipalityNameFr: $attributes['municipality_name_fr'] ?? throw self::missing('municipality_name_fr'),
-            municipalityNameNl: $attributes['municipality_name_nl'] ?? throw self::missing('municipality_name_nl'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            postnameFr: $attributes['postname_fr'] ?? throw self::missing('postname_fr'),
-            postnameNl: $attributes['postname_nl'] ?? throw self::missing('postname_nl'),
-            streetId: $attributes['street_id'] ?? throw self::missing('street_id'),
-            streetnameDe: $attributes['streetname_de'] ?? throw self::missing('streetname_de'),
-            streetnameFr: $attributes['streetname_fr'] ?? throw self::missing('streetname_fr'),
-            streetnameNl: $attributes['streetname_nl'] ?? throw self::missing('streetname_nl'),
-            regionCode: $attributes['region_code'] ?? throw self::missing('region_code'),
-            status: $attributes['status'] ?? throw self::missing('status'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            language: $attributes['language'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            epsg31370X: self::string($attributes['epsg_31370_x'] ?? null),
+            epsg31370Y: self::string($attributes['epsg_31370_y'] ?? null),
+            epsg4326Lat: self::string($attributes['epsg_4326_lat'] ?? null),
+            epsg4326Lon: self::string($attributes['epsg_4326_lon'] ?? null),
+            addressId: self::string($attributes['address_id'] ?? null),
+            boxNumber: self::string($attributes['box_number'] ?? null),
+            houseNumber: self::string($attributes['house_number'] ?? null),
+            municipalityId: self::string($attributes['municipality_id'] ?? null),
+            municipalityNameDe: self::string($attributes['municipality_name_de'] ?? null),
+            municipalityNameFr: self::string($attributes['municipality_name_fr'] ?? null),
+            municipalityNameNl: self::string($attributes['municipality_name_nl'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            postnameFr: self::string($attributes['postname_fr'] ?? null),
+            postnameNl: self::string($attributes['postname_nl'] ?? null),
+            streetId: self::string($attributes['street_id'] ?? null),
+            streetnameDe: self::string($attributes['streetname_de'] ?? null),
+            streetnameFr: self::string($attributes['streetname_fr'] ?? null),
+            streetnameNl: self::string($attributes['streetname_nl'] ?? null),
+            regionCode: self::string($attributes['region_code'] ?? null),
+            status: self::string($attributes['status'] ?? null),
         );
     }
 

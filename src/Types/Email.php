@@ -27,33 +27,43 @@ final class Email implements ResponseContract
         /**
          * @var 'deliverable'|'not_deliverable'
          */
-        public readonly string $result,
+        public readonly mixed $result,
         /**
          * Returns `true` if the email can be delivered
+         *
+         * @var bool
          */
-        public readonly bool $deliverable,
+        public readonly mixed $deliverable,
         /**
          * Returns `true` if email comes from a disposable email service like temp-mail
+         *
+         * @var bool
          */
-        public readonly bool $disposable,
+        public readonly mixed $disposable,
         /**
          * Returns `true` if the email originates from a free service like Outlook or Gmail.
+         *
+         * @var bool
          */
-        public readonly bool $free,
+        public readonly mixed $free,
         /**
          * Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc
+         *
+         * @var bool
          */
-        public readonly bool $role,
+        public readonly mixed $role,
         /**
          * Returns `true` if this domain accepts all emails regardless of username
+         *
+         * @var bool
          */
-        public readonly bool $catchall,
+        public readonly mixed $catchall,
         /**
          * Returns an array of suggested email addresses if the email address is not deliverable. The suggested emails are not validated.
          *
          * @var list<string>
          */
-        public readonly array $suggestions,
+        public readonly mixed $suggestions,
     ) {}
 
     /**
@@ -62,13 +72,13 @@ final class Email implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            result: $attributes['result'] ?? throw self::missing('result'),
-            deliverable: $attributes['deliverable'] ?? throw self::missing('deliverable'),
-            disposable: $attributes['disposable'] ?? throw self::missing('disposable'),
-            free: $attributes['free'] ?? throw self::missing('free'),
-            role: $attributes['role'] ?? throw self::missing('role'),
-            catchall: $attributes['catchall'] ?? throw self::missing('catchall'),
-            suggestions: $attributes['suggestions'] ?? throw self::missing('suggestions'),
+            result: $attributes['result'] ?? null,
+            deliverable: $attributes['deliverable'] ?? null,
+            disposable: $attributes['disposable'] ?? null,
+            free: $attributes['free'] ?? null,
+            role: $attributes['role'] ?? null,
+            catchall: $attributes['catchall'] ?? null,
+            suggestions: self::map($attributes['suggestions'] ?? [], static fn ($item) => self::string($item)),
         );
     }
 

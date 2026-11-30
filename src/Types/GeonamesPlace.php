@@ -30,122 +30,166 @@ final class GeonamesPlace implements ResponseContract
     private function __construct(
         /**
          * Unique place ID
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Indicates the provenance of a place
          *
          * @var 'geonames'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Unique identifier for GeoNames place
+         *
+         * @var int
          */
-        public readonly int $geonameid,
+        public readonly mixed $geonameid,
         /**
          * Place name (UTF8)
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * Place name (ASCII). Empty string if not available
+         *
+         * @var string
          */
-        public readonly string $asciiname,
+        public readonly mixed $asciiname,
         /**
          * List of alternate names for the place
          *
          * @var list<string>
          */
-        public readonly array $alternatenames,
+        public readonly mixed $alternatenames,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * GeoNames single letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed
          *
          * @var 'A'|'P'
          */
-        public readonly string $featureClass,
+        public readonly mixed $featureClass,
         /**
          * Full GeoNames feature code (http://www.geonames.org/export/codes.html)
+         *
+         * @var string
          */
-        public readonly string $featureCode,
+        public readonly mixed $featureCode,
         /**
          * 2 letter ISO country code. Empty string if not available
+         *
+         * @var string
          */
-        public readonly string $countryCode,
+        public readonly mixed $countryCode,
         /**
          * 3 letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved
+         *
+         * @var string
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * List of other country codes mapping to this place
          *
          * @var list<string>
          */
-        public readonly array $cc2,
+        public readonly mixed $cc2,
         /**
          * Name of first administrative area. Empty string if not available
+         *
+         * @var string
          */
-        public readonly string $admin1Name,
+        public readonly mixed $admin1Name,
         /**
          * GeoName ID for first administrative area
+         *
+         * @var int|null
          */
-        public readonly ?int $admin1Geonameid,
+        public readonly mixed $admin1Geonameid,
         /**
          * Fipscode (subject to change to iso code)
+         *
+         * @var string
          */
-        public readonly string $admin1Code,
+        public readonly mixed $admin1Code,
         /**
          * Name of second administrative area. Empty string if not available
+         *
+         * @var string
          */
-        public readonly string $admin2Name,
+        public readonly mixed $admin2Name,
         /**
          * GeoName ID for second administrative area
+         *
+         * @var int|null
          */
-        public readonly ?int $admin2Geonameid,
+        public readonly mixed $admin2Geonameid,
         /**
          * Code for the second administrative division
+         *
+         * @var string
          */
-        public readonly string $admin2Code,
+        public readonly mixed $admin2Code,
         /**
          * Code for third level administrative division
+         *
+         * @var string
          */
-        public readonly string $admin3Code,
+        public readonly mixed $admin3Code,
         /**
          * Code for fourth level administrative division
+         *
+         * @var string
          */
-        public readonly string $admin4Code,
+        public readonly mixed $admin4Code,
         /**
          * Population at place. Represented as a string as it can be larger than a 32 bit integer
+         *
+         * @var string
          */
-        public readonly string $population,
+        public readonly mixed $population,
         /**
          * Elevation in metres. `null` if not available
+         *
+         * @var int|null
          */
-        public readonly ?int $elevation,
+        public readonly mixed $elevation,
         /**
          * Digital elevation model (srtm3 or gtopo30), average elevation in metres
+         *
+         * @var int|null
          */
-        public readonly ?int $dem,
+        public readonly mixed $dem,
         /**
          * The IANA timezone ID. Empty string if not available
+         *
+         * @var string
          */
-        public readonly string $timezone,
+        public readonly mixed $timezone,
         /**
          * Date the GeoNames record was last modified
+         *
+         * @var string
          */
-        public readonly string $modificationDate,
+        public readonly mixed $modificationDate,
     ) {}
 
     /**
@@ -154,33 +198,33 @@ final class GeonamesPlace implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            geonameid: $attributes['geonameid'] ?? throw self::missing('geonameid'),
-            name: $attributes['name'] ?? throw self::missing('name'),
-            asciiname: $attributes['asciiname'] ?? throw self::missing('asciiname'),
-            alternatenames: $attributes['alternatenames'] ?? throw self::missing('alternatenames'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            featureClass: $attributes['feature_class'] ?? throw self::missing('feature_class'),
-            featureCode: $attributes['feature_code'] ?? throw self::missing('feature_code'),
-            countryCode: $attributes['country_code'] ?? throw self::missing('country_code'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            cc2: $attributes['cc2'] ?? throw self::missing('cc2'),
-            admin1Name: $attributes['admin1_name'] ?? throw self::missing('admin1_name'),
-            admin1Geonameid: $attributes['admin1_geonameid'] ?? null,
-            admin1Code: $attributes['admin1_code'] ?? throw self::missing('admin1_code'),
-            admin2Name: $attributes['admin2_name'] ?? throw self::missing('admin2_name'),
-            admin2Geonameid: $attributes['admin2_geonameid'] ?? null,
-            admin2Code: $attributes['admin2_code'] ?? throw self::missing('admin2_code'),
-            admin3Code: $attributes['admin3_code'] ?? throw self::missing('admin3_code'),
-            admin4Code: $attributes['admin4_code'] ?? throw self::missing('admin4_code'),
-            population: $attributes['population'] ?? throw self::missing('population'),
-            elevation: $attributes['elevation'] ?? null,
-            dem: $attributes['dem'] ?? null,
-            timezone: $attributes['timezone'] ?? throw self::missing('timezone'),
-            modificationDate: $attributes['modification_date'] ?? throw self::missing('modification_date'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            geonameid: self::int($attributes['geonameid'] ?? null),
+            name: self::string($attributes['name'] ?? null),
+            asciiname: self::string($attributes['asciiname'] ?? null),
+            alternatenames: self::map($attributes['alternatenames'] ?? [], static fn ($item) => self::string($item)),
+            language: $attributes['language'] ?? null,
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            featureClass: $attributes['feature_class'] ?? null,
+            featureCode: self::string($attributes['feature_code'] ?? null),
+            countryCode: self::string($attributes['country_code'] ?? null),
+            countryIso: self::string($attributes['country_iso'] ?? null),
+            cc2: self::map($attributes['cc2'] ?? [], static fn ($item) => self::string($item)),
+            admin1Name: self::string($attributes['admin1_name'] ?? null),
+            admin1Geonameid: self::int($attributes['admin1_geonameid'] ?? null),
+            admin1Code: self::string($attributes['admin1_code'] ?? null),
+            admin2Name: self::string($attributes['admin2_name'] ?? null),
+            admin2Geonameid: self::int($attributes['admin2_geonameid'] ?? null),
+            admin2Code: self::string($attributes['admin2_code'] ?? null),
+            admin3Code: self::string($attributes['admin3_code'] ?? null),
+            admin4Code: self::string($attributes['admin4_code'] ?? null),
+            population: self::string($attributes['population'] ?? null),
+            elevation: self::int($attributes['elevation'] ?? null),
+            dem: self::int($attributes['dem'] ?? null),
+            timezone: self::string($attributes['timezone'] ?? null),
+            modificationDate: self::string($attributes['modification_date'] ?? null),
         );
     }
 

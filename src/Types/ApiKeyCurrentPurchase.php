@@ -26,16 +26,22 @@ final class ApiKeyCurrentPurchase implements ResponseContract
     private function __construct(
         /**
          * `string` or `null` The date when this purchase will expire in simplified extended ISO format (ISO 8601). This is typically 365 days from the time of first use. This field will be `null` if the purchase has not yet been used.
+         *
+         * @var string|null
          */
-        public readonly ?string $expires,
+        public readonly mixed $expires,
         /**
          * Number of procured lookups from this purchase.
+         *
+         * @var int
          */
-        public readonly int $purchased,
+        public readonly mixed $purchased,
         /**
          * Number of consumed lookups off this purchase.
+         *
+         * @var int
          */
-        public readonly int $consumed,
+        public readonly mixed $consumed,
     ) {}
 
     /**
@@ -44,9 +50,9 @@ final class ApiKeyCurrentPurchase implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            expires: $attributes['expires'] ?? null,
-            purchased: $attributes['purchased'] ?? throw self::missing('purchased'),
-            consumed: $attributes['consumed'] ?? throw self::missing('consumed'),
+            expires: self::string($attributes['expires'] ?? null),
+            purchased: self::int($attributes['purchased'] ?? null),
+            consumed: self::int($attributes['consumed'] ?? null),
         );
     }
 

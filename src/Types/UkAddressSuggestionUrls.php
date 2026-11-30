@@ -26,12 +26,16 @@ final class UkAddressSuggestionUrls implements ResponseContract
     private function __construct(
         /**
          * URL to retrieve the entire details for a given address suggestion by the UDPRN
+         *
+         * @var string
          */
-        public readonly string $udprn,
+        public readonly mixed $udprn,
         /**
          * Optionally returned field, to retrieve the entire details for a suggested Multiple Residence household
+         *
+         * @var string|null
          */
-        public readonly ?string $umprn,
+        public readonly mixed $umprn,
     ) {}
 
     /**
@@ -40,8 +44,8 @@ final class UkAddressSuggestionUrls implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            udprn: $attributes['udprn'] ?? throw self::missing('udprn'),
-            umprn: $attributes['umprn'] ?? null,
+            udprn: self::string($attributes['udprn'] ?? null),
+            umprn: self::string($attributes['umprn'] ?? null),
         );
     }
 

@@ -28,16 +28,18 @@ final class ApiKeyResponse implements ResponseContract
     private function __construct(
         /**
          * Key
+         *
+         * @var ApiKey
          */
-        public readonly ApiKey $result,
+        public readonly mixed $result,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
+        public readonly mixed $message,
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
     ) {}
 
     /**
@@ -46,16 +48,16 @@ final class ApiKeyResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            result: ApiKey::from(($attributes['result'] ?? throw self::missing('result'))),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            code: $attributes['code'] ?? throw self::missing('code'),
+            result: self::object($attributes['result'] ?? null, ApiKey::from(...)),
+            message: $attributes['message'] ?? null,
+            code: $attributes['code'] ?? null,
         );
     }
 
     public function toArray(): array
     {
         return [
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
             'message' => $this->message,
             'code' => $this->code,
         ];

@@ -27,33 +27,43 @@ final class UnknownEmail implements ResponseContract
         /**
          * @var 'unknown'
          */
-        public readonly string $result,
+        public readonly mixed $result,
         /**
          * Deliverability is not known
+         *
+         * @var null
          */
-        public readonly null $deliverable,
+        public readonly mixed $deliverable,
         /**
          * Disposability is not known
+         *
+         * @var null
          */
-        public readonly null $disposable,
+        public readonly mixed $disposable,
         /**
          * Free email provider is not known
+         *
+         * @var null
          */
-        public readonly null $free,
+        public readonly mixed $free,
         /**
          * Role is not known
+         *
+         * @var null
          */
-        public readonly null $role,
+        public readonly mixed $role,
         /**
          * Catch-all status is not known
+         *
+         * @var null
          */
-        public readonly null $catchall,
+        public readonly mixed $catchall,
         /**
          * Suggestions will be empty
          *
          * @var list<string>
          */
-        public readonly array $suggestions,
+        public readonly mixed $suggestions,
     ) {}
 
     /**
@@ -62,13 +72,13 @@ final class UnknownEmail implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            result: $attributes['result'] ?? throw self::missing('result'),
+            result: $attributes['result'] ?? null,
             deliverable: $attributes['deliverable'] ?? null,
             disposable: $attributes['disposable'] ?? null,
             free: $attributes['free'] ?? null,
             role: $attributes['role'] ?? null,
             catchall: $attributes['catchall'] ?? null,
-            suggestions: $attributes['suggestions'] ?? throw self::missing('suggestions'),
+            suggestions: self::map($attributes['suggestions'] ?? [], static fn ($item) => self::string($item)),
         );
     }
 

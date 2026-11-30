@@ -67,188 +67,256 @@ final class Address implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Indicates the provenance of an address.
          *
          * @var 'paf'|'pafw'|'pafa'|'mr'|'nyb'|'usps'|'ecaf'|'ecad'|'ab'|'abp'|'herewe'|'heret'|'heresa'|'hereo'|'herena'|'heremeas'|'heremea'|'herem'|'herei'|'herehk'|'hereee'|'hereap'|'gnaf'|'kadaster'|'kartverket'|'sdfi'|'cannar'|'fodbosa'|'mois'|'upujp'|'bev'|'ban'|'swt'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'GBR'|'IMN'|'JEY'|'GGY'|'USA'|'PRI'|'GUM'|'IRL'|'VAT'|'FRA'|'GRL'|'NLD'|'LUX'|'AUT'|'GIB'|'LIE'|'FIN'|'ISL'|'CHE'|'PRT'|'BEL'|'MCO'|'ITA'|'FRO'|'NOR'|'DNK'|'SMR'|'MLT'|'AND'|'SWE'|'DEU'|'ESP'|'SJM'|'BRN'|'IDN'|'KHM'|'MMR'|'MYS'|'PHL'|'SGP'|'THA'|'TLS'|'VNM'|'ALB'|'ARM'|'AZE'|'BGR'|'BIH'|'BLR'|'CYP'|'CZE'|'EST'|'GEO'|'GRC'|'HRV'|'HUN'|'KAZ'|'KGZ'|'LTU'|'LVA'|'MDA'|'MKD'|'MNE'|'POL'|'ROU'|'RUS'|'SRB'|'SVK'|'SVN'|'TUR'|'UKR'|'UZB'|'XKX'|'HKG'|'BGD'|'IND'|'LKA'|'MAC'|'AGO'|'ARE'|'BFA'|'BHR'|'BWA'|'CMR'|'EGY'|'GHA'|'ISR'|'JOR'|'KEN'|'KWT'|'LBN'|'LSO'|'MAR'|'MOZ'|'MUS'|'MYT'|'NAM'|'NGA'|'OMN'|'QAT'|'REU'|'SAU'|'SEN'|'SWZ'|'TUN'|'ZAF'|'ZMB'|'ZWE'|'BHS'|'BLZ'|'BMU'|'CAN'|'CRI'|'CYM'|'DOM'|'GTM'|'HND'|'HTI'|'JAM'|'MEX'|'NIC'|'PAN'|'SLV'|'VGB'|'AUS'|'CCK'|'CXR'|'FJI'|'NCL'|'NFK'|'NZL'|'PYF'|'TON'|'VUT'|'ABW'|'ARG'|'BLM'|'BOL'|'BRA'|'BRB'|'CHL'|'COL'|'CUW'|'DMA'|'ECU'|'GLP'|'GUF'|'GUY'|'MAF'|'MTQ'|'PER'|'PRY'|'SUR'|'TTO'|'URY'|'VEN'|'TWN'|'CHN'|'JPN'|'KOR'|'LAO'|'MNG'|'PNG'|'PRK'|'SLB'|'TJK'|'TKM'|'BTN'|'IOT'|'MDV'|'NPL'|'PAK'|'AFG'|'BDI'|'BEN'|'CAF'|'CIV'|'COD'|'COG'|'COM'|'CPV'|'DJI'|'DZA'|'ERI'|'ESH'|'ETH'|'GAB'|'GIN'|'GMB'|'GNB'|'GNQ'|'IRN'|'IRQ'|'LBR'|'LBY'|'MDG'|'MLI'|'MRT'|'MWI'|'NER'|'RWA'|'SHN'|'SLE'|'SOM'|'SSD'|'STP'|'SYC'|'TCD'|'TGO'|'TZA'|'UGA'|'SDN'|'SYR'|'YEM'|'CUB'|'SPM'|'TCA'|'COK'|'KIR'|'NIU'|'NRU'|'PCN'|'TKL'|'TUV'|'WLF'|'WSM'|'AIA'|'ATG'|'BES'|'FLK'|'GRD'|'KNA'|'LCA'|'MSR'|'SGS'|'SXM'|'VCT'|'ASM'|'FSM'|'MHL'|'MNP'|'PLW'|'VIR'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'GB'|'IM'|'JE'|'GG'|'US'|'PR'|'GU'|'IE'|'VA'|'FR'|'GL'|'NL'|'LU'|'AT'|'GI'|'LI'|'FI'|'IS'|'CH'|'PT'|'BE'|'MC'|'IT'|'FO'|'NO'|'DK'|'SM'|'MT'|'AD'|'SE'|'DE'|'ES'|'SJ'|'BS'|'BZ'|'BM'|'CA'|'CR'|'KY'|'DO'|'GT'|'HN'|'HT'|'JM'|'MX'|'NI'|'PA'|'SV'|'VG'|'AU'|'CC'|'CX'|'FJ'|'NC'|'NF'|'NZ'|'PF'|'TO'|'VU'|'AW'|'AR'|'BL'|'BO'|'BR'|'BB'|'CL'|'CO'|'CW'|'DM'|'EC'|'GP'|'GD'|'GF'|'GY'|'MF'|'MQ'|'PE'|'PY'|'SR'|'TT'|'UY'|'VE'|'TW'|'BN'|'ID'|'KH'|'MM'|'MY'|'PH'|'SG'|'TH'|'TL'|'VN'|'AL'|'AM'|'AZ'|'BG'|'BA'|'BY'|'CY'|'CZ'|'EE'|'GE'|'GR'|'HR'|'HU'|'KZ'|'KG'|'XK'|'LT'|'LV'|'MD'|'MK'|'ME'|'PL'|'RO'|'RU'|'RS'|'SK'|'SI'|'TR'|'UA'|'UZ'|'HK'|'BD'|'IN'|'LK'|'MO'|'AO'|'AE'|'BF'|'BH'|'BW'|'CM'|'EG'|'GH'|'IL'|'JO'|'KE'|'KW'|'LB'|'LS'|'MA'|'MZ'|'MU'|'YT'|'NA'|'NG'|'OM'|'QA'|'RE'|'SA'|'SN'|'SZ'|'TN'|'ZA'|'ZM'|'ZW'|'CN'|'JP'|'KR'|'LA'|'MN'|'PG'|'KP'|'SB'|'TJ'|'TM'|'BT'|'IO'|'MV'|'NP'|'PK'|'AF'|'BI'|'BJ'|'CF'|'CI'|'CD'|'CG'|'KM'|'CV'|'DJ'|'DZ'|'ER'|'EH'|'ET'|'GA'|'GN'|'GM'|'GW'|'GQ'|'IR'|'IQ'|'LR'|'LY'|'MG'|'ML'|'MR'|'MW'|'NE'|'RW'|'SH'|'SL'|'SO'|'SS'|'ST'|'SC'|'TD'|'TG'|'TZ'|'UG'|'SD'|'SY'|'YE'|'CU'|'PM'|'TC'|'CK'|'KI'|'NU'|'NR'|'PN'|'TK'|'TV'|'WF'|'WS'|'AI'|'AG'|'BQ'|'FK'|'KN'|'LC'|'MS'|'GS'|'SX'|'VC'|'AS'|'FM'|'MH'|'MP'|'PW'|'VI'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'United Kingdom'|'England'|'Scotland'|'Wales'|'Northern Ireland'|'Isle of Man'|'Jersey'|'Guernsey'|'Channel Islands'|'Guam'|'United States'|'Puerto Rico'|'Ireland'|'Vatican City'|'France'|'Greenland'|'Netherlands'|'Luxembourg'|'Austria'|'Gibraltar'|'Liechtenstein'|'Finland'|'Iceland'|'Switzerland'|'Portugal'|'Belgium'|'Monaco'|'Italy'|'Faroe Islands'|'Norway'|'Denmark'|'San Marino'|'Malta'|'Andorra'|'Sweden'|'Germany'|'Spain'|'Svalbard and Jan Mayen'|'Bahamas'|'Belize'|'Bermuda'|'Canada'|'Costa Rica'|'Cayman Islands'|'Dominican Republic'|'Guatemala'|'Honduras'|'Haiti'|'Jamaica'|'Mexico'|'Nicaragua'|'Panama'|'El Salvador'|'British Virgin Islands'|'Australia'|'Cocos (Keeling) Islands'|'Christmas Island'|'Fiji'|'New Caledonia'|'Norfolk Island'|'New Zealand'|'French Polynesia'|'Tonga'|'Vanuatu'|'Aruba'|'Argentina'|'Saint Barthélemy'|'Bolivia'|'Brazil'|'Barbados'|'Chile'|'Colombia'|'Curaçao'|'Dominica'|'Ecuador'|'Guadeloupe'|'Grenada'|'French Guiana'|'Guyana'|'Saint Martin (French part)'|'Martinique'|'Peru'|'Paraguay'|'Suriname'|'Trinidad and Tobago'|'Uruguay'|'Venezuela'|'Taiwan'|'Brunei Darussalam'|'Indonesia'|'Cambodia'|'Myanmar'|'Malaysia'|'Philippines'|'Singapore'|'Thailand'|'Timor-Leste'|'Vietnam'|'Albania'|'Armenia'|'Azerbaijan'|'Bulgaria'|'Bosnia and Herzegovina'|'Belarus'|'Cyprus'|'Czech Republic'|'Estonia'|'Georgia'|'Greece'|'Croatia'|'Hungary'|'Kazakhstan'|'Kyrgyzstan'|'Kosovo'|'Lithuania'|'Latvia'|'Moldova'|'North Macedonia'|'Montenegro'|'Poland'|'Romania'|'Russia'|'Serbia'|'Slovakia'|'Slovenia'|'Turkey'|'Ukraine'|'Uzbekistan'|'Hong Kong'|'Bangladesh'|'India'|'Sri Lanka'|'Macau'|'Angola'|'United Arab Emirates'|'Burkina Faso'|'Bahrain'|'Botswana'|'Cameroon'|'Egypt'|'Ghana'|'Israel'|'Jordan'|'Kenya'|'Kuwait'|'Lebanon'|'Lesotho'|'Morocco'|'Mozambique'|'Mauritius'|'Mayotte'|'Namibia'|'Nigeria'|'Oman'|'Qatar'|'Réunion'|'Saudi Arabia'|'Senegal'|'Eswatini'|'Tunisia'|'South Africa'|'Zambia'|'Zimbabwe'|'China'|'Japan'|'South Korea'|'Laos'|'Mongolia'|'Papua New Guinea'|'North Korea'|'Solomon Islands'|'Tajikistan'|'Turkmenistan'|'Bhutan'|'British Indian Ocean Territory'|'Maldives'|'Nepal'|'Pakistan'|'Afghanistan'|'Burundi'|'Benin'|'Central African Republic'|'Côte d\'Ivoire'|'Democratic Republic of the Congo'|'Republic of the Congo'|'Comoros'|'Cape Verde'|'Djibouti'|'Algeria'|'Eritrea'|'Western Sahara'|'Ethiopia'|'Gabon'|'Guinea'|'Gambia'|'Guinea-Bissau'|'Equatorial Guinea'|'Iran'|'Iraq'|'Liberia'|'Libya'|'Madagascar'|'Mali'|'Mauritania'|'Malawi'|'Niger'|'Rwanda'|'Saint Helena'|'Sierra Leone'|'Somalia'|'South Sudan'|'São Tomé and Príncipe'|'Seychelles'|'Chad'|'Togo'|'Tanzania'|'Uganda'|'Sudan'|'Syria'|'Yemen'|'Cuba'|'Saint Pierre and Miquelon'|'Turks and Caicos Islands'|'Cook Islands'|'Kiribati'|'Niue'|'Nauru'|'Pitcairn Islands'|'Tokelau'|'Tuvalu'|'Wallis and Futuna'|'Samoa'|'Anguilla'|'Antigua and Barbuda'|'Bonaire, Sint Eustatius and Saba'|'Falkland Islands (Malvinas)'|'Saint Kitts and Nevis'|'Saint Lucia'|'Montserrat'|'South Georgia and the South Sandwich Islands'|'Sint Maarten (Dutch part)'|'Saint Vincent and the Grenadines'|'American Samoa'|'Federated States of Micronesia'|'Marshall Islands'|'Northern Mariana Islands'|'Palau'|'United States Virgin Islands'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * First address line. Often contains premise and thoroughfare information. For a commercial premise the first line is the full name of the registered organisation. Never empty.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line. Often contains thoroughfare and locality information. May be empty.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Third address line. Takes the address elements left after `line_1` and `line_2` are filled; where the address needs more than three lines the remaining elements are joined into `line_3`, comma separated. May be empty.
+         *
+         * @var string
          */
-        public readonly string $line3,
+        public readonly mixed $line3,
         /**
          * The town or city used to route mail to the address. For UK addresses this is the Royal Mail post town, which is a routing instruction rather than the nearest town geographically. Present on every address.
+         *
+         * @var string
          */
-        public readonly string $postTown,
+        public readonly mixed $postTown,
         /**
          * Correctly formatted postcode. Capitalised and spaced. Empty (`""`) where the address has no postcode.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Whatever county data is available for the address. Normally the postal county. If that is not present it falls back to the administrative county, then to the traditional county. May be empty where none of the three is present.
+         *
+         * @var string
          */
-        public readonly string $county,
+        public readonly mixed $county,
         /**
          * Short code representing the county or province. May be empty (`""`)
+         *
+         * @var string
          */
-        public readonly string $countyCode,
+        public readonly mixed $countyCode,
         /**
          * UPRN stands for Unique Property Reference Number and is maintained by the Ordnance Survey (OS). Local governments in the UK have allocated a unique number for each land or property.
+         *
+         * @var string
          */
-        public readonly string $uprn,
+        public readonly mixed $uprn,
         /**
          * UDPRN stands for 'Unique Delivery Point Reference Number'. Royal Mail assigns a unique UDPRN code for each premise on PAF. Simple, unique reference number for each Delivery Point. Unlikely to be reused when an address expires.
          *
          * @var int|''
          */
-        public readonly int|string $udprn,
+        public readonly mixed $udprn,
         /**
          * A small minority of individual premises (as identified by a UDPRN) may have multiple occupants behind the same letterbox. These are known as Multiple Residence occupants and can be queried via the Multiple Residence dataset. Simple, unique reference number for each Multiple Residence occupant.
+         *
+         * @var string|float
          */
-        public readonly string|float $umprn,
+        public readonly mixed $umprn,
         /**
          * The first part of a postcode is known as the outward code. e.g. The outward code of BR8 7RE is BR8. Enables mail to be sorted to the correct local area for delivery. This part of the code contains the area and the district to which the mail is to be delivered, e.g. 'PO1', 'SW1A' or 'B23'.
+         *
+         * @var string
          */
-        public readonly string $postcodeOutward,
+        public readonly mixed $postcodeOutward,
         /**
          * The second part of a postcode is known as the inward code. e.g. The inward code of BR8 7RE is 7RE.
+         *
+         * @var string
          */
-        public readonly string $postcodeInward,
+        public readonly mixed $postcodeInward,
         /**
          * A locality that qualifies the thoroughfare. Used where the same thoroughfare name occurs more than once in a post town and no dependant thoroughfare distinguishes them. May be empty.
+         *
+         * @var string
          */
-        public readonly string $dependantLocality,
+        public readonly mixed $dependantLocality,
         /**
          * Supplements dependant locality. Supplied where the dependant locality itself occurs twice in the same locality. May be empty.
+         *
+         * @var string
          */
-        public readonly string $doubleDependantLocality,
+        public readonly mixed $doubleDependantLocality,
         /**
          * Also known as the street or road name. May be empty.
+         *
+         * @var string
          */
-        public readonly string $thoroughfare,
+        public readonly mixed $thoroughfare,
         /**
          * Supplements thoroughfare. Used where a thoroughfare name occurs twice in the same post town, to identify the address uniquely. May be empty.
+         *
+         * @var string
          */
-        public readonly string $dependantThoroughfare,
+        public readonly mixed $dependantThoroughfare,
         /**
          * Number identifying the premise on a thoroughfare or dependant thoroughfare. May be empty.
+         *
+         * @var string
          */
-        public readonly string $buildingNumber,
+        public readonly mixed $buildingNumber,
         /**
          * Name of a residential or commercial premise. May be empty.
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * Identifies a unit where a premise is split into flats, apartments or business units. Cannot be present without either building_name or building_number. E.g. Flat 1, A, 10B. May be empty.
+         *
+         * @var string
          */
-        public readonly string $subBuildingName,
+        public readonly mixed $subBuildingName,
         /**
          * PO Box number for the address, occasionally a combination of numbers and letters. Allocated to Large User postcodes only. May be empty.
+         *
+         * @var string
          */
-        public readonly string $poBox,
+        public readonly mixed $poBox,
         /**
          * Supplements organisation name to identify a department within the organisation. May be empty.
+         *
+         * @var string
          */
-        public readonly string $departmentName,
+        public readonly mixed $departmentName,
         /**
          * Name of the business or organisation at this address. May be empty.
+         *
+         * @var string
          */
-        public readonly string $organisationName,
+        public readonly mixed $organisationName,
         /**
          * Royal Mail postcode user type. UK addresses only.
          *
          * @var 'S'|'L'|''
          */
-        public readonly string $postcodeType,
+        public readonly mixed $postcodeType,
         /**
          * `Y` where an organisation is present at a small user postcode. Empty (`""`) otherwise. UK addresses only.
+         *
+         * @var string
          */
-        public readonly string $suOrganisationIndicator,
+        public readonly mixed $suOrganisationIndicator,
         /**
          * Two-character code (the first numeric, the second alphabetical) which, added to the postcode, uniquely identifies a delivery point. May be reused once a delivery point is deleted, though not until every remaining code in the range has been allocated. Always `1A` for a large user postcode, since each large user has its own postcode. Empty (`""`) where not available.
+         *
+         * @var string
          */
-        public readonly string $deliveryPointSuffix,
+        public readonly mixed $deliveryPointSuffix,
         /**
          * A pre-computed string which sensibly combines building_number, building_name and sub_building_name. Those three fields hold raw dataset values and can be difficult to parse if you are unaware of how they work together, so we also provide this single, simple premise string. Ideal if you want to pull premise information and thoroughfare information separately instead of using our address lines data.
+         *
+         * @var string
          */
-        public readonly string $premise,
+        public readonly mixed $premise,
         /**
          * The current administrative county to which the postcode has been assigned.
+         *
+         * @var string
          */
-        public readonly string $administrativeCounty,
+        public readonly mixed $administrativeCounty,
         /**
          * Postal counties were used for the distribution of mail before the Postcode system was introduced in the 1970s. The Former Postal County was the Administrative County at the time. This data rarely changes. May be empty.
+         *
+         * @var string
          */
-        public readonly string $postalCounty,
+        public readonly mixed $postalCounty,
         /**
          * Traditional counties are provided by the Association of British Counties. It is historical data, and can date from the 1800s. May be empty.
+         *
+         * @var string
          */
-        public readonly string $traditionalCounty,
+        public readonly mixed $traditionalCounty,
         /**
          * The current district/unitary authority to which the postcode has been assigned. May be empty.
+         *
+         * @var string
          */
-        public readonly string $district,
+        public readonly mixed $district,
         /**
          * The current administrative/electoral area to which the postcode has been assigned. May be empty for a small number of addresses.
+         *
+         * @var string
          */
-        public readonly string $ward,
+        public readonly mixed $ward,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * Eastings reference using the [Ordnance Survey National Grid reference system](https://en.wikipedia.org/wiki/Ordnance_Survey_National_Grid).
+         *
+         * @var string|float
          */
-        public readonly string|float $eastings,
+        public readonly mixed $eastings,
         /**
          * Northings reference using the [Ordnance Survey National Grid reference system](https://en.wikipedia.org/wiki/Ordnance_Survey_National_Grid).
+         *
+         * @var string|float
          */
-        public readonly string|float $northings,
+        public readonly mixed $northings,
         /**
          * The raw dataset record backing an address, exactly as the dataset supplies it. One schema per dataset; `dataset` on the record says which.
          *
          * @var PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|array<string, mixed>|null
          */
-        public readonly PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|array|null $native,
+        public readonly mixed $native,
     ) {}
 
     /**
@@ -257,48 +325,48 @@ final class Address implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            line3: $attributes['line_3'] ?? throw self::missing('line_3'),
-            postTown: $attributes['post_town'] ?? throw self::missing('post_town'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            county: $attributes['county'] ?? throw self::missing('county'),
-            countyCode: $attributes['county_code'] ?? throw self::missing('county_code'),
-            uprn: $attributes['uprn'] ?? throw self::missing('uprn'),
-            udprn: $attributes['udprn'] ?? throw self::missing('udprn'),
-            umprn: $attributes['umprn'] ?? throw self::missing('umprn'),
-            postcodeOutward: $attributes['postcode_outward'] ?? throw self::missing('postcode_outward'),
-            postcodeInward: $attributes['postcode_inward'] ?? throw self::missing('postcode_inward'),
-            dependantLocality: $attributes['dependant_locality'] ?? throw self::missing('dependant_locality'),
-            doubleDependantLocality: $attributes['double_dependant_locality'] ?? throw self::missing('double_dependant_locality'),
-            thoroughfare: $attributes['thoroughfare'] ?? throw self::missing('thoroughfare'),
-            dependantThoroughfare: $attributes['dependant_thoroughfare'] ?? throw self::missing('dependant_thoroughfare'),
-            buildingNumber: $attributes['building_number'] ?? throw self::missing('building_number'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            subBuildingName: $attributes['sub_building_name'] ?? throw self::missing('sub_building_name'),
-            poBox: $attributes['po_box'] ?? throw self::missing('po_box'),
-            departmentName: $attributes['department_name'] ?? throw self::missing('department_name'),
-            organisationName: $attributes['organisation_name'] ?? throw self::missing('organisation_name'),
-            postcodeType: $attributes['postcode_type'] ?? throw self::missing('postcode_type'),
-            suOrganisationIndicator: $attributes['su_organisation_indicator'] ?? throw self::missing('su_organisation_indicator'),
-            deliveryPointSuffix: $attributes['delivery_point_suffix'] ?? throw self::missing('delivery_point_suffix'),
-            premise: $attributes['premise'] ?? throw self::missing('premise'),
-            administrativeCounty: $attributes['administrative_county'] ?? throw self::missing('administrative_county'),
-            postalCounty: $attributes['postal_county'] ?? throw self::missing('postal_county'),
-            traditionalCounty: $attributes['traditional_county'] ?? throw self::missing('traditional_county'),
-            district: $attributes['district'] ?? throw self::missing('district'),
-            ward: $attributes['ward'] ?? throw self::missing('ward'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            eastings: $attributes['eastings'] ?? throw self::missing('eastings'),
-            northings: $attributes['northings'] ?? throw self::missing('northings'),
-            native: isset($attributes['native']) ? NativeRecord::from($attributes['native']) : null,
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            country: $attributes['country'] ?? null,
+            language: $attributes['language'] ?? null,
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            line3: self::string($attributes['line_3'] ?? null),
+            postTown: self::string($attributes['post_town'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            county: self::string($attributes['county'] ?? null),
+            countyCode: self::string($attributes['county_code'] ?? null),
+            uprn: self::string($attributes['uprn'] ?? null),
+            udprn: $attributes['udprn'] ?? null,
+            umprn: $attributes['umprn'] ?? null,
+            postcodeOutward: self::string($attributes['postcode_outward'] ?? null),
+            postcodeInward: self::string($attributes['postcode_inward'] ?? null),
+            dependantLocality: self::string($attributes['dependant_locality'] ?? null),
+            doubleDependantLocality: self::string($attributes['double_dependant_locality'] ?? null),
+            thoroughfare: self::string($attributes['thoroughfare'] ?? null),
+            dependantThoroughfare: self::string($attributes['dependant_thoroughfare'] ?? null),
+            buildingNumber: self::string($attributes['building_number'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            subBuildingName: self::string($attributes['sub_building_name'] ?? null),
+            poBox: self::string($attributes['po_box'] ?? null),
+            departmentName: self::string($attributes['department_name'] ?? null),
+            organisationName: self::string($attributes['organisation_name'] ?? null),
+            postcodeType: $attributes['postcode_type'] ?? null,
+            suOrganisationIndicator: self::string($attributes['su_organisation_indicator'] ?? null),
+            deliveryPointSuffix: self::string($attributes['delivery_point_suffix'] ?? null),
+            premise: self::string($attributes['premise'] ?? null),
+            administrativeCounty: self::string($attributes['administrative_county'] ?? null),
+            postalCounty: self::string($attributes['postal_county'] ?? null),
+            traditionalCounty: self::string($attributes['traditional_county'] ?? null),
+            district: self::string($attributes['district'] ?? null),
+            ward: self::string($attributes['ward'] ?? null),
+            longitude: $attributes['longitude'] ?? null,
+            latitude: $attributes['latitude'] ?? null,
+            eastings: $attributes['eastings'] ?? null,
+            northings: $attributes['northings'] ?? null,
+            native: self::object($attributes['native'] ?? null, NativeRecord::from(...)),
         );
     }
 

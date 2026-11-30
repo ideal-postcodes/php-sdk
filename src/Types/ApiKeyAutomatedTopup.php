@@ -28,8 +28,10 @@ final class ApiKeyAutomatedTopup implements ResponseContract
     private function __construct(
         /**
          * Indicates whether automated top-ups are enabled
+         *
+         * @var bool
          */
-        public readonly bool $enabled,
+        public readonly mixed $enabled,
     ) {}
 
     /**
@@ -38,7 +40,7 @@ final class ApiKeyAutomatedTopup implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            enabled: $attributes['enabled'] ?? throw self::missing('enabled'),
+            enabled: $attributes['enabled'] ?? null,
         );
     }
 

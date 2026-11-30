@@ -29,23 +29,31 @@ final class ApiKeyNotifications implements ResponseContract
          *
          * @var list<string>
          */
-        public readonly array $emails,
+        public readonly mixed $emails,
         /**
          * Indicates whether email notifications are enabled.
+         *
+         * @var bool
          */
-        public readonly bool $enabled,
+        public readonly mixed $enabled,
         /**
          * Balance threshold that triggers a reminder email. null means disabled.
+         *
+         * @var int|null
          */
-        public readonly ?int $balanceThreshold,
+        public readonly mixed $balanceThreshold,
         /**
          * Send notice when balance hits zero.
+         *
+         * @var bool
          */
-        public readonly bool $noBalance,
+        public readonly mixed $noBalance,
         /**
          * Send notice when rate limit is reached.
+         *
+         * @var bool
          */
-        public readonly bool $limitReached,
+        public readonly mixed $limitReached,
     ) {}
 
     /**
@@ -54,11 +62,11 @@ final class ApiKeyNotifications implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            emails: $attributes['emails'] ?? throw self::missing('emails'),
-            enabled: $attributes['enabled'] ?? throw self::missing('enabled'),
-            balanceThreshold: $attributes['balance_threshold'] ?? null,
-            noBalance: $attributes['no_balance'] ?? throw self::missing('no_balance'),
-            limitReached: $attributes['limit_reached'] ?? throw self::missing('limit_reached'),
+            emails: self::map($attributes['emails'] ?? [], static fn ($item) => self::string($item)),
+            enabled: $attributes['enabled'] ?? null,
+            balanceThreshold: self::int($attributes['balance_threshold'] ?? null),
+            noBalance: $attributes['no_balance'] ?? null,
+            limitReached: $attributes['limit_reached'] ?? null,
         );
     }
 

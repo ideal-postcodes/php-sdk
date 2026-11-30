@@ -28,156 +28,232 @@ final class ApiKeyDatasets implements ResponseContract
     private function __construct(
         /**
          * UK Main Address File (Postcode Address File)
+         *
+         * @var bool
          */
-        public readonly bool $paf,
+        public readonly mixed $paf,
         /**
          * UK Property Alias dataset
+         *
+         * @var bool
          */
-        public readonly bool $pafa,
+        public readonly mixed $pafa,
         /**
          * UK Welsh Language Dataset
+         *
+         * @var bool
          */
-        public readonly bool $pafw,
+        public readonly mixed $pafw,
         /**
          * UK Multiple Residence Dataset
+         *
+         * @var bool
          */
-        public readonly bool $mr,
+        public readonly mixed $mr,
         /**
          * UK Not Yet Built Dataset
+         *
+         * @var bool
          */
-        public readonly bool $nyb,
+        public readonly mixed $nyb,
         /**
          * UK AddressBase dataset
+         *
+         * @var bool
          */
-        public readonly bool $ab,
+        public readonly mixed $ab,
         /**
          * UK AddressBase Premium dataset
+         *
+         * @var bool|null
          */
-        public readonly ?bool $abp,
+        public readonly mixed $abp,
         /**
          * Northern Ireland Pointer Dataset
+         *
+         * @var bool
          */
-        public readonly bool $nip,
+        public readonly mixed $nip,
         /**
          * US Address Dataset
+         *
+         * @var bool
          */
-        public readonly bool $usps,
+        public readonly mixed $usps,
         /**
          * Republic of Ireland: Eircode Address Database
+         *
+         * @var bool
          */
-        public readonly bool $ecad,
+        public readonly mixed $ecad,
         /**
          * Republic of Ireland: Eircode Address File
+         *
+         * @var bool
          */
-        public readonly bool $ecaf,
+        public readonly mixed $ecaf,
         /**
          * Australia: Geocoded National Address File
+         *
+         * @var bool
          */
-        public readonly bool $gnaf,
+        public readonly mixed $gnaf,
         /**
          * Asia Pacific Address File
+         *
+         * @var bool
          */
-        public readonly bool $hereap,
+        public readonly mixed $hereap,
         /**
          * Hong Kong Address File
+         *
+         * @var bool
          */
-        public readonly bool $herehk,
+        public readonly mixed $herehk,
         /**
          * India Address File
+         *
+         * @var bool
          */
-        public readonly bool $herei,
+        public readonly mixed $herei,
         /**
          * Macau Address File
+         *
+         * @var bool
          */
-        public readonly bool $herem,
+        public readonly mixed $herem,
         /**
          * Middle East and Africa Address File
+         *
+         * @var bool
          */
-        public readonly bool $heremea,
+        public readonly mixed $heremea,
         /**
          * Middle East and Africa Standalone Intermediate Maps Address File
+         *
+         * @var bool
          */
-        public readonly bool $heremeas,
+        public readonly mixed $heremeas,
         /**
          * North America Address File
+         *
+         * @var bool
          */
-        public readonly bool $herena,
+        public readonly mixed $herena,
         /**
          * Oceania Address File
+         *
+         * @var bool
          */
-        public readonly bool $hereo,
+        public readonly mixed $hereo,
         /**
          * South America Address File
+         *
+         * @var bool
          */
-        public readonly bool $heresa,
+        public readonly mixed $heresa,
         /**
          * Taiwan Address File
+         *
+         * @var bool
          */
-        public readonly bool $heret,
+        public readonly mixed $heret,
         /**
          * Eastern Europe Address File
+         *
+         * @var bool
          */
-        public readonly bool $hereee,
+        public readonly mixed $hereee,
         /**
          * Western Europe Address File
+         *
+         * @var bool
          */
-        public readonly bool $herewe,
+        public readonly mixed $herewe,
         /**
          * Phone validation is enabled
+         *
+         * @var bool
          */
-        public readonly bool $phone,
+        public readonly mixed $phone,
         /**
          * Email validation is enabled
+         *
+         * @var bool
          */
-        public readonly bool $email,
+        public readonly mixed $email,
         /**
          * Netherlands: Kadaster BAG 2.0 Address File
+         *
+         * @var bool
          */
-        public readonly bool $kadaster,
+        public readonly mixed $kadaster,
         /**
          * Norway: Kartverket Address File
+         *
+         * @var bool
          */
-        public readonly bool $kartverket,
+        public readonly mixed $kartverket,
         /**
          * South Korea: MOIS Address File
+         *
+         * @var bool
          */
-        public readonly bool $mois,
+        public readonly mixed $mois,
         /**
          * Denmark: Danmarks Adresseregister (DAR)
+         *
+         * @var bool
          */
-        public readonly bool $sdfi,
+        public readonly mixed $sdfi,
         /**
          * Canada: Statistics Canada National Address Register
+         *
+         * @var bool
          */
-        public readonly bool $cannar,
+        public readonly mixed $cannar,
         /**
          * Belgium: FOD BOSA Address File
+         *
+         * @var bool
          */
-        public readonly bool $fodbosa,
+        public readonly mixed $fodbosa,
         /**
          * Japan: UPU Address File
+         *
+         * @var bool
          */
-        public readonly bool $upujp,
+        public readonly mixed $upujp,
         /**
          * Austria: BEV Address File
+         *
+         * @var bool
          */
-        public readonly bool $bev,
+        public readonly mixed $bev,
         /**
          * France: BAN (Base Adresse Nationale)
+         *
+         * @var bool
          */
-        public readonly bool $ban,
+        public readonly mixed $ban,
         /**
          * Switzerland and Liechtenstein: Swisstopo Address File
+         *
+         * @var bool
          */
-        public readonly bool $swt,
+        public readonly mixed $swt,
         /**
          * UK GBR Cleanse
+         *
+         * @var bool
          */
-        public readonly bool $gbrcleanse,
+        public readonly mixed $gbrcleanse,
         /**
          * US CASS Cleanse
+         *
+         * @var bool
          */
-        public readonly bool $uspscleanse,
+        public readonly mixed $uspscleanse,
     ) {}
 
     /**
@@ -186,44 +262,44 @@ final class ApiKeyDatasets implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            paf: $attributes['paf'] ?? throw self::missing('paf'),
-            pafa: $attributes['pafa'] ?? throw self::missing('pafa'),
-            pafw: $attributes['pafw'] ?? throw self::missing('pafw'),
-            mr: $attributes['mr'] ?? throw self::missing('mr'),
-            nyb: $attributes['nyb'] ?? throw self::missing('nyb'),
-            ab: $attributes['ab'] ?? throw self::missing('ab'),
+            paf: $attributes['paf'] ?? null,
+            pafa: $attributes['pafa'] ?? null,
+            pafw: $attributes['pafw'] ?? null,
+            mr: $attributes['mr'] ?? null,
+            nyb: $attributes['nyb'] ?? null,
+            ab: $attributes['ab'] ?? null,
             abp: $attributes['abp'] ?? null,
-            nip: $attributes['nip'] ?? throw self::missing('nip'),
-            usps: $attributes['usps'] ?? throw self::missing('usps'),
-            ecad: $attributes['ecad'] ?? throw self::missing('ecad'),
-            ecaf: $attributes['ecaf'] ?? throw self::missing('ecaf'),
-            gnaf: $attributes['gnaf'] ?? throw self::missing('gnaf'),
-            hereap: $attributes['hereap'] ?? throw self::missing('hereap'),
-            herehk: $attributes['herehk'] ?? throw self::missing('herehk'),
-            herei: $attributes['herei'] ?? throw self::missing('herei'),
-            herem: $attributes['herem'] ?? throw self::missing('herem'),
-            heremea: $attributes['heremea'] ?? throw self::missing('heremea'),
-            heremeas: $attributes['heremeas'] ?? throw self::missing('heremeas'),
-            herena: $attributes['herena'] ?? throw self::missing('herena'),
-            hereo: $attributes['hereo'] ?? throw self::missing('hereo'),
-            heresa: $attributes['heresa'] ?? throw self::missing('heresa'),
-            heret: $attributes['heret'] ?? throw self::missing('heret'),
-            hereee: $attributes['hereee'] ?? throw self::missing('hereee'),
-            herewe: $attributes['herewe'] ?? throw self::missing('herewe'),
-            phone: $attributes['phone'] ?? throw self::missing('phone'),
-            email: $attributes['email'] ?? throw self::missing('email'),
-            kadaster: $attributes['kadaster'] ?? throw self::missing('kadaster'),
-            kartverket: $attributes['kartverket'] ?? throw self::missing('kartverket'),
-            mois: $attributes['mois'] ?? throw self::missing('mois'),
-            sdfi: $attributes['sdfi'] ?? throw self::missing('sdfi'),
-            cannar: $attributes['cannar'] ?? throw self::missing('cannar'),
-            fodbosa: $attributes['fodbosa'] ?? throw self::missing('fodbosa'),
-            upujp: $attributes['upujp'] ?? throw self::missing('upujp'),
-            bev: $attributes['bev'] ?? throw self::missing('bev'),
-            ban: $attributes['ban'] ?? throw self::missing('ban'),
-            swt: $attributes['swt'] ?? throw self::missing('swt'),
-            gbrcleanse: $attributes['gbrcleanse'] ?? throw self::missing('gbrcleanse'),
-            uspscleanse: $attributes['uspscleanse'] ?? throw self::missing('uspscleanse'),
+            nip: $attributes['nip'] ?? null,
+            usps: $attributes['usps'] ?? null,
+            ecad: $attributes['ecad'] ?? null,
+            ecaf: $attributes['ecaf'] ?? null,
+            gnaf: $attributes['gnaf'] ?? null,
+            hereap: $attributes['hereap'] ?? null,
+            herehk: $attributes['herehk'] ?? null,
+            herei: $attributes['herei'] ?? null,
+            herem: $attributes['herem'] ?? null,
+            heremea: $attributes['heremea'] ?? null,
+            heremeas: $attributes['heremeas'] ?? null,
+            herena: $attributes['herena'] ?? null,
+            hereo: $attributes['hereo'] ?? null,
+            heresa: $attributes['heresa'] ?? null,
+            heret: $attributes['heret'] ?? null,
+            hereee: $attributes['hereee'] ?? null,
+            herewe: $attributes['herewe'] ?? null,
+            phone: $attributes['phone'] ?? null,
+            email: $attributes['email'] ?? null,
+            kadaster: $attributes['kadaster'] ?? null,
+            kartverket: $attributes['kartverket'] ?? null,
+            mois: $attributes['mois'] ?? null,
+            sdfi: $attributes['sdfi'] ?? null,
+            cannar: $attributes['cannar'] ?? null,
+            fodbosa: $attributes['fodbosa'] ?? null,
+            upujp: $attributes['upujp'] ?? null,
+            bev: $attributes['bev'] ?? null,
+            ban: $attributes['ban'] ?? null,
+            swt: $attributes['swt'] ?? null,
+            gbrcleanse: $attributes['gbrcleanse'] ?? null,
+            uspscleanse: $attributes['uspscleanse'] ?? null,
         );
     }
 

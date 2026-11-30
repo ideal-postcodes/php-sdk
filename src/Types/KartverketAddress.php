@@ -30,254 +30,380 @@ final class KartverketAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'kartverket'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Norway'|'Svalbard and Jan Mayen'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'NOR'|'SJM'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'NO'|'SJ'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * First address line. `adressetilleggsnavn` where present, otherwise the official address text without it.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line. The official address text without `adressetilleggsnavn`, where line 1 carries that name.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'no'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * Number uniquely identifying the address within its street or farm. `nummer` and `bokstav` for a vegadresse, otherwise the cadastral `gardsnummer`/`bruksnummer`. Any `bruksenhetsnummer_tekst` is appended after a hyphen.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * Local identifier assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $lokalId,
+        public readonly mixed $lokalId,
         /**
          * Kommune (municipality) number.
+         *
+         * @var string
          */
-        public readonly string $kommunenummer,
+        public readonly mixed $kommunenummer,
         /**
          * Kommune (municipality) name.
+         *
+         * @var string
          */
-        public readonly string $kommunenavn,
+        public readonly mixed $kommunenavn,
         /**
          * `vegadresse` = street address, `matrikkeladresse` = land registry address
+         *
+         * @var string
          */
-        public readonly string $adressetype,
+        public readonly mixed $adressetype,
         /**
          * A local place name used in a road address.
+         *
+         * @var string
          */
-        public readonly string $adressetilleggsnavn,
+        public readonly mixed $adressetilleggsnavn,
         /**
          * Code for adressetilleggsnavn origin.
+         *
+         * @var string
          */
-        public readonly string $adressetilleggsnavnKilde,
-        public readonly string|int $adressekode,
+        public readonly mixed $adressetilleggsnavnKilde,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $adressekode,
         /**
          * Name of street, road, path, place or area entered in the land register.
+         *
+         * @var string
          */
-        public readonly string $adressenavn,
-        public readonly string|int $nummer,
+        public readonly mixed $adressenavn,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $nummer,
         /**
          * A subsequent letter that may be used in addition to a number.
+         *
+         * @var string
          */
-        public readonly string $bokstav,
+        public readonly mixed $bokstav,
         /**
          * The number of a farm unit in the land register, unique within each municipality.
+         *
+         * @var int
          */
-        public readonly int $gardsnummer,
+        public readonly mixed $gardsnummer,
         /**
          * A unique identification number automatically assigned to each individual unit within a farm.
+         *
+         * @var int
          */
-        public readonly int $bruksnummer,
-        public readonly string|int $festenummer,
-        public readonly string|int $seksjonsnummer,
-        public readonly string|int $undernummer,
+        public readonly mixed $bruksnummer,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $festenummer,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $seksjonsnummer,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $undernummer,
         /**
          * Official address text without bruksenhetsnummer, unique within a kommune.
+         *
+         * @var string
          */
-        public readonly string $adresseTekst,
+        public readonly mixed $adresseTekst,
         /**
          * Official address text without bruksenhetsnummer and adressetilleggsnavn, unique within a kommune.
+         *
+         * @var string
          */
-        public readonly string $adresseTekstUtenAdressetilleggsnavn,
+        public readonly mixed $adresseTekstUtenAdressetilleggsnavn,
         /**
          * Local identifier for a unit within a building.
+         *
+         * @var string
          */
-        public readonly string $bruksenhetId,
+        public readonly mixed $bruksenhetId,
         /**
          * Unit number, e.g. an apartment in a multi-dwelling building.
+         *
+         * @var string
          */
-        public readonly string $bruksenhetsnummerTekst,
+        public readonly mixed $bruksenhetsnummerTekst,
         /**
          * Official address text with bruksenhetsnummer, unique within a kommune.
+         *
+         * @var string
          */
-        public readonly string $offisiellAdresseTekst,
+        public readonly mixed $offisiellAdresseTekst,
         /**
          * Official address text with bruksenhetsnummer and without adressetilleggsnavn, unique within a kommune.
+         *
+         * @var string
          */
-        public readonly string $offisiellAdresseTekstUtenAdressetilleggsnavn,
+        public readonly mixed $offisiellAdresseTekstUtenAdressetilleggsnavn,
         /**
          * EPSG code of the coordinate reference system used by `nord` and `oest`. `25833` = EUREF89 UTM zone 33.
+         *
+         * @var int
          */
-        public readonly int $epsgKode,
+        public readonly mixed $epsgKode,
         /**
          * Northward (northing) coordinate of address, in the coordinate reference system given by `epsg_kode`.
+         *
+         * @var string
          */
-        public readonly string $nord,
+        public readonly mixed $nord,
         /**
          * Eastward (easting) coordinate of address, in the coordinate reference system given by `epsg_kode`.
+         *
+         * @var string
          */
-        public readonly string $oest,
+        public readonly mixed $oest,
         /**
          * Postal code.
+         *
+         * @var string
          */
-        public readonly string $postnummer,
+        public readonly mixed $postnummer,
         /**
          * Name of postal town according to Posten.
+         *
+         * @var string
          */
-        public readonly string $poststed,
+        public readonly mixed $poststed,
         /**
          * Identifier consisting of 8 digits, where the first four are the kommunenummer, the next two are the delområdenummer and the last two indicate the grunnkrets.
+         *
+         * @var string
          */
-        public readonly string $grunnkretsnummer,
+        public readonly mixed $grunnkretsnummer,
         /**
          * Official grunnkrets name from Statistics Norway (SSB).
+         *
+         * @var string
          */
-        public readonly string $grunnkretsnavn,
+        public readonly mixed $grunnkretsnavn,
         /**
          * Unique 8 digit identifier of a parish.
+         *
+         * @var string
          */
-        public readonly string $soknenummer,
+        public readonly mixed $soknenummer,
         /**
          * Parish name.
+         *
+         * @var string
          */
-        public readonly string $soknenavn,
+        public readonly mixed $soknenavn,
         /**
          * Unique identifier of organisation in the Brønnøysund Register.
+         *
+         * @var string
          */
-        public readonly string $organisasjonsnummer,
+        public readonly mixed $organisasjonsnummer,
         /**
          * 4 digit code for tettsted (urban settlement).
+         *
+         * @var string
          */
-        public readonly string $tettstednummer,
+        public readonly mixed $tettstednummer,
         /**
          * Name of tettsted (urban settlement).
+         *
+         * @var string
          */
-        public readonly string $tettstednavn,
-        public readonly string|int $valgkretsnummer,
+        public readonly mixed $tettstednavn,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $valgkretsnummer,
         /**
          * Name of constituency.
+         *
+         * @var string
          */
-        public readonly string $valgkretsnavn,
+        public readonly mixed $valgkretsnavn,
         /**
          * Date of last change to the object data.
+         *
+         * @var string
          */
-        public readonly string $oppdateringsdato,
+        public readonly mixed $oppdateringsdato,
         /**
          * Date of extraction from database.
+         *
+         * @var string
          */
-        public readonly string $datauttaksdato,
+        public readonly mixed $datauttaksdato,
         /**
          * Address local identifier assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $adresseId,
+        public readonly mixed $adresseId,
         /**
          * Address identifier realised as UUID managed by the cadastral system.
+         *
+         * @var string
          */
-        public readonly string $uuidAdresse,
+        public readonly mixed $uuidAdresse,
         /**
          * Unit of usage identifier realised as UUID managed by the cadastral system.
+         *
+         * @var string
          */
-        public readonly string $uuidBruksenhet,
+        public readonly mixed $uuidBruksenhet,
         /**
          * Local identifier for means of access to a property.
+         *
+         * @var string
          */
-        public readonly string $atkomstId,
+        public readonly mixed $atkomstId,
         /**
          * Identifier of the means of access to a property realised as UUID in the cadastral system.
+         *
+         * @var string
          */
-        public readonly string $uuidAtkomst,
+        public readonly mixed $uuidAtkomst,
         /**
          * Northward coordinate of the means of access to a property.
+         *
+         * @var string
          */
-        public readonly string $atkomstNord,
+        public readonly mixed $atkomstNord,
         /**
          * Eastward coordinate of the means of access to a property.
+         *
+         * @var string
          */
-        public readonly string $atkomstOest,
+        public readonly mixed $atkomstOest,
         /**
          * Local identifier for means of access to a property in summer.
+         *
+         * @var string
          */
-        public readonly string $sommeratkomstId,
+        public readonly mixed $sommeratkomstId,
         /**
          * Identifier of the means of access to a property in summer realised as UUID in the cadastral system.
+         *
+         * @var string
          */
-        public readonly string $uuidSommeratkomst,
+        public readonly mixed $uuidSommeratkomst,
         /**
          * Northward coordinate of the means of access to a property in summer.
+         *
+         * @var string
          */
-        public readonly string $sommeratkomstNord,
+        public readonly mixed $sommeratkomstNord,
         /**
          * Eastward coordinate of the means of access to a property in summer.
+         *
+         * @var string
          */
-        public readonly string $sommeratkomstOest,
+        public readonly mixed $sommeratkomstOest,
         /**
          * Local identifier for means of access to a property in winter.
+         *
+         * @var string
          */
-        public readonly string $vinteratkomstId,
+        public readonly mixed $vinteratkomstId,
         /**
          * Identifier of the means of access to a property in winter realised as UUID in the cadastral system.
+         *
+         * @var string
          */
-        public readonly string $uuidVinteratkomst,
+        public readonly mixed $uuidVinteratkomst,
         /**
          * Northward coordinate of the means of access to a property in winter.
+         *
+         * @var string
          */
-        public readonly string $vinteratkomstNord,
+        public readonly mixed $vinteratkomstNord,
         /**
          * Eastward coordinate of the means of access to a property in winter.
+         *
+         * @var string
          */
-        public readonly string $vinteratkomstOest,
+        public readonly mixed $vinteratkomstOest,
         /**
          * Name of county. Derived from `kommunenummer`.
+         *
+         * @var string
          */
-        public readonly string $fylke,
+        public readonly mixed $fylke,
         /**
          * Name of region. Derived from `fylke`.
+         *
+         * @var string
          */
-        public readonly string $landsdel,
+        public readonly mixed $landsdel,
     ) {}
 
     /**
@@ -286,71 +412,71 @@ final class KartverketAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            lokalId: $attributes['lokal_id'] ?? throw self::missing('lokal_id'),
-            kommunenummer: $attributes['kommunenummer'] ?? throw self::missing('kommunenummer'),
-            kommunenavn: $attributes['kommunenavn'] ?? throw self::missing('kommunenavn'),
-            adressetype: $attributes['adressetype'] ?? throw self::missing('adressetype'),
-            adressetilleggsnavn: $attributes['adressetilleggsnavn'] ?? throw self::missing('adressetilleggsnavn'),
-            adressetilleggsnavnKilde: $attributes['adressetilleggsnavn_kilde'] ?? throw self::missing('adressetilleggsnavn_kilde'),
-            adressekode: $attributes['adressekode'] ?? throw self::missing('adressekode'),
-            adressenavn: $attributes['adressenavn'] ?? throw self::missing('adressenavn'),
-            nummer: $attributes['nummer'] ?? throw self::missing('nummer'),
-            bokstav: $attributes['bokstav'] ?? throw self::missing('bokstav'),
-            gardsnummer: $attributes['gardsnummer'] ?? throw self::missing('gardsnummer'),
-            bruksnummer: $attributes['bruksnummer'] ?? throw self::missing('bruksnummer'),
-            festenummer: $attributes['festenummer'] ?? throw self::missing('festenummer'),
-            seksjonsnummer: $attributes['seksjonsnummer'] ?? throw self::missing('seksjonsnummer'),
-            undernummer: $attributes['undernummer'] ?? throw self::missing('undernummer'),
-            adresseTekst: $attributes['adresse_tekst'] ?? throw self::missing('adresse_tekst'),
-            adresseTekstUtenAdressetilleggsnavn: $attributes['adresse_tekst_uten_adressetilleggsnavn'] ?? throw self::missing('adresse_tekst_uten_adressetilleggsnavn'),
-            bruksenhetId: $attributes['bruksenhet_id'] ?? throw self::missing('bruksenhet_id'),
-            bruksenhetsnummerTekst: $attributes['bruksenhetsnummer_tekst'] ?? throw self::missing('bruksenhetsnummer_tekst'),
-            offisiellAdresseTekst: $attributes['offisiell_adresse_tekst'] ?? throw self::missing('offisiell_adresse_tekst'),
-            offisiellAdresseTekstUtenAdressetilleggsnavn: $attributes['offisiell_adresse_tekst_uten_adressetilleggsnavn'] ?? throw self::missing('offisiell_adresse_tekst_uten_adressetilleggsnavn'),
-            epsgKode: $attributes['epsg_kode'] ?? throw self::missing('epsg_kode'),
-            nord: $attributes['nord'] ?? throw self::missing('nord'),
-            oest: $attributes['oest'] ?? throw self::missing('oest'),
-            postnummer: $attributes['postnummer'] ?? throw self::missing('postnummer'),
-            poststed: $attributes['poststed'] ?? throw self::missing('poststed'),
-            grunnkretsnummer: $attributes['grunnkretsnummer'] ?? throw self::missing('grunnkretsnummer'),
-            grunnkretsnavn: $attributes['grunnkretsnavn'] ?? throw self::missing('grunnkretsnavn'),
-            soknenummer: $attributes['soknenummer'] ?? throw self::missing('soknenummer'),
-            soknenavn: $attributes['soknenavn'] ?? throw self::missing('soknenavn'),
-            organisasjonsnummer: $attributes['organisasjonsnummer'] ?? throw self::missing('organisasjonsnummer'),
-            tettstednummer: $attributes['tettstednummer'] ?? throw self::missing('tettstednummer'),
-            tettstednavn: $attributes['tettstednavn'] ?? throw self::missing('tettstednavn'),
-            valgkretsnummer: $attributes['valgkretsnummer'] ?? throw self::missing('valgkretsnummer'),
-            valgkretsnavn: $attributes['valgkretsnavn'] ?? throw self::missing('valgkretsnavn'),
-            oppdateringsdato: $attributes['oppdateringsdato'] ?? throw self::missing('oppdateringsdato'),
-            datauttaksdato: $attributes['datauttaksdato'] ?? throw self::missing('datauttaksdato'),
-            adresseId: $attributes['adresse_id'] ?? throw self::missing('adresse_id'),
-            uuidAdresse: $attributes['uuid_adresse'] ?? throw self::missing('uuid_adresse'),
-            uuidBruksenhet: $attributes['uuid_bruksenhet'] ?? throw self::missing('uuid_bruksenhet'),
-            atkomstId: $attributes['atkomst_id'] ?? throw self::missing('atkomst_id'),
-            uuidAtkomst: $attributes['uuid_atkomst'] ?? throw self::missing('uuid_atkomst'),
-            atkomstNord: $attributes['atkomst_nord'] ?? throw self::missing('atkomst_nord'),
-            atkomstOest: $attributes['atkomst_oest'] ?? throw self::missing('atkomst_oest'),
-            sommeratkomstId: $attributes['sommeratkomst_id'] ?? throw self::missing('sommeratkomst_id'),
-            uuidSommeratkomst: $attributes['uuid_sommeratkomst'] ?? throw self::missing('uuid_sommeratkomst'),
-            sommeratkomstNord: $attributes['sommeratkomst_nord'] ?? throw self::missing('sommeratkomst_nord'),
-            sommeratkomstOest: $attributes['sommeratkomst_oest'] ?? throw self::missing('sommeratkomst_oest'),
-            vinteratkomstId: $attributes['vinteratkomst_id'] ?? throw self::missing('vinteratkomst_id'),
-            uuidVinteratkomst: $attributes['uuid_vinteratkomst'] ?? throw self::missing('uuid_vinteratkomst'),
-            vinteratkomstNord: $attributes['vinteratkomst_nord'] ?? throw self::missing('vinteratkomst_nord'),
-            vinteratkomstOest: $attributes['vinteratkomst_oest'] ?? throw self::missing('vinteratkomst_oest'),
-            fylke: $attributes['fylke'] ?? throw self::missing('fylke'),
-            landsdel: $attributes['landsdel'] ?? throw self::missing('landsdel'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            language: $attributes['language'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            lokalId: self::string($attributes['lokal_id'] ?? null),
+            kommunenummer: self::string($attributes['kommunenummer'] ?? null),
+            kommunenavn: self::string($attributes['kommunenavn'] ?? null),
+            adressetype: self::string($attributes['adressetype'] ?? null),
+            adressetilleggsnavn: self::string($attributes['adressetilleggsnavn'] ?? null),
+            adressetilleggsnavnKilde: self::string($attributes['adressetilleggsnavn_kilde'] ?? null),
+            adressekode: $attributes['adressekode'] ?? null,
+            adressenavn: self::string($attributes['adressenavn'] ?? null),
+            nummer: $attributes['nummer'] ?? null,
+            bokstav: self::string($attributes['bokstav'] ?? null),
+            gardsnummer: self::int($attributes['gardsnummer'] ?? null),
+            bruksnummer: self::int($attributes['bruksnummer'] ?? null),
+            festenummer: $attributes['festenummer'] ?? null,
+            seksjonsnummer: $attributes['seksjonsnummer'] ?? null,
+            undernummer: $attributes['undernummer'] ?? null,
+            adresseTekst: self::string($attributes['adresse_tekst'] ?? null),
+            adresseTekstUtenAdressetilleggsnavn: self::string($attributes['adresse_tekst_uten_adressetilleggsnavn'] ?? null),
+            bruksenhetId: self::string($attributes['bruksenhet_id'] ?? null),
+            bruksenhetsnummerTekst: self::string($attributes['bruksenhetsnummer_tekst'] ?? null),
+            offisiellAdresseTekst: self::string($attributes['offisiell_adresse_tekst'] ?? null),
+            offisiellAdresseTekstUtenAdressetilleggsnavn: self::string($attributes['offisiell_adresse_tekst_uten_adressetilleggsnavn'] ?? null),
+            epsgKode: self::int($attributes['epsg_kode'] ?? null),
+            nord: self::string($attributes['nord'] ?? null),
+            oest: self::string($attributes['oest'] ?? null),
+            postnummer: self::string($attributes['postnummer'] ?? null),
+            poststed: self::string($attributes['poststed'] ?? null),
+            grunnkretsnummer: self::string($attributes['grunnkretsnummer'] ?? null),
+            grunnkretsnavn: self::string($attributes['grunnkretsnavn'] ?? null),
+            soknenummer: self::string($attributes['soknenummer'] ?? null),
+            soknenavn: self::string($attributes['soknenavn'] ?? null),
+            organisasjonsnummer: self::string($attributes['organisasjonsnummer'] ?? null),
+            tettstednummer: self::string($attributes['tettstednummer'] ?? null),
+            tettstednavn: self::string($attributes['tettstednavn'] ?? null),
+            valgkretsnummer: $attributes['valgkretsnummer'] ?? null,
+            valgkretsnavn: self::string($attributes['valgkretsnavn'] ?? null),
+            oppdateringsdato: self::string($attributes['oppdateringsdato'] ?? null),
+            datauttaksdato: self::string($attributes['datauttaksdato'] ?? null),
+            adresseId: self::string($attributes['adresse_id'] ?? null),
+            uuidAdresse: self::string($attributes['uuid_adresse'] ?? null),
+            uuidBruksenhet: self::string($attributes['uuid_bruksenhet'] ?? null),
+            atkomstId: self::string($attributes['atkomst_id'] ?? null),
+            uuidAtkomst: self::string($attributes['uuid_atkomst'] ?? null),
+            atkomstNord: self::string($attributes['atkomst_nord'] ?? null),
+            atkomstOest: self::string($attributes['atkomst_oest'] ?? null),
+            sommeratkomstId: self::string($attributes['sommeratkomst_id'] ?? null),
+            uuidSommeratkomst: self::string($attributes['uuid_sommeratkomst'] ?? null),
+            sommeratkomstNord: self::string($attributes['sommeratkomst_nord'] ?? null),
+            sommeratkomstOest: self::string($attributes['sommeratkomst_oest'] ?? null),
+            vinteratkomstId: self::string($attributes['vinteratkomst_id'] ?? null),
+            uuidVinteratkomst: self::string($attributes['uuid_vinteratkomst'] ?? null),
+            vinteratkomstNord: self::string($attributes['vinteratkomst_nord'] ?? null),
+            vinteratkomstOest: self::string($attributes['vinteratkomst_oest'] ?? null),
+            fylke: self::string($attributes['fylke'] ?? null),
+            landsdel: self::string($attributes['landsdel'] ?? null),
         );
     }
 

@@ -30,7 +30,7 @@ final class ConfigsResult implements ResponseContract
         /**
          * @var list<Config>
          */
-        public readonly array $configs,
+        public readonly mixed $configs,
     ) {}
 
     /**
@@ -39,14 +39,14 @@ final class ConfigsResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            configs: array_map(static fn ($item) => Config::from($item), ($attributes['configs'] ?? throw self::missing('configs'))),
+            configs: self::map($attributes['configs'] ?? [], static fn ($item) => self::object($item, Config::from(...))),
         );
     }
 
     public function toArray(): array
     {
         return [
-            'configs' => array_map(static fn ($item) => $item->toArray(), $this->configs),
+            'configs' => self::exportList($this->configs),
         ];
     }
 }

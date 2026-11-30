@@ -37,102 +37,158 @@ final class HereAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Three character country code based on ISO Standard 3166.
+         *
+         * @var string
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * HERE regional dataset the address was sourced from.
          *
          * @var 'herewe'|'heret'|'heresa'|'hereo'|'herena'|'heremeas'|'heremea'|'herem'|'herei'|'herehk'|'hereee'|'hereap'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * ISO 639-1 language code of the record, mapped down from HERE's three-letter code. Taken from the address point, the road for a range, the point of interest or the administrative place for a locality.
+         *
+         * @var string
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * First address line.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Third address line. Always the empty string `""` for HERE records, which produce at most two lines.
+         *
+         * @var string
          */
-        public readonly string $line3,
+        public readonly mixed $line3,
         /**
          * Fourth address line. Always the empty string `""` for HERE records, which produce at most two lines.
+         *
+         * @var string
          */
-        public readonly string $line4,
+        public readonly mixed $line4,
         /**
          * Fifth address line. Always the empty string `""` for HERE records, which produce at most two lines.
+         *
+         * @var string
          */
-        public readonly string $line5,
+        public readonly mixed $line5,
         /**
          * Address / House Number uniquely identifying the address along the specified road link.
+         *
+         * @var string
          */
-        public readonly string $address,
-        public readonly string|float $deliveryLatitude,
-        public readonly string|float $deliveryLongitude,
+        public readonly mixed $address,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $deliveryLatitude,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $deliveryLongitude,
         /**
          * Name of the Building to which the Point Address is associated.
+         *
+         * @var string
          */
-        public readonly string $buildingName,
-        public readonly string|float $latitude,
-        public readonly string|float $longitude,
+        public readonly mixed $buildingName,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $latitude,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $longitude,
         /**
          * The full spelling of the street name, including Prefix, Base Name, Suffix, Street Type, and Direction on Sign.
+         *
+         * @var string
          */
-        public readonly string $streetName,
+        public readonly mixed $streetName,
         /**
          * Full postal code; could be numeric or alphanumeric postal code.
+         *
+         * @var string
          */
-        public readonly string $postalCode,
+        public readonly mixed $postalCode,
         /**
          * Identifies the highest administrative level in which a country can be subdivided.
+         *
+         * @var string
          */
-        public readonly string $order1Name,
+        public readonly mixed $order1Name,
         /**
          * Identifies an intermediate administrative level of a country and is a sub-division of an Order-1 area. Only countries with a five (or more) level administrative hierarchy have Order-2 administrative levels defined. This feature can be used for destination selection and map display.
+         *
+         * @var string
          */
-        public readonly string $order2Name,
+        public readonly mixed $order2Name,
         /**
          * Identifies the lowest level of the country's administrative hierarchy that is present country-wide. (No gaps exist in the coverage.)
+         *
+         * @var string
          */
-        public readonly string $order8Name,
+        public readonly mixed $order8Name,
         /**
          * Identifies the lowest administrative level for a country. This level does not cover the entire country, (as opposed to the Order-8 Area level which does cover the entire country). This feature should be used in conjunction with Zone and Order-8 Area for destination selection. The Built-up Area polygon, as published in RDF_CARTO, can also be used for map display.
+         *
+         * @var string
          */
-        public readonly string $builtupName,
+        public readonly mixed $builtupName,
         /**
          * Name of the point of interest. Populated for point of interest records only.
+         *
+         * @var string
          */
-        public readonly string $poiName,
+        public readonly mixed $poiName,
         /**
          * Name of the Building associated with a Micro Point Address.
+         *
+         * @var string
          */
-        public readonly string $buildingUnitName,
+        public readonly mixed $buildingUnitName,
         /**
          * Name of floor or level within a building associated with a Micro Point Address.
+         *
+         * @var string
          */
-        public readonly string $levelName,
+        public readonly mixed $levelName,
         /**
          * Name of the unit (suite, etc) associated with a Micro Point Address.
+         *
+         * @var string
          */
-        public readonly string $unitName,
+        public readonly mixed $unitName,
         /**
          * Additional address or building information.
+         *
+         * @var string
          */
-        public readonly string $supplAddressInfo,
+        public readonly mixed $supplAddressInfo,
         /**
          * Name of the group of buildings with which the address is associated.
+         *
+         * @var string
          */
-        public readonly string $buildingGrpName,
+        public readonly mixed $buildingGrpName,
     ) {}
 
     /**
@@ -141,33 +197,33 @@ final class HereAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            line3: $attributes['line_3'] ?? throw self::missing('line_3'),
-            line4: $attributes['line_4'] ?? throw self::missing('line_4'),
-            line5: $attributes['line_5'] ?? throw self::missing('line_5'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            deliveryLatitude: $attributes['delivery_latitude'] ?? throw self::missing('delivery_latitude'),
-            deliveryLongitude: $attributes['delivery_longitude'] ?? throw self::missing('delivery_longitude'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            streetName: $attributes['street_name'] ?? throw self::missing('street_name'),
-            postalCode: $attributes['postal_code'] ?? throw self::missing('postal_code'),
-            order1Name: $attributes['order1_name'] ?? throw self::missing('order1_name'),
-            order2Name: $attributes['order2_name'] ?? throw self::missing('order2_name'),
-            order8Name: $attributes['order8_name'] ?? throw self::missing('order8_name'),
-            builtupName: $attributes['builtup_name'] ?? throw self::missing('builtup_name'),
-            poiName: $attributes['poi_name'] ?? throw self::missing('poi_name'),
-            buildingUnitName: $attributes['building_unit_name'] ?? throw self::missing('building_unit_name'),
-            levelName: $attributes['level_name'] ?? throw self::missing('level_name'),
-            unitName: $attributes['unit_name'] ?? throw self::missing('unit_name'),
-            supplAddressInfo: $attributes['suppl_address_info'] ?? throw self::missing('suppl_address_info'),
-            buildingGrpName: $attributes['building_grp_name'] ?? throw self::missing('building_grp_name'),
+            id: self::string($attributes['id'] ?? null),
+            countryIso: self::string($attributes['country_iso'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            language: self::string($attributes['language'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            line3: self::string($attributes['line_3'] ?? null),
+            line4: self::string($attributes['line_4'] ?? null),
+            line5: self::string($attributes['line_5'] ?? null),
+            address: self::string($attributes['address'] ?? null),
+            deliveryLatitude: $attributes['delivery_latitude'] ?? null,
+            deliveryLongitude: $attributes['delivery_longitude'] ?? null,
+            buildingName: self::string($attributes['building_name'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            streetName: self::string($attributes['street_name'] ?? null),
+            postalCode: self::string($attributes['postal_code'] ?? null),
+            order1Name: self::string($attributes['order1_name'] ?? null),
+            order2Name: self::string($attributes['order2_name'] ?? null),
+            order8Name: self::string($attributes['order8_name'] ?? null),
+            builtupName: self::string($attributes['builtup_name'] ?? null),
+            poiName: self::string($attributes['poi_name'] ?? null),
+            buildingUnitName: self::string($attributes['building_unit_name'] ?? null),
+            levelName: self::string($attributes['level_name'] ?? null),
+            unitName: self::string($attributes['unit_name'] ?? null),
+            supplAddressInfo: self::string($attributes['suppl_address_info'] ?? null),
+            buildingGrpName: self::string($attributes['building_grp_name'] ?? null),
         );
     }
 

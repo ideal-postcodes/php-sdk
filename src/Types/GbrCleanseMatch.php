@@ -27,60 +27,70 @@ final class GbrCleanseMatch implements ResponseContract
     private function __construct(
         /**
          * Originally submitted query
+         *
+         * @var string
          */
-        public readonly string $query,
+        public readonly mixed $query,
         /**
          * Nearest matching address
+         *
+         * @var Address
          */
-        public readonly Address $match,
+        public readonly mixed $match,
         /**
          * The number of addresses we matched to the input. We return the closest match by default.
+         *
+         * @var int
          */
-        public readonly int $count,
+        public readonly mixed $count,
         /**
          * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. A partial address (e.g. 12 Pye Green Road) will have a fit of 1 even though it is missing post town and postcode. Its confidence score will be less than 1 however because it is missing some crucial elements.
+         *
+         * @var float
          */
-        public readonly float $fit,
+        public readonly mixed $fit,
         /**
          * A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.
+         *
+         * @var float
          */
-        public readonly float $confidence,
+        public readonly mixed $confidence,
         /**
          * Match indicator for the organisation
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $organisationMatch,
+        public readonly mixed $organisationMatch,
         /**
          * Match indicator for the premise
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $premiseMatch,
+        public readonly mixed $premiseMatch,
         /**
          * Match indicator for the postcode
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $postcodeMatch,
+        public readonly mixed $postcodeMatch,
         /**
          * Match indicator for the street
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $thoroughfareMatch,
+        public readonly mixed $thoroughfareMatch,
         /**
          * Match indicator for the locality
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $localityMatch,
+        public readonly mixed $localityMatch,
         /**
          * Match indicator for the post_town
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
-        public readonly string $postTownMatch,
+        public readonly mixed $postTownMatch,
     ) {}
 
     /**
@@ -89,17 +99,17 @@ final class GbrCleanseMatch implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            query: $attributes['query'] ?? throw self::missing('query'),
-            match: Address::from(($attributes['match'] ?? throw self::missing('match'))),
-            count: $attributes['count'] ?? throw self::missing('count'),
-            fit: $attributes['fit'] ?? throw self::missing('fit'),
-            confidence: $attributes['confidence'] ?? throw self::missing('confidence'),
-            organisationMatch: $attributes['organisation_match'] ?? throw self::missing('organisation_match'),
-            premiseMatch: $attributes['premise_match'] ?? throw self::missing('premise_match'),
-            postcodeMatch: $attributes['postcode_match'] ?? throw self::missing('postcode_match'),
-            thoroughfareMatch: $attributes['thoroughfare_match'] ?? throw self::missing('thoroughfare_match'),
-            localityMatch: $attributes['locality_match'] ?? throw self::missing('locality_match'),
-            postTownMatch: $attributes['post_town_match'] ?? throw self::missing('post_town_match'),
+            query: self::string($attributes['query'] ?? null),
+            match: self::object($attributes['match'] ?? null, Address::from(...)),
+            count: self::int($attributes['count'] ?? null),
+            fit: self::float($attributes['fit'] ?? null),
+            confidence: self::float($attributes['confidence'] ?? null),
+            organisationMatch: $attributes['organisation_match'] ?? null,
+            premiseMatch: $attributes['premise_match'] ?? null,
+            postcodeMatch: $attributes['postcode_match'] ?? null,
+            thoroughfareMatch: $attributes['thoroughfare_match'] ?? null,
+            localityMatch: $attributes['locality_match'] ?? null,
+            postTownMatch: $attributes['post_town_match'] ?? null,
         );
     }
 
@@ -107,7 +117,7 @@ final class GbrCleanseMatch implements ResponseContract
     {
         return [
             'query' => $this->query,
-            'match' => $this->match->toArray(),
+            'match' => self::export($this->match),
             'count' => $this->count,
             'fit' => $this->fit,
             'confidence' => $this->confidence,

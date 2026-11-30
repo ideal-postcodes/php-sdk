@@ -30,17 +30,19 @@ final class ApiKey implements ResponseContract
          *
          * @var list<AvailableContext>
          */
-        public readonly array $contexts,
+        public readonly mixed $contexts,
         /**
          * Returns current context if it is in the list of available contexts for this key.
          *
          * @var string|''
          */
-        public readonly string $context,
+        public readonly mixed $context,
         /**
          * Determines whether the key can be used by the requesting agent.
+         *
+         * @var bool
          */
-        public readonly bool $available,
+        public readonly mixed $available,
     ) {}
 
     /**
@@ -49,16 +51,16 @@ final class ApiKey implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            contexts: array_map(static fn ($item) => AvailableContext::from($item), ($attributes['contexts'] ?? throw self::missing('contexts'))),
-            context: $attributes['context'] ?? throw self::missing('context'),
-            available: $attributes['available'] ?? throw self::missing('available'),
+            contexts: self::map($attributes['contexts'] ?? [], static fn ($item) => self::object($item, AvailableContext::from(...))),
+            context: $attributes['context'] ?? null,
+            available: $attributes['available'] ?? null,
         );
     }
 
     public function toArray(): array
     {
         return [
-            'contexts' => array_map(static fn ($item) => $item->toArray(), $this->contexts),
+            'contexts' => self::exportList($this->contexts),
             'context' => $this->context,
             'available' => $this->available,
         ];

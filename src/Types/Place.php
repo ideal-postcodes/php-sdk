@@ -29,46 +29,58 @@ final class Place implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for a place
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Indicates the provenance of a place.
          *
          * @var 'geonames'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Place name
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * Longer form description of the place.
+         *
+         * @var string
          */
-        public readonly string $descriptiveName,
+        public readonly mixed $descriptiveName,
         /**
          * 3 letter country code (ISO 3166-1)
+         *
+         * @var string
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * Native representation of a place
          *
          * @var GeonamesPlace|array<string, mixed>|null
          */
-        public readonly GeonamesPlace|array|null $native,
+        public readonly mixed $native,
     ) {}
 
     /**
@@ -77,15 +89,15 @@ final class Place implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            name: $attributes['name'] ?? throw self::missing('name'),
-            descriptiveName: $attributes['descriptive_name'] ?? throw self::missing('descriptive_name'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            native: isset($attributes['native']) ? self::hydrateNative($attributes['native']) : null,
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            name: self::string($attributes['name'] ?? null),
+            descriptiveName: self::string($attributes['descriptive_name'] ?? null),
+            countryIso: self::string($attributes['country_iso'] ?? null),
+            language: $attributes['language'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            latitude: $attributes['latitude'] ?? null,
+            native: self::object($attributes['native'] ?? null, self::hydrateNative(...)),
         );
     }
 

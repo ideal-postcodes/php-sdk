@@ -32,392 +32,572 @@ final class SdfiAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'sdfi'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Denmark'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'DNK'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'DK'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * House number uniquely identifying the address along the street. Same value as `husnr`.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * First address line: street name and house number, followed by floor and door for a unit address.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line: the supplementary city name (`supplerendebynavn`) where present.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'da'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * Unique address identifier assigned by the data supplier.
+         *
+         * @var string
          */
-        public readonly string $adresseId,
+        public readonly mixed $adresseId,
         /**
          * Unique composite key for the address, containing codes for the municipality, road section, house number, floor and door.
+         *
+         * @var string
          */
-        public readonly string $kvhx,
+        public readonly mixed $kvhx,
         /**
          * Composite key for the address, containing codes for the municipality, road section and house number.
+         *
+         * @var string
          */
-        public readonly string $kvh,
+        public readonly mixed $kvh,
         /**
          * Indicates whether the address is an access address.
+         *
+         * @var bool
          */
-        public readonly bool $adgangsadresse,
+        public readonly mixed $adgangsadresse,
         /**
          * `1` = final address, `3` = provisional address.
+         *
+         * @var string
          */
-        public readonly string $status,
+        public readonly mixed $status,
         /**
          * Status of the address indicated by the status code in Danmarks Adresseregister (DAR): `2` = provisional, `3` = valid, `4` = retired, `5` = suspended.
+         *
+         * @var string
          */
-        public readonly string $darstatus,
+        public readonly mixed $darstatus,
         /**
          * Date and time of address creation in Danmarks Adresseregister (DAR).
+         *
+         * @var string
          */
-        public readonly string $oprettet,
+        public readonly mixed $oprettet,
         /**
          * Date and time of the last change to the address in Danmarks Adresseregister (DAR).
+         *
+         * @var string
          */
-        public readonly string $ændret,
+        public readonly mixed $ændret,
         /**
          * Date and time at which the address became valid.
+         *
+         * @var string
          */
-        public readonly string $ikrafttrædelse,
+        public readonly mixed $ikrafttrædelse,
         /**
          * Date and time from which the address is retired or suspended (may be in the future).
+         *
+         * @var string
          */
-        public readonly string $nedlagt,
+        public readonly mixed $nedlagt,
         /**
          * Four digit street identifier.
+         *
+         * @var string
          */
-        public readonly string $vejkode,
+        public readonly mixed $vejkode,
         /**
          * Street name.
+         *
+         * @var string
          */
-        public readonly string $vejnavn,
+        public readonly mixed $vejnavn,
         /**
          * A possibly shortened version of the street name of no more than 20 characters, used where there is no space for the full street name.
+         *
+         * @var string
          */
-        public readonly string $adresseringsvejnavn,
+        public readonly mixed $adresseringsvejnavn,
         /**
          * House number.
+         *
+         * @var string
          */
-        public readonly string $husnr,
+        public readonly mixed $husnr,
         /**
          * Floor designation.
+         *
+         * @var string
          */
-        public readonly string $etage,
+        public readonly mixed $etage,
         /**
          * Door designation.
+         *
+         * @var string
          */
-        public readonly string $dør,
+        public readonly mixed $dør,
         /**
          * Unique identifier in Danmarks Administrative Geografiske Inddeling (DAGI) of the supplementary town or city name.
+         *
+         * @var string
          */
-        public readonly string $supplerendebynavnDagiId,
+        public readonly mixed $supplerendebynavnDagiId,
         /**
          * Supplementary city name.
+         *
+         * @var string
          */
-        public readonly string $supplerendebynavn,
+        public readonly mixed $supplerendebynavn,
         /**
          * Postal code.
+         *
+         * @var string
          */
-        public readonly string $postnr,
+        public readonly mixed $postnr,
         /**
          * The city or district name associated with the postal code.
+         *
+         * @var string
          */
-        public readonly string $postnrnavn,
+        public readonly mixed $postnrnavn,
         /**
          * Bulk recipient postal code (company postal code) which is associated with the address.
+         *
+         * @var string
          */
-        public readonly string $stormodtagerpostnr,
+        public readonly mixed $stormodtagerpostnr,
         /**
          * The city or district name associated with the bulk recipient postal code.
+         *
+         * @var string
          */
-        public readonly string $stormodtagerpostnrnavn,
+        public readonly mixed $stormodtagerpostnrnavn,
         /**
          * Full text of postal address.
+         *
+         * @var string
          */
-        public readonly string $betegnelse,
+        public readonly mixed $betegnelse,
         /**
          * Date and time of the last change to the address point.
+         *
+         * @var string
          */
-        public readonly string $adressepunktændringsdato,
+        public readonly mixed $adressepunktændringsdato,
         /**
          * Easting coordinate for the address in the ETRS89 system.
+         *
+         * @var string
          */
-        public readonly string $etrs89koordinatøst,
+        public readonly mixed $etrs89koordinatøst,
         /**
          * Northing coordinate for the address in the ETRS89 system.
+         *
+         * @var string
          */
-        public readonly string $etrs89koordinatNord,
+        public readonly mixed $etrs89koordinatNord,
         /**
          * Latitude of the address in the WGS84 system.
+         *
+         * @var string|float
          */
-        public readonly string|float $wgs84koordinatBredde,
+        public readonly mixed $wgs84koordinatBredde,
         /**
          * Longitude of the address in the WGS84 system.
+         *
+         * @var string|float
          */
-        public readonly string|float $wgs84koordinatLængde,
+        public readonly mixed $wgs84koordinatLængde,
         /**
          * Height in metres from the mean water level in the seas on Denmark's coasts to ground level at the address, calculated according to the Danish Vertical Reference 1990 (DVR90).
+         *
+         * @var string
          */
-        public readonly string $højde,
+        public readonly mixed $højde,
         /**
          * Code indicating the accuracy of the address point. `A` = accurate to within 2 metres, `B` = accurate to within 100 metres, `U` = no address point.
+         *
+         * @var string
          */
-        public readonly string $nøjagtighed,
+        public readonly mixed $nøjagtighed,
         /**
          * Code indicating the source of the address point.
+         *
+         * @var string
          */
-        public readonly string $kilde,
+        public readonly mixed $kilde,
         /**
          * Technical classification code for the location of an address point.
+         *
+         * @var string
          */
-        public readonly string $tekniskstandard,
+        public readonly mixed $tekniskstandard,
         /**
          * Orientation for an address in gons, where a full circle is divided into 400 gons.
+         *
+         * @var string
          */
-        public readonly string $tekstretning,
+        public readonly mixed $tekstretning,
         /**
          * Identifier of the 100m cell in which the address is located in Det Danske Kvadratnet (DDKN).
+         *
+         * @var string
          */
-        public readonly string $ddknM100,
+        public readonly mixed $ddknM100,
         /**
          * Identifier of the 1km cell in which the address is located in Det Danske Kvadratnet (DDKN).
+         *
+         * @var string
          */
-        public readonly string $ddknKm1,
+        public readonly mixed $ddknKm1,
         /**
          * Identifier of the 10km cell in which the address is located in Det Danske Kvadratnet (DDKN).
+         *
+         * @var string
          */
-        public readonly string $ddknKm10,
+        public readonly mixed $ddknKm10,
         /**
          * Four digit identifier of the municipality in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $kommunekode,
+        public readonly mixed $kommunekode,
         /**
          * Name of the municipality in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $kommunenavn,
+        public readonly mixed $kommunenavn,
         /**
          * NUTS 3 code of the province in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $landsdelsnuts3,
+        public readonly mixed $landsdelsnuts3,
         /**
          * Name of the province in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $landsdelsnavn,
+        public readonly mixed $landsdelsnavn,
         /**
          * Four digit identifier of the region in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $regionskode,
+        public readonly mixed $regionskode,
         /**
          * Name of the region in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $regionsnavn,
+        public readonly mixed $regionsnavn,
         /**
          * Identifier of the polling district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $afstemningsområdenummer,
+        public readonly mixed $afstemningsområdenummer,
         /**
          * Unique name of the polling district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $afstemningsområdenavn,
+        public readonly mixed $afstemningsområdenavn,
         /**
          * Identifier of the parish council polling district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $menighedsrådsafstemningsområdenummer,
+        public readonly mixed $menighedsrådsafstemningsområdenummer,
         /**
          * Name of the parish council polling district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $menighedsrådsafstemningsområdenavn,
+        public readonly mixed $menighedsrådsafstemningsområdenavn,
         /**
          * Identifier of the local electoral district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $opstillingskredskode,
+        public readonly mixed $opstillingskredskode,
         /**
          * Name of the local electoral district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $opstillingskredsnavn,
+        public readonly mixed $opstillingskredsnavn,
         /**
          * Identifier of the regional electoral district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $storkredsnummer,
+        public readonly mixed $storkredsnummer,
         /**
          * Name of the regional electoral district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $storkredsnavn,
+        public readonly mixed $storkredsnavn,
         /**
          * Letter identifier of the national electoral district in which the address is located: `A`, `B` or `C`.
+         *
+         * @var string
          */
-        public readonly string $valglandsdelsbogstav,
+        public readonly mixed $valglandsdelsbogstav,
         /**
          * Name of the national electoral district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $valglandsdelsnavn,
+        public readonly mixed $valglandsdelsnavn,
         /**
          * Identifier of the parish in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $sognekode,
+        public readonly mixed $sognekode,
         /**
          * Name of the parish in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $sognenavn,
+        public readonly mixed $sognenavn,
         /**
          * Identifier of the police district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $politikredskode,
+        public readonly mixed $politikredskode,
         /**
          * Name of the police district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $politikredsnavn,
+        public readonly mixed $politikredsnavn,
         /**
          * Four digit identifier of the judicial district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $retskredskode,
+        public readonly mixed $retskredskode,
         /**
          * Name of the judicial district in which the address is located.
+         *
+         * @var string
          */
-        public readonly string $retskredsnavn,
+        public readonly mixed $retskredsnavn,
         /**
          * Identifier of a cadastral unit with a single owner.
+         *
+         * @var string
          */
-        public readonly string $jordstykkeEjerlavkode,
+        public readonly mixed $jordstykkeEjerlavkode,
         /**
          * Name of a cadastral unit with a single owner.
+         *
+         * @var string
          */
-        public readonly string $jordstykkeEjerlavnavn,
+        public readonly mixed $jordstykkeEjerlavnavn,
         /**
          * Cadastre identifier for the plot of land on which the address is located, consisting of up to 7 characters.
+         *
+         * @var string
          */
-        public readonly string $jordstykkeMatrikelnr,
+        public readonly mixed $jordstykkeMatrikelnr,
         /**
          * Identifier for the property from the Ejendomsstamregisteret (ESR) property register, corresponding to the plot of land associated with the address, consisting of up to 7 characters.
+         *
+         * @var string
          */
-        public readonly string $jordstykkeEsrejendomsnr,
+        public readonly mixed $jordstykkeEsrejendomsnr,
         /**
          * Identifier of a cadastral unit with a single owner (deprecated).
+         *
+         * @var string
          */
-        public readonly string $ejerlavkode,
+        public readonly mixed $ejerlavkode,
         /**
          * Name of a cadastral unit with a single owner (deprecated).
+         *
+         * @var string
          */
-        public readonly string $ejerlavnavn,
+        public readonly mixed $ejerlavnavn,
         /**
          * Cadastre identifier for the plot of land on which the address is located, consisting of up to 7 characters.
+         *
+         * @var string
          */
-        public readonly string $matrikelnr,
+        public readonly mixed $matrikelnr,
         /**
          * Identifier for the property from the Ejendomsstamregisteret (ESR) property register, corresponding to the plot of land associated with the address, consisting of up to 7 characters.
+         *
+         * @var string
          */
-        public readonly string $esrejendomsnr,
+        public readonly mixed $esrejendomsnr,
         /**
          * Status of the address zone: `Byzone`, `Sommerhusområde` or `Landzone`.
+         *
+         * @var string
          */
-        public readonly string $zone,
+        public readonly mixed $zone,
         /**
          * Indicates whether the address is connected by a bridge.
+         *
+         * @var bool
          */
-        public readonly bool $brofast,
+        public readonly mixed $brofast,
         /**
          * Identifier of the access address associated with the address.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseid,
+        public readonly mixed $adgangsadresseid,
         /**
          * Identifier of the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $adgangspunktid,
+        public readonly mixed $adgangspunktid,
         /**
          * Identifier of the named road on which the access address is located.
+         *
+         * @var string
          */
-        public readonly string $navngivenvejId,
+        public readonly mixed $navngivenvejId,
         /**
          * Status of the access address associated with the address: `1` = final address, `3` = provisional address.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseStatus,
+        public readonly mixed $adgangsadresseStatus,
         /**
          * Status of the access address indicated by the status code in Danmarks Adresseregister (DAR): `2` = provisional, `3` = valid, `4` = retired, `5` = suspended.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseDarstatus,
+        public readonly mixed $adgangsadresseDarstatus,
         /**
          * Date and time of the creation of the access address associated with the address.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseOprettet,
+        public readonly mixed $adgangsadresseOprettet,
         /**
          * Date and time of the last change to the access address associated with the address.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseændret,
+        public readonly mixed $adgangsadresseændret,
         /**
          * Date and time at which the access address became valid.
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseIkrafttrædelse,
+        public readonly mixed $adgangsadresseIkrafttrædelse,
         /**
          * Date and time from which the access address is retired or suspended (may be in the future).
+         *
+         * @var string
          */
-        public readonly string $adgangsadresseNedlagt,
+        public readonly mixed $adgangsadresseNedlagt,
         /**
          * Unique identifier of the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktId,
+        public readonly mixed $vejpunktId,
         /**
          * Date and time of the last change in Danmarks Adresseregister (DAR) to the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktændret,
+        public readonly mixed $vejpunktændret,
         /**
          * Source of the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktKilde,
+        public readonly mixed $vejpunktKilde,
         /**
          * Accuracy of the geographic point on the road network that represents the starting point of the access route leading to the access point for the address: `A` = exact, `B` = approximate.
+         *
+         * @var string
          */
-        public readonly string $vejpunktNøjagtighed,
+        public readonly mixed $vejpunktNøjagtighed,
         /**
          * Technical classification code for the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktTekniskstandard,
+        public readonly mixed $vejpunktTekniskstandard,
         /**
          * Longitude in the WGS84 system of the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktX,
+        public readonly mixed $vejpunktX,
         /**
          * Latitude in the WGS84 system of the geographic point on the road network that represents the starting point of the access route leading to the access point for the address.
+         *
+         * @var string
          */
-        public readonly string $vejpunktY,
+        public readonly mixed $vejpunktY,
     ) {}
 
     /**
@@ -426,101 +606,101 @@ final class SdfiAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            adresseId: $attributes['adresse_id'] ?? throw self::missing('adresse_id'),
-            kvhx: $attributes['kvhx'] ?? throw self::missing('kvhx'),
-            kvh: $attributes['kvh'] ?? throw self::missing('kvh'),
-            adgangsadresse: $attributes['adgangsadresse'] ?? throw self::missing('adgangsadresse'),
-            status: $attributes['status'] ?? throw self::missing('status'),
-            darstatus: $attributes['darstatus'] ?? throw self::missing('darstatus'),
-            oprettet: $attributes['oprettet'] ?? throw self::missing('oprettet'),
-            ændret: $attributes['ændret'] ?? throw self::missing('ændret'),
-            ikrafttrædelse: $attributes['ikrafttrædelse'] ?? throw self::missing('ikrafttrædelse'),
-            nedlagt: $attributes['nedlagt'] ?? throw self::missing('nedlagt'),
-            vejkode: $attributes['vejkode'] ?? throw self::missing('vejkode'),
-            vejnavn: $attributes['vejnavn'] ?? throw self::missing('vejnavn'),
-            adresseringsvejnavn: $attributes['adresseringsvejnavn'] ?? throw self::missing('adresseringsvejnavn'),
-            husnr: $attributes['husnr'] ?? throw self::missing('husnr'),
-            etage: $attributes['etage'] ?? throw self::missing('etage'),
-            dør: $attributes['dør'] ?? throw self::missing('dør'),
-            supplerendebynavnDagiId: $attributes['supplerendebynavn_dagi_id'] ?? throw self::missing('supplerendebynavn_dagi_id'),
-            supplerendebynavn: $attributes['supplerendebynavn'] ?? throw self::missing('supplerendebynavn'),
-            postnr: $attributes['postnr'] ?? throw self::missing('postnr'),
-            postnrnavn: $attributes['postnrnavn'] ?? throw self::missing('postnrnavn'),
-            stormodtagerpostnr: $attributes['stormodtagerpostnr'] ?? throw self::missing('stormodtagerpostnr'),
-            stormodtagerpostnrnavn: $attributes['stormodtagerpostnrnavn'] ?? throw self::missing('stormodtagerpostnrnavn'),
-            betegnelse: $attributes['betegnelse'] ?? throw self::missing('betegnelse'),
-            adressepunktændringsdato: $attributes['adressepunktændringsdato'] ?? throw self::missing('adressepunktændringsdato'),
-            etrs89koordinatøst: $attributes['etrs89koordinat_øst'] ?? throw self::missing('etrs89koordinat_øst'),
-            etrs89koordinatNord: $attributes['etrs89koordinat_nord'] ?? throw self::missing('etrs89koordinat_nord'),
-            wgs84koordinatBredde: $attributes['wgs84koordinat_bredde'] ?? throw self::missing('wgs84koordinat_bredde'),
-            wgs84koordinatLængde: $attributes['wgs84koordinat_længde'] ?? throw self::missing('wgs84koordinat_længde'),
-            højde: $attributes['højde'] ?? throw self::missing('højde'),
-            nøjagtighed: $attributes['nøjagtighed'] ?? throw self::missing('nøjagtighed'),
-            kilde: $attributes['kilde'] ?? throw self::missing('kilde'),
-            tekniskstandard: $attributes['tekniskstandard'] ?? throw self::missing('tekniskstandard'),
-            tekstretning: $attributes['tekstretning'] ?? throw self::missing('tekstretning'),
-            ddknM100: $attributes['ddkn_m100'] ?? throw self::missing('ddkn_m100'),
-            ddknKm1: $attributes['ddkn_km1'] ?? throw self::missing('ddkn_km1'),
-            ddknKm10: $attributes['ddkn_km10'] ?? throw self::missing('ddkn_km10'),
-            kommunekode: $attributes['kommunekode'] ?? throw self::missing('kommunekode'),
-            kommunenavn: $attributes['kommunenavn'] ?? throw self::missing('kommunenavn'),
-            landsdelsnuts3: $attributes['landsdelsnuts3'] ?? throw self::missing('landsdelsnuts3'),
-            landsdelsnavn: $attributes['landsdelsnavn'] ?? throw self::missing('landsdelsnavn'),
-            regionskode: $attributes['regionskode'] ?? throw self::missing('regionskode'),
-            regionsnavn: $attributes['regionsnavn'] ?? throw self::missing('regionsnavn'),
-            afstemningsområdenummer: $attributes['afstemningsområdenummer'] ?? throw self::missing('afstemningsområdenummer'),
-            afstemningsområdenavn: $attributes['afstemningsområdenavn'] ?? throw self::missing('afstemningsområdenavn'),
-            menighedsrådsafstemningsområdenummer: $attributes['menighedsrådsafstemningsområdenummer'] ?? throw self::missing('menighedsrådsafstemningsområdenummer'),
-            menighedsrådsafstemningsområdenavn: $attributes['menighedsrådsafstemningsområdenavn'] ?? throw self::missing('menighedsrådsafstemningsområdenavn'),
-            opstillingskredskode: $attributes['opstillingskredskode'] ?? throw self::missing('opstillingskredskode'),
-            opstillingskredsnavn: $attributes['opstillingskredsnavn'] ?? throw self::missing('opstillingskredsnavn'),
-            storkredsnummer: $attributes['storkredsnummer'] ?? throw self::missing('storkredsnummer'),
-            storkredsnavn: $attributes['storkredsnavn'] ?? throw self::missing('storkredsnavn'),
-            valglandsdelsbogstav: $attributes['valglandsdelsbogstav'] ?? throw self::missing('valglandsdelsbogstav'),
-            valglandsdelsnavn: $attributes['valglandsdelsnavn'] ?? throw self::missing('valglandsdelsnavn'),
-            sognekode: $attributes['sognekode'] ?? throw self::missing('sognekode'),
-            sognenavn: $attributes['sognenavn'] ?? throw self::missing('sognenavn'),
-            politikredskode: $attributes['politikredskode'] ?? throw self::missing('politikredskode'),
-            politikredsnavn: $attributes['politikredsnavn'] ?? throw self::missing('politikredsnavn'),
-            retskredskode: $attributes['retskredskode'] ?? throw self::missing('retskredskode'),
-            retskredsnavn: $attributes['retskredsnavn'] ?? throw self::missing('retskredsnavn'),
-            jordstykkeEjerlavkode: $attributes['jordstykke_ejerlavkode'] ?? throw self::missing('jordstykke_ejerlavkode'),
-            jordstykkeEjerlavnavn: $attributes['jordstykke_ejerlavnavn'] ?? throw self::missing('jordstykke_ejerlavnavn'),
-            jordstykkeMatrikelnr: $attributes['jordstykke_matrikelnr'] ?? throw self::missing('jordstykke_matrikelnr'),
-            jordstykkeEsrejendomsnr: $attributes['jordstykke_esrejendomsnr'] ?? throw self::missing('jordstykke_esrejendomsnr'),
-            ejerlavkode: $attributes['ejerlavkode'] ?? throw self::missing('ejerlavkode'),
-            ejerlavnavn: $attributes['ejerlavnavn'] ?? throw self::missing('ejerlavnavn'),
-            matrikelnr: $attributes['matrikelnr'] ?? throw self::missing('matrikelnr'),
-            esrejendomsnr: $attributes['esrejendomsnr'] ?? throw self::missing('esrejendomsnr'),
-            zone: $attributes['zone'] ?? throw self::missing('zone'),
-            brofast: $attributes['brofast'] ?? throw self::missing('brofast'),
-            adgangsadresseid: $attributes['adgangsadresseid'] ?? throw self::missing('adgangsadresseid'),
-            adgangspunktid: $attributes['adgangspunktid'] ?? throw self::missing('adgangspunktid'),
-            navngivenvejId: $attributes['navngivenvej_id'] ?? throw self::missing('navngivenvej_id'),
-            adgangsadresseStatus: $attributes['adgangsadresse_status'] ?? throw self::missing('adgangsadresse_status'),
-            adgangsadresseDarstatus: $attributes['adgangsadresse_darstatus'] ?? throw self::missing('adgangsadresse_darstatus'),
-            adgangsadresseOprettet: $attributes['adgangsadresse_oprettet'] ?? throw self::missing('adgangsadresse_oprettet'),
-            adgangsadresseændret: $attributes['adgangsadresse_ændret'] ?? throw self::missing('adgangsadresse_ændret'),
-            adgangsadresseIkrafttrædelse: $attributes['adgangsadresse_ikrafttrædelse'] ?? throw self::missing('adgangsadresse_ikrafttrædelse'),
-            adgangsadresseNedlagt: $attributes['adgangsadresse_nedlagt'] ?? throw self::missing('adgangsadresse_nedlagt'),
-            vejpunktId: $attributes['vejpunkt_id'] ?? throw self::missing('vejpunkt_id'),
-            vejpunktændret: $attributes['vejpunkt_ændret'] ?? throw self::missing('vejpunkt_ændret'),
-            vejpunktKilde: $attributes['vejpunkt_kilde'] ?? throw self::missing('vejpunkt_kilde'),
-            vejpunktNøjagtighed: $attributes['vejpunkt_nøjagtighed'] ?? throw self::missing('vejpunkt_nøjagtighed'),
-            vejpunktTekniskstandard: $attributes['vejpunkt_tekniskstandard'] ?? throw self::missing('vejpunkt_tekniskstandard'),
-            vejpunktX: $attributes['vejpunkt_x'] ?? throw self::missing('vejpunkt_x'),
-            vejpunktY: $attributes['vejpunkt_y'] ?? throw self::missing('vejpunkt_y'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            language: $attributes['language'] ?? null,
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            adresseId: self::string($attributes['adresse_id'] ?? null),
+            kvhx: self::string($attributes['kvhx'] ?? null),
+            kvh: self::string($attributes['kvh'] ?? null),
+            adgangsadresse: $attributes['adgangsadresse'] ?? null,
+            status: self::string($attributes['status'] ?? null),
+            darstatus: self::string($attributes['darstatus'] ?? null),
+            oprettet: self::string($attributes['oprettet'] ?? null),
+            ændret: self::string($attributes['ændret'] ?? null),
+            ikrafttrædelse: self::string($attributes['ikrafttrædelse'] ?? null),
+            nedlagt: self::string($attributes['nedlagt'] ?? null),
+            vejkode: self::string($attributes['vejkode'] ?? null),
+            vejnavn: self::string($attributes['vejnavn'] ?? null),
+            adresseringsvejnavn: self::string($attributes['adresseringsvejnavn'] ?? null),
+            husnr: self::string($attributes['husnr'] ?? null),
+            etage: self::string($attributes['etage'] ?? null),
+            dør: self::string($attributes['dør'] ?? null),
+            supplerendebynavnDagiId: self::string($attributes['supplerendebynavn_dagi_id'] ?? null),
+            supplerendebynavn: self::string($attributes['supplerendebynavn'] ?? null),
+            postnr: self::string($attributes['postnr'] ?? null),
+            postnrnavn: self::string($attributes['postnrnavn'] ?? null),
+            stormodtagerpostnr: self::string($attributes['stormodtagerpostnr'] ?? null),
+            stormodtagerpostnrnavn: self::string($attributes['stormodtagerpostnrnavn'] ?? null),
+            betegnelse: self::string($attributes['betegnelse'] ?? null),
+            adressepunktændringsdato: self::string($attributes['adressepunktændringsdato'] ?? null),
+            etrs89koordinatøst: self::string($attributes['etrs89koordinat_øst'] ?? null),
+            etrs89koordinatNord: self::string($attributes['etrs89koordinat_nord'] ?? null),
+            wgs84koordinatBredde: $attributes['wgs84koordinat_bredde'] ?? null,
+            wgs84koordinatLængde: $attributes['wgs84koordinat_længde'] ?? null,
+            højde: self::string($attributes['højde'] ?? null),
+            nøjagtighed: self::string($attributes['nøjagtighed'] ?? null),
+            kilde: self::string($attributes['kilde'] ?? null),
+            tekniskstandard: self::string($attributes['tekniskstandard'] ?? null),
+            tekstretning: self::string($attributes['tekstretning'] ?? null),
+            ddknM100: self::string($attributes['ddkn_m100'] ?? null),
+            ddknKm1: self::string($attributes['ddkn_km1'] ?? null),
+            ddknKm10: self::string($attributes['ddkn_km10'] ?? null),
+            kommunekode: self::string($attributes['kommunekode'] ?? null),
+            kommunenavn: self::string($attributes['kommunenavn'] ?? null),
+            landsdelsnuts3: self::string($attributes['landsdelsnuts3'] ?? null),
+            landsdelsnavn: self::string($attributes['landsdelsnavn'] ?? null),
+            regionskode: self::string($attributes['regionskode'] ?? null),
+            regionsnavn: self::string($attributes['regionsnavn'] ?? null),
+            afstemningsområdenummer: self::string($attributes['afstemningsområdenummer'] ?? null),
+            afstemningsområdenavn: self::string($attributes['afstemningsområdenavn'] ?? null),
+            menighedsrådsafstemningsområdenummer: self::string($attributes['menighedsrådsafstemningsområdenummer'] ?? null),
+            menighedsrådsafstemningsområdenavn: self::string($attributes['menighedsrådsafstemningsområdenavn'] ?? null),
+            opstillingskredskode: self::string($attributes['opstillingskredskode'] ?? null),
+            opstillingskredsnavn: self::string($attributes['opstillingskredsnavn'] ?? null),
+            storkredsnummer: self::string($attributes['storkredsnummer'] ?? null),
+            storkredsnavn: self::string($attributes['storkredsnavn'] ?? null),
+            valglandsdelsbogstav: self::string($attributes['valglandsdelsbogstav'] ?? null),
+            valglandsdelsnavn: self::string($attributes['valglandsdelsnavn'] ?? null),
+            sognekode: self::string($attributes['sognekode'] ?? null),
+            sognenavn: self::string($attributes['sognenavn'] ?? null),
+            politikredskode: self::string($attributes['politikredskode'] ?? null),
+            politikredsnavn: self::string($attributes['politikredsnavn'] ?? null),
+            retskredskode: self::string($attributes['retskredskode'] ?? null),
+            retskredsnavn: self::string($attributes['retskredsnavn'] ?? null),
+            jordstykkeEjerlavkode: self::string($attributes['jordstykke_ejerlavkode'] ?? null),
+            jordstykkeEjerlavnavn: self::string($attributes['jordstykke_ejerlavnavn'] ?? null),
+            jordstykkeMatrikelnr: self::string($attributes['jordstykke_matrikelnr'] ?? null),
+            jordstykkeEsrejendomsnr: self::string($attributes['jordstykke_esrejendomsnr'] ?? null),
+            ejerlavkode: self::string($attributes['ejerlavkode'] ?? null),
+            ejerlavnavn: self::string($attributes['ejerlavnavn'] ?? null),
+            matrikelnr: self::string($attributes['matrikelnr'] ?? null),
+            esrejendomsnr: self::string($attributes['esrejendomsnr'] ?? null),
+            zone: self::string($attributes['zone'] ?? null),
+            brofast: $attributes['brofast'] ?? null,
+            adgangsadresseid: self::string($attributes['adgangsadresseid'] ?? null),
+            adgangspunktid: self::string($attributes['adgangspunktid'] ?? null),
+            navngivenvejId: self::string($attributes['navngivenvej_id'] ?? null),
+            adgangsadresseStatus: self::string($attributes['adgangsadresse_status'] ?? null),
+            adgangsadresseDarstatus: self::string($attributes['adgangsadresse_darstatus'] ?? null),
+            adgangsadresseOprettet: self::string($attributes['adgangsadresse_oprettet'] ?? null),
+            adgangsadresseændret: self::string($attributes['adgangsadresse_ændret'] ?? null),
+            adgangsadresseIkrafttrædelse: self::string($attributes['adgangsadresse_ikrafttrædelse'] ?? null),
+            adgangsadresseNedlagt: self::string($attributes['adgangsadresse_nedlagt'] ?? null),
+            vejpunktId: self::string($attributes['vejpunkt_id'] ?? null),
+            vejpunktændret: self::string($attributes['vejpunkt_ændret'] ?? null),
+            vejpunktKilde: self::string($attributes['vejpunkt_kilde'] ?? null),
+            vejpunktNøjagtighed: self::string($attributes['vejpunkt_nøjagtighed'] ?? null),
+            vejpunktTekniskstandard: self::string($attributes['vejpunkt_tekniskstandard'] ?? null),
+            vejpunktX: self::string($attributes['vejpunkt_x'] ?? null),
+            vejpunktY: self::string($attributes['vejpunkt_y'] ?? null),
         );
     }
 

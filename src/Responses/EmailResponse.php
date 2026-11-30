@@ -31,12 +31,15 @@ final class EmailResponse implements ResponseContract
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
-        public readonly Email|UnknownEmail $result,
+        public readonly mixed $message,
+        /**
+         * @var Email|UnknownEmail
+         */
+        public readonly mixed $result,
     ) {}
 
     /**
@@ -45,9 +48,9 @@ final class EmailResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            result: self::hydrateResult(($attributes['result'] ?? throw self::missing('result'))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            result: self::object($attributes['result'] ?? null, self::hydrateResult(...)),
         );
     }
 
@@ -56,7 +59,7 @@ final class EmailResponse implements ResponseContract
         return [
             'code' => $this->code,
             'message' => $this->message,
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
         ];
     }
 

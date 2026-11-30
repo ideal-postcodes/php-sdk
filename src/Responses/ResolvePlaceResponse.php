@@ -29,15 +29,17 @@ final class ResolvePlaceResponse implements ResponseContract
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
+        public readonly mixed $message,
         /**
          * A geographical place: an administrative division, capital or seat of administration city drawn from GeoNames. `GET /places` returns a suggestion for each match and `GET /places/{place}` resolves a suggestion id to the full place. `native` holds the underlying GeoNames record.
+         *
+         * @var Place
          */
-        public readonly Place $result,
+        public readonly mixed $result,
     ) {}
 
     /**
@@ -46,9 +48,9 @@ final class ResolvePlaceResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            result: Place::from(($attributes['result'] ?? throw self::missing('result'))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            result: self::object($attributes['result'] ?? null, Place::from(...)),
         );
     }
 
@@ -57,7 +59,7 @@ final class ResolvePlaceResponse implements ResponseContract
         return [
             'code' => $this->code,
             'message' => $this->message,
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
         ];
     }
 }

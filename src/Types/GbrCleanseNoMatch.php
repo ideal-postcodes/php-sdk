@@ -26,50 +26,52 @@ final class GbrCleanseNoMatch implements ResponseContract
     private function __construct(
         /**
          * Originally submitted query
+         *
+         * @var string
          */
-        public readonly string $query,
+        public readonly mixed $query,
         /**
          * Nearest matching address
          *
          * @var array<string, mixed>|null
          */
-        public readonly ?array $match,
+        public readonly mixed $match,
         /**
          * @var 0
          */
-        public readonly int $count,
+        public readonly mixed $count,
         /**
          * @var 0
          */
-        public readonly int $fit,
+        public readonly mixed $fit,
         /**
          * @var 0
          */
-        public readonly int $confidence,
+        public readonly mixed $confidence,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $organisationMatch,
+        public readonly mixed $organisationMatch,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $premiseMatch,
+        public readonly mixed $premiseMatch,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $postcodeMatch,
+        public readonly mixed $postcodeMatch,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $thoroughfareMatch,
+        public readonly mixed $thoroughfareMatch,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $localityMatch,
+        public readonly mixed $localityMatch,
         /**
          * @var 'NO_MATCH'
          */
-        public readonly string $postTownMatch,
+        public readonly mixed $postTownMatch,
     ) {}
 
     /**
@@ -78,17 +80,17 @@ final class GbrCleanseNoMatch implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            query: $attributes['query'] ?? throw self::missing('query'),
+            query: self::string($attributes['query'] ?? null),
             match: $attributes['match'] ?? null,
-            count: $attributes['count'] ?? throw self::missing('count'),
-            fit: $attributes['fit'] ?? throw self::missing('fit'),
-            confidence: $attributes['confidence'] ?? throw self::missing('confidence'),
-            organisationMatch: $attributes['organisation_match'] ?? throw self::missing('organisation_match'),
-            premiseMatch: $attributes['premise_match'] ?? throw self::missing('premise_match'),
-            postcodeMatch: $attributes['postcode_match'] ?? throw self::missing('postcode_match'),
-            thoroughfareMatch: $attributes['thoroughfare_match'] ?? throw self::missing('thoroughfare_match'),
-            localityMatch: $attributes['locality_match'] ?? throw self::missing('locality_match'),
-            postTownMatch: $attributes['post_town_match'] ?? throw self::missing('post_town_match'),
+            count: $attributes['count'] ?? null,
+            fit: $attributes['fit'] ?? null,
+            confidence: $attributes['confidence'] ?? null,
+            organisationMatch: $attributes['organisation_match'] ?? null,
+            premiseMatch: $attributes['premise_match'] ?? null,
+            postcodeMatch: $attributes['postcode_match'] ?? null,
+            thoroughfareMatch: $attributes['thoroughfare_match'] ?? null,
+            localityMatch: $attributes['locality_match'] ?? null,
+            postTownMatch: $attributes['post_town_match'] ?? null,
         );
     }
 

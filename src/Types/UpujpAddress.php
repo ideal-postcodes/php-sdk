@@ -42,584 +42,856 @@ final class UpujpAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Indicates the provenance of an address
          *
          * @var 'upujp'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Japan'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'JPN'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'JP'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'ja'|'en'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * ISO 15924 script of the address elements.
          *
          * @var 'Hani'|'Hira'|'Latn'
          */
-        public readonly string $script,
+        public readonly mixed $script,
         /**
          * Address / House Number uniquely identifying the address along the specified street.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * The block or house number alone, identical to `address`. There is no `line_2` or `line_3`; build the rest of the address from `prefecture`, `city`, `district`, `neighbourhood` and `building_name`.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Preferred building name.
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * Preferred neighbourhood name.
+         *
+         * @var string
          */
-        public readonly string $neighbourhood,
+        public readonly mixed $neighbourhood,
         /**
          * Preferred district name.
+         *
+         * @var string
          */
-        public readonly string $district,
+        public readonly mixed $district,
         /**
          * Preferred city name.
+         *
+         * @var string
          */
-        public readonly string $city,
+        public readonly mixed $city,
         /**
          * Preferred prefecture name.
+         *
+         * @var string
          */
-        public readonly string $prefecture,
+        public readonly mixed $prefecture,
         /**
          * Preferred postal code.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * The unique identifier of an organisation.
+         *
+         * @var string
          */
-        public readonly string $orgId,
+        public readonly mixed $orgId,
         /**
          * Indicates the type of organisation.
+         *
+         * @var string|float
          */
-        public readonly string|float $orgTypeInd,
+        public readonly mixed $orgTypeInd,
         /**
          * Indicates the sub-type of the organisation.
+         *
+         * @var string|float
          */
-        public readonly string|float $orgSubTypeInd,
+        public readonly mixed $orgSubTypeInd,
         /**
          * Locality identifier for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgLocId,
+        public readonly mixed $orgLocId,
         /**
          * District identifier for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgDisId,
+        public readonly mixed $orgDisId,
         /**
          * Neighbourhood identifier for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgNeiId,
+        public readonly mixed $orgNeiId,
         /**
          * Associated organisation identifier for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgOrgId,
+        public readonly mixed $orgOrgId,
         /**
          * Name of the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgName,
+        public readonly mixed $orgName,
         /**
          * Translated name of the organisation in Latin script.
+         *
+         * @var string
          */
-        public readonly string $orgNameTrans,
+        public readonly mixed $orgNameTrans,
         /**
          * Suffix of the locality for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgLocSfx,
+        public readonly mixed $orgLocSfx,
         /**
          * Translated suffix of the locality for the organisation in Latin script.
+         *
+         * @var string
          */
-        public readonly string $orgLocSfxTrans,
+        public readonly mixed $orgLocSfxTrans,
         /**
          * Address of the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgAdr,
+        public readonly mixed $orgAdr,
         /**
          * Translated address of the organisation in Latin script.
+         *
+         * @var string
          */
-        public readonly string $orgAdrTrans,
+        public readonly mixed $orgAdrTrans,
         /**
          * Indicates whether the organisation has a post office box.
+         *
+         * @var string|float
          */
-        public readonly string|float $orgPoInd,
+        public readonly mixed $orgPoInd,
         /**
          * Post office box number or start of the post office box range associated with the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgPoStart,
+        public readonly mixed $orgPoStart,
         /**
          * End of the post office box range associated with the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgPoEnd,
+        public readonly mixed $orgPoEnd,
         /**
          * Additional information about the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgDsc,
+        public readonly mixed $orgDsc,
         /**
          * Translated additional information about the organisation in Latin script.
+         *
+         * @var string
          */
-        public readonly string $orgDscTrans,
+        public readonly mixed $orgDscTrans,
         /**
          * Postal code for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgPcode,
+        public readonly mixed $orgPcode,
         /**
          * Final postal code for the organisation.
+         *
+         * @var string
          */
-        public readonly string $orgPcodeFin,
+        public readonly mixed $orgPcodeFin,
         /**
          * Script used for the organisation name.
+         *
+         * @var string
          */
-        public readonly string $orgScript,
+        public readonly mixed $orgScript,
         /**
          * Language used for the organisation name.
+         *
+         * @var string
          */
-        public readonly string $orgLanguage,
+        public readonly mixed $orgLanguage,
         /**
          * Identifier of the street (not unique).
+         *
+         * @var string
          */
-        public readonly string $strId,
+        public readonly mixed $strId,
         /**
          * Permanent identifier of the street.
+         *
+         * @var string
          */
-        public readonly string $strKey,
+        public readonly mixed $strKey,
         /**
          * Locality identifier for the street.
+         *
+         * @var string
          */
-        public readonly string $strLocId,
+        public readonly mixed $strLocId,
         /**
          * District identifier for the street.
+         *
+         * @var string
          */
-        public readonly string $strDisId,
+        public readonly mixed $strDisId,
         /**
          * Neighbourhood identifier for the street.
+         *
+         * @var string
          */
-        public readonly string $strNeiId,
+        public readonly mixed $strNeiId,
         /**
          * Associated organisation identifier for the street.
+         *
+         * @var string
          */
-        public readonly string $strOrgId,
+        public readonly mixed $strOrgId,
         /**
          * Prefix of the street name.
+         *
+         * @var string
          */
-        public readonly string $strPfx,
+        public readonly mixed $strPfx,
         /**
          * Translated prefix of the street name in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strPfxTrans,
+        public readonly mixed $strPfxTrans,
         /**
          * Preceding qualifier of the street name.
+         *
+         * @var string
          */
-        public readonly string $strQlfPre,
+        public readonly mixed $strQlfPre,
         /**
          * Translated preceding qualifier of the street name in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strQlfPreTrans,
+        public readonly mixed $strQlfPreTrans,
         /**
          * Succeeding qualifier of the street name.
+         *
+         * @var string
          */
-        public readonly string $strQlfSuc,
+        public readonly mixed $strQlfSuc,
         /**
          * Translated succeeding qualifier of the street name in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strQlfSucTrans,
+        public readonly mixed $strQlfSucTrans,
         /**
          * Name of the street.
+         *
+         * @var string
          */
-        public readonly string $strName,
+        public readonly mixed $strName,
         /**
          * Translated name of the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strNameTrans,
+        public readonly mixed $strNameTrans,
         /**
          * Suffix of the locality for the street.
+         *
+         * @var string
          */
-        public readonly string $strLocSfx,
+        public readonly mixed $strLocSfx,
         /**
          * Translated suffix of the locality for the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strLocSfxTrans,
+        public readonly mixed $strLocSfxTrans,
         /**
          * Type of the street.
+         *
+         * @var string
          */
-        public readonly string $strType,
+        public readonly mixed $strType,
         /**
          * Translated type of the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strTypeTrans,
+        public readonly mixed $strTypeTrans,
         /**
          * Abbreviation of the street type.
+         *
+         * @var string
          */
-        public readonly string $strTypeAbv,
+        public readonly mixed $strTypeAbv,
         /**
          * Translated abbreviation of the street type in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strTypeAbvTrans,
+        public readonly mixed $strTypeAbvTrans,
         /**
          * Permanent identifier of the address.
+         *
+         * @var string
          */
-        public readonly string $strAdrNumKey,
+        public readonly mixed $strAdrNumKey,
         /**
          * Lowest address number on the street.
+         *
+         * @var string|float
          */
-        public readonly string|float $strFromNum,
+        public readonly mixed $strFromNum,
         /**
          * Lowest unit number on the street.
+         *
+         * @var string
          */
-        public readonly string $strFromUnit,
+        public readonly mixed $strFromUnit,
         /**
          * Extension of the lowest address number on the street.
+         *
+         * @var string
          */
-        public readonly string $strFromAlph,
+        public readonly mixed $strFromAlph,
         /**
          * Highest address number on the street.
+         *
+         * @var string|float
          */
-        public readonly string|float $strToNum,
+        public readonly mixed $strToNum,
         /**
          * Highest unit number on the street.
+         *
+         * @var string
          */
-        public readonly string $strToUnit,
+        public readonly mixed $strToUnit,
         /**
          * Extension of the highest address number on the street.
+         *
+         * @var string
          */
-        public readonly string $strToAlph,
+        public readonly mixed $strToAlph,
         /**
          * Indicates whether the address range for this street contains even numbers, odd numbers, or both.
+         *
+         * @var string|float
          */
-        public readonly string|float $strEvenodd,
+        public readonly mixed $strEvenodd,
         /**
          * Additional information about the street.
+         *
+         * @var string
          */
-        public readonly string $strDsc,
+        public readonly mixed $strDsc,
         /**
          * Translated additional information about the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strDscTrans,
+        public readonly mixed $strDscTrans,
         /**
          * Identifier of the building for the street.
+         *
+         * @var string
          */
-        public readonly string $strBlgId,
+        public readonly mixed $strBlgId,
         /**
          * Name of the building for the street.
+         *
+         * @var string
          */
-        public readonly string $strBlgName,
+        public readonly mixed $strBlgName,
         /**
          * Translated name of the building for the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strBlgNameTrans,
+        public readonly mixed $strBlgNameTrans,
         /**
          * Type of the building for the street.
+         *
+         * @var string
          */
-        public readonly string $strBlgType,
+        public readonly mixed $strBlgType,
         /**
          * Translated type of the building for the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strBlgTypeTrans,
+        public readonly mixed $strBlgTypeTrans,
         /**
          * Additional information about the building for the street.
+         *
+         * @var string
          */
-        public readonly string $strBlgDsc,
+        public readonly mixed $strBlgDsc,
         /**
          * Translated additional information about the building for the street in Latin script.
+         *
+         * @var string
          */
-        public readonly string $strBlgDscTrans,
+        public readonly mixed $strBlgDscTrans,
         /**
          * Identifier of the associated street.
+         *
+         * @var string
          */
-        public readonly string $strRefStrId,
+        public readonly mixed $strRefStrId,
         /**
          * Postal code for the street.
+         *
+         * @var string
          */
-        public readonly string $strPcode,
+        public readonly mixed $strPcode,
         /**
          * Script used for the street name.
+         *
+         * @var string
          */
-        public readonly string $strScript,
+        public readonly mixed $strScript,
         /**
          * Language used for the street name.
+         *
+         * @var string
          */
-        public readonly string $strLanguage,
+        public readonly mixed $strLanguage,
         /**
          * Unique identifier of the district.
+         *
+         * @var string
          */
-        public readonly string $subDisId,
+        public readonly mixed $subDisId,
         /**
          * Permanent identifier of the district.
+         *
+         * @var string
          */
-        public readonly string $subDisKey,
+        public readonly mixed $subDisKey,
         /**
          * Locality identifier for the subdivision.
+         *
+         * @var string
          */
-        public readonly string $subLocId,
+        public readonly mixed $subLocId,
         /**
          * Suffix of the locality for the subdivision.
+         *
+         * @var string
          */
-        public readonly string $subLocSfx,
+        public readonly mixed $subLocSfx,
         /**
          * Translated suffix of the locality for the subdivision in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subLocSfxTrans,
+        public readonly mixed $subLocSfxTrans,
         /**
          * Name of the district.
+         *
+         * @var string
          */
-        public readonly string $subDisName,
+        public readonly mixed $subDisName,
         /**
          * Translated name of the district in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subDisNameTrans,
+        public readonly mixed $subDisNameTrans,
         /**
          * Suffix of the district.
+         *
+         * @var string
          */
-        public readonly string $subDisSfx,
+        public readonly mixed $subDisSfx,
         /**
          * Translated suffix of the district in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subDisSfxTrans,
+        public readonly mixed $subDisSfxTrans,
         /**
          * Additional information about the district.
+         *
+         * @var string
          */
-        public readonly string $subDisDsc,
+        public readonly mixed $subDisDsc,
         /**
          * Translated additional information about the district in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subDisDscTrans,
+        public readonly mixed $subDisDscTrans,
         /**
          * Postal code for the district.
+         *
+         * @var string
          */
-        public readonly string $subDisPcode,
+        public readonly mixed $subDisPcode,
         /**
          * Final postal code for the district.
+         *
+         * @var string
          */
-        public readonly string $subDisPcodeFin,
+        public readonly mixed $subDisPcodeFin,
         /**
          * Identifier of the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiId,
+        public readonly mixed $subNeiId,
         /**
          * Permanent identifier of the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiKey,
+        public readonly mixed $subNeiKey,
         /**
          * Name of the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiName,
+        public readonly mixed $subNeiName,
         /**
          * Translated name of the neighbourhood in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subNeiNameTrans,
+        public readonly mixed $subNeiNameTrans,
         /**
          * Suffix of the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiSfx,
+        public readonly mixed $subNeiSfx,
         /**
          * Translated suffix of the neighbourhood in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subNeiSfxTrans,
+        public readonly mixed $subNeiSfxTrans,
         /**
          * Start of the range of zone numbers to which the neighbourhood postal code corresponds.
+         *
+         * @var string
          */
-        public readonly string $subNeiZoneFrom,
+        public readonly mixed $subNeiZoneFrom,
         /**
          * End of the range of zone numbers to which the neighbourhood postal code corresponds.
+         *
+         * @var string
          */
-        public readonly string $subNeiZoneTo,
+        public readonly mixed $subNeiZoneTo,
         /**
          * Additional information about the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiDsc,
+        public readonly mixed $subNeiDsc,
         /**
          * Translated additional information about the neighbourhood in Latin script.
+         *
+         * @var string
          */
-        public readonly string $subNeiDscTrans,
+        public readonly mixed $subNeiDscTrans,
         /**
          * Postal code for the neighbourhood.
+         *
+         * @var string
          */
-        public readonly string $subNeiPcode,
+        public readonly mixed $subNeiPcode,
         /**
          * Script used for the subdivision names.
+         *
+         * @var string
          */
-        public readonly string $subScript,
+        public readonly mixed $subScript,
         /**
          * Language used for the subdivision names.
+         *
+         * @var string
          */
-        public readonly string $subLanguage,
+        public readonly mixed $subLanguage,
         /**
          * Unique identifier of the locality.
+         *
+         * @var string
          */
-        public readonly string $locId,
+        public readonly mixed $locId,
         /**
          * Permanent identifier of the locality.
+         *
+         * @var string
          */
-        public readonly string $locKey,
+        public readonly mixed $locKey,
         /**
          * Identifier of administrative division 1.
+         *
+         * @var string
          */
-        public readonly string $locAdm1Id,
+        public readonly mixed $locAdm1Id,
         /**
          * Permanent identifier of administrative division 1.
+         *
+         * @var string
          */
-        public readonly string $locAdm1Key,
+        public readonly mixed $locAdm1Key,
         /**
          * Name of administrative division 1.
+         *
+         * @var string
          */
-        public readonly string $locAdm1Name,
+        public readonly mixed $locAdm1Name,
         /**
          * Translated name of administrative division 1 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm1NameTrans,
+        public readonly mixed $locAdm1NameTrans,
         /**
          * Suffix of administrative division 1.
+         *
+         * @var string
          */
-        public readonly string $locAdm1Sfx,
+        public readonly mixed $locAdm1Sfx,
         /**
          * Translated suffix of administrative division 1 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm1SfxTrans,
+        public readonly mixed $locAdm1SfxTrans,
         /**
          * Abbreviation of administrative division 1.
+         *
+         * @var string
          */
-        public readonly string $locAdm1Abv,
+        public readonly mixed $locAdm1Abv,
         /**
          * Translated abbreviation of administrative division 1 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm1AbvTrans,
+        public readonly mixed $locAdm1AbvTrans,
         /**
          * Identifier of administrative division 2.
+         *
+         * @var string
          */
-        public readonly string $locAdm2Id,
+        public readonly mixed $locAdm2Id,
         /**
          * Permanent identifier of administrative division 2.
+         *
+         * @var string
          */
-        public readonly string $locAdm2Key,
+        public readonly mixed $locAdm2Key,
         /**
          * Name of administrative division 2.
+         *
+         * @var string
          */
-        public readonly string $locAdm2Name,
+        public readonly mixed $locAdm2Name,
         /**
          * Translated name of administrative division 2 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm2NameTrans,
+        public readonly mixed $locAdm2NameTrans,
         /**
          * Suffix of administrative division 2.
+         *
+         * @var string
          */
-        public readonly string $locAdm2Sfx,
+        public readonly mixed $locAdm2Sfx,
         /**
          * Translated suffix of administrative division 2 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm2SfxTrans,
+        public readonly mixed $locAdm2SfxTrans,
         /**
          * Abbreviation of administrative division 2.
+         *
+         * @var string
          */
-        public readonly string $locAdm2Abv,
+        public readonly mixed $locAdm2Abv,
         /**
          * Translated abbreviation of administrative division 2 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm2AbvTrans,
+        public readonly mixed $locAdm2AbvTrans,
         /**
          * Identifier of administrative division 3.
+         *
+         * @var string
          */
-        public readonly string $locAdm3Id,
+        public readonly mixed $locAdm3Id,
         /**
          * Permanent identifier of administrative division 3.
+         *
+         * @var string
          */
-        public readonly string $locAdm3Key,
+        public readonly mixed $locAdm3Key,
         /**
          * Name of administrative division 3.
+         *
+         * @var string
          */
-        public readonly string $locAdm3Name,
+        public readonly mixed $locAdm3Name,
         /**
          * Translated name of administrative division 3 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm3NameTrans,
+        public readonly mixed $locAdm3NameTrans,
         /**
          * Suffix of administrative division 3.
+         *
+         * @var string
          */
-        public readonly string $locAdm3Sfx,
+        public readonly mixed $locAdm3Sfx,
         /**
          * Translated suffix of administrative division 3 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm3SfxTrans,
+        public readonly mixed $locAdm3SfxTrans,
         /**
          * Abbreviation of administrative division 3.
+         *
+         * @var string
          */
-        public readonly string $locAdm3Abv,
+        public readonly mixed $locAdm3Abv,
         /**
          * Translated abbreviation of administrative division 3 in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locAdm3AbvTrans,
+        public readonly mixed $locAdm3AbvTrans,
         /**
          * Name of the locality.
+         *
+         * @var string
          */
-        public readonly string $locName,
+        public readonly mixed $locName,
         /**
          * Translated name of the locality in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locNameTrans,
+        public readonly mixed $locNameTrans,
         /**
          * Suffix of the locality.
+         *
+         * @var string
          */
-        public readonly string $locSfx,
+        public readonly mixed $locSfx,
         /**
          * Translated suffix of the locality in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locSfxTrans,
+        public readonly mixed $locSfxTrans,
         /**
          * Postal code of the locality.
+         *
+         * @var string
          */
-        public readonly string $locPcode,
+        public readonly mixed $locPcode,
         /**
          * Final postal code of the locality.
+         *
+         * @var string
          */
-        public readonly string $locPcodeFin,
+        public readonly mixed $locPcodeFin,
         /**
          * Additional information about the locality.
+         *
+         * @var string
          */
-        public readonly string $locDsc,
+        public readonly mixed $locDsc,
         /**
          * Translated additional information about the locality in Latin script.
+         *
+         * @var string
          */
-        public readonly string $locDscTrans,
+        public readonly mixed $locDscTrans,
         /**
          * Script used for the locality names.
+         *
+         * @var string
          */
-        public readonly string $locScript,
+        public readonly mixed $locScript,
         /**
          * Language used for the locality names.
+         *
+         * @var string
          */
-        public readonly string $locLanguage,
+        public readonly mixed $locLanguage,
     ) {}
 
     /**
@@ -628,148 +900,148 @@ final class UpujpAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            script: $attributes['script'] ?? throw self::missing('script'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            neighbourhood: $attributes['neighbourhood'] ?? throw self::missing('neighbourhood'),
-            district: $attributes['district'] ?? throw self::missing('district'),
-            city: $attributes['city'] ?? throw self::missing('city'),
-            prefecture: $attributes['prefecture'] ?? throw self::missing('prefecture'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            orgId: $attributes['org_id'] ?? throw self::missing('org_id'),
-            orgTypeInd: $attributes['org_type_ind'] ?? throw self::missing('org_type_ind'),
-            orgSubTypeInd: $attributes['org_sub_type_ind'] ?? throw self::missing('org_sub_type_ind'),
-            orgLocId: $attributes['org_loc_id'] ?? throw self::missing('org_loc_id'),
-            orgDisId: $attributes['org_dis_id'] ?? throw self::missing('org_dis_id'),
-            orgNeiId: $attributes['org_nei_id'] ?? throw self::missing('org_nei_id'),
-            orgOrgId: $attributes['org_org_id'] ?? throw self::missing('org_org_id'),
-            orgName: $attributes['org_name'] ?? throw self::missing('org_name'),
-            orgNameTrans: $attributes['org_name_trans'] ?? throw self::missing('org_name_trans'),
-            orgLocSfx: $attributes['org_loc_sfx'] ?? throw self::missing('org_loc_sfx'),
-            orgLocSfxTrans: $attributes['org_loc_sfx_trans'] ?? throw self::missing('org_loc_sfx_trans'),
-            orgAdr: $attributes['org_adr'] ?? throw self::missing('org_adr'),
-            orgAdrTrans: $attributes['org_adr_trans'] ?? throw self::missing('org_adr_trans'),
-            orgPoInd: $attributes['org_po_ind'] ?? throw self::missing('org_po_ind'),
-            orgPoStart: $attributes['org_po_start'] ?? throw self::missing('org_po_start'),
-            orgPoEnd: $attributes['org_po_end'] ?? throw self::missing('org_po_end'),
-            orgDsc: $attributes['org_dsc'] ?? throw self::missing('org_dsc'),
-            orgDscTrans: $attributes['org_dsc_trans'] ?? throw self::missing('org_dsc_trans'),
-            orgPcode: $attributes['org_pcode'] ?? throw self::missing('org_pcode'),
-            orgPcodeFin: $attributes['org_pcode_fin'] ?? throw self::missing('org_pcode_fin'),
-            orgScript: $attributes['org_script'] ?? throw self::missing('org_script'),
-            orgLanguage: $attributes['org_language'] ?? throw self::missing('org_language'),
-            strId: $attributes['str_id'] ?? throw self::missing('str_id'),
-            strKey: $attributes['str_key'] ?? throw self::missing('str_key'),
-            strLocId: $attributes['str_loc_id'] ?? throw self::missing('str_loc_id'),
-            strDisId: $attributes['str_dis_id'] ?? throw self::missing('str_dis_id'),
-            strNeiId: $attributes['str_nei_id'] ?? throw self::missing('str_nei_id'),
-            strOrgId: $attributes['str_org_id'] ?? throw self::missing('str_org_id'),
-            strPfx: $attributes['str_pfx'] ?? throw self::missing('str_pfx'),
-            strPfxTrans: $attributes['str_pfx_trans'] ?? throw self::missing('str_pfx_trans'),
-            strQlfPre: $attributes['str_qlf_pre'] ?? throw self::missing('str_qlf_pre'),
-            strQlfPreTrans: $attributes['str_qlf_pre_trans'] ?? throw self::missing('str_qlf_pre_trans'),
-            strQlfSuc: $attributes['str_qlf_suc'] ?? throw self::missing('str_qlf_suc'),
-            strQlfSucTrans: $attributes['str_qlf_suc_trans'] ?? throw self::missing('str_qlf_suc_trans'),
-            strName: $attributes['str_name'] ?? throw self::missing('str_name'),
-            strNameTrans: $attributes['str_name_trans'] ?? throw self::missing('str_name_trans'),
-            strLocSfx: $attributes['str_loc_sfx'] ?? throw self::missing('str_loc_sfx'),
-            strLocSfxTrans: $attributes['str_loc_sfx_trans'] ?? throw self::missing('str_loc_sfx_trans'),
-            strType: $attributes['str_type'] ?? throw self::missing('str_type'),
-            strTypeTrans: $attributes['str_type_trans'] ?? throw self::missing('str_type_trans'),
-            strTypeAbv: $attributes['str_type_abv'] ?? throw self::missing('str_type_abv'),
-            strTypeAbvTrans: $attributes['str_type_abv_trans'] ?? throw self::missing('str_type_abv_trans'),
-            strAdrNumKey: $attributes['str_adr_num_key'] ?? throw self::missing('str_adr_num_key'),
-            strFromNum: $attributes['str_from_num'] ?? throw self::missing('str_from_num'),
-            strFromUnit: $attributes['str_from_unit'] ?? throw self::missing('str_from_unit'),
-            strFromAlph: $attributes['str_from_alph'] ?? throw self::missing('str_from_alph'),
-            strToNum: $attributes['str_to_num'] ?? throw self::missing('str_to_num'),
-            strToUnit: $attributes['str_to_unit'] ?? throw self::missing('str_to_unit'),
-            strToAlph: $attributes['str_to_alph'] ?? throw self::missing('str_to_alph'),
-            strEvenodd: $attributes['str_evenodd'] ?? throw self::missing('str_evenodd'),
-            strDsc: $attributes['str_dsc'] ?? throw self::missing('str_dsc'),
-            strDscTrans: $attributes['str_dsc_trans'] ?? throw self::missing('str_dsc_trans'),
-            strBlgId: $attributes['str_blg_id'] ?? throw self::missing('str_blg_id'),
-            strBlgName: $attributes['str_blg_name'] ?? throw self::missing('str_blg_name'),
-            strBlgNameTrans: $attributes['str_blg_name_trans'] ?? throw self::missing('str_blg_name_trans'),
-            strBlgType: $attributes['str_blg_type'] ?? throw self::missing('str_blg_type'),
-            strBlgTypeTrans: $attributes['str_blg_type_trans'] ?? throw self::missing('str_blg_type_trans'),
-            strBlgDsc: $attributes['str_blg_dsc'] ?? throw self::missing('str_blg_dsc'),
-            strBlgDscTrans: $attributes['str_blg_dsc_trans'] ?? throw self::missing('str_blg_dsc_trans'),
-            strRefStrId: $attributes['str_ref_str_id'] ?? throw self::missing('str_ref_str_id'),
-            strPcode: $attributes['str_pcode'] ?? throw self::missing('str_pcode'),
-            strScript: $attributes['str_script'] ?? throw self::missing('str_script'),
-            strLanguage: $attributes['str_language'] ?? throw self::missing('str_language'),
-            subDisId: $attributes['sub_dis_id'] ?? throw self::missing('sub_dis_id'),
-            subDisKey: $attributes['sub_dis_key'] ?? throw self::missing('sub_dis_key'),
-            subLocId: $attributes['sub_loc_id'] ?? throw self::missing('sub_loc_id'),
-            subLocSfx: $attributes['sub_loc_sfx'] ?? throw self::missing('sub_loc_sfx'),
-            subLocSfxTrans: $attributes['sub_loc_sfx_trans'] ?? throw self::missing('sub_loc_sfx_trans'),
-            subDisName: $attributes['sub_dis_name'] ?? throw self::missing('sub_dis_name'),
-            subDisNameTrans: $attributes['sub_dis_name_trans'] ?? throw self::missing('sub_dis_name_trans'),
-            subDisSfx: $attributes['sub_dis_sfx'] ?? throw self::missing('sub_dis_sfx'),
-            subDisSfxTrans: $attributes['sub_dis_sfx_trans'] ?? throw self::missing('sub_dis_sfx_trans'),
-            subDisDsc: $attributes['sub_dis_dsc'] ?? throw self::missing('sub_dis_dsc'),
-            subDisDscTrans: $attributes['sub_dis_dsc_trans'] ?? throw self::missing('sub_dis_dsc_trans'),
-            subDisPcode: $attributes['sub_dis_pcode'] ?? throw self::missing('sub_dis_pcode'),
-            subDisPcodeFin: $attributes['sub_dis_pcode_fin'] ?? throw self::missing('sub_dis_pcode_fin'),
-            subNeiId: $attributes['sub_nei_id'] ?? throw self::missing('sub_nei_id'),
-            subNeiKey: $attributes['sub_nei_key'] ?? throw self::missing('sub_nei_key'),
-            subNeiName: $attributes['sub_nei_name'] ?? throw self::missing('sub_nei_name'),
-            subNeiNameTrans: $attributes['sub_nei_name_trans'] ?? throw self::missing('sub_nei_name_trans'),
-            subNeiSfx: $attributes['sub_nei_sfx'] ?? throw self::missing('sub_nei_sfx'),
-            subNeiSfxTrans: $attributes['sub_nei_sfx_trans'] ?? throw self::missing('sub_nei_sfx_trans'),
-            subNeiZoneFrom: $attributes['sub_nei_zone_from'] ?? throw self::missing('sub_nei_zone_from'),
-            subNeiZoneTo: $attributes['sub_nei_zone_to'] ?? throw self::missing('sub_nei_zone_to'),
-            subNeiDsc: $attributes['sub_nei_dsc'] ?? throw self::missing('sub_nei_dsc'),
-            subNeiDscTrans: $attributes['sub_nei_dsc_trans'] ?? throw self::missing('sub_nei_dsc_trans'),
-            subNeiPcode: $attributes['sub_nei_pcode'] ?? throw self::missing('sub_nei_pcode'),
-            subScript: $attributes['sub_script'] ?? throw self::missing('sub_script'),
-            subLanguage: $attributes['sub_language'] ?? throw self::missing('sub_language'),
-            locId: $attributes['loc_id'] ?? throw self::missing('loc_id'),
-            locKey: $attributes['loc_key'] ?? throw self::missing('loc_key'),
-            locAdm1Id: $attributes['loc_adm1_id'] ?? throw self::missing('loc_adm1_id'),
-            locAdm1Key: $attributes['loc_adm1_key'] ?? throw self::missing('loc_adm1_key'),
-            locAdm1Name: $attributes['loc_adm1_name'] ?? throw self::missing('loc_adm1_name'),
-            locAdm1NameTrans: $attributes['loc_adm1_name_trans'] ?? throw self::missing('loc_adm1_name_trans'),
-            locAdm1Sfx: $attributes['loc_adm1_sfx'] ?? throw self::missing('loc_adm1_sfx'),
-            locAdm1SfxTrans: $attributes['loc_adm1_sfx_trans'] ?? throw self::missing('loc_adm1_sfx_trans'),
-            locAdm1Abv: $attributes['loc_adm1_abv'] ?? throw self::missing('loc_adm1_abv'),
-            locAdm1AbvTrans: $attributes['loc_adm1_abv_trans'] ?? throw self::missing('loc_adm1_abv_trans'),
-            locAdm2Id: $attributes['loc_adm2_id'] ?? throw self::missing('loc_adm2_id'),
-            locAdm2Key: $attributes['loc_adm2_key'] ?? throw self::missing('loc_adm2_key'),
-            locAdm2Name: $attributes['loc_adm2_name'] ?? throw self::missing('loc_adm2_name'),
-            locAdm2NameTrans: $attributes['loc_adm2_name_trans'] ?? throw self::missing('loc_adm2_name_trans'),
-            locAdm2Sfx: $attributes['loc_adm2_sfx'] ?? throw self::missing('loc_adm2_sfx'),
-            locAdm2SfxTrans: $attributes['loc_adm2_sfx_trans'] ?? throw self::missing('loc_adm2_sfx_trans'),
-            locAdm2Abv: $attributes['loc_adm2_abv'] ?? throw self::missing('loc_adm2_abv'),
-            locAdm2AbvTrans: $attributes['loc_adm2_abv_trans'] ?? throw self::missing('loc_adm2_abv_trans'),
-            locAdm3Id: $attributes['loc_adm3_id'] ?? throw self::missing('loc_adm3_id'),
-            locAdm3Key: $attributes['loc_adm3_key'] ?? throw self::missing('loc_adm3_key'),
-            locAdm3Name: $attributes['loc_adm3_name'] ?? throw self::missing('loc_adm3_name'),
-            locAdm3NameTrans: $attributes['loc_adm3_name_trans'] ?? throw self::missing('loc_adm3_name_trans'),
-            locAdm3Sfx: $attributes['loc_adm3_sfx'] ?? throw self::missing('loc_adm3_sfx'),
-            locAdm3SfxTrans: $attributes['loc_adm3_sfx_trans'] ?? throw self::missing('loc_adm3_sfx_trans'),
-            locAdm3Abv: $attributes['loc_adm3_abv'] ?? throw self::missing('loc_adm3_abv'),
-            locAdm3AbvTrans: $attributes['loc_adm3_abv_trans'] ?? throw self::missing('loc_adm3_abv_trans'),
-            locName: $attributes['loc_name'] ?? throw self::missing('loc_name'),
-            locNameTrans: $attributes['loc_name_trans'] ?? throw self::missing('loc_name_trans'),
-            locSfx: $attributes['loc_sfx'] ?? throw self::missing('loc_sfx'),
-            locSfxTrans: $attributes['loc_sfx_trans'] ?? throw self::missing('loc_sfx_trans'),
-            locPcode: $attributes['loc_pcode'] ?? throw self::missing('loc_pcode'),
-            locPcodeFin: $attributes['loc_pcode_fin'] ?? throw self::missing('loc_pcode_fin'),
-            locDsc: $attributes['loc_dsc'] ?? throw self::missing('loc_dsc'),
-            locDscTrans: $attributes['loc_dsc_trans'] ?? throw self::missing('loc_dsc_trans'),
-            locScript: $attributes['loc_script'] ?? throw self::missing('loc_script'),
-            locLanguage: $attributes['loc_language'] ?? throw self::missing('loc_language'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            language: $attributes['language'] ?? null,
+            script: $attributes['script'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            neighbourhood: self::string($attributes['neighbourhood'] ?? null),
+            district: self::string($attributes['district'] ?? null),
+            city: self::string($attributes['city'] ?? null),
+            prefecture: self::string($attributes['prefecture'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            orgId: self::string($attributes['org_id'] ?? null),
+            orgTypeInd: $attributes['org_type_ind'] ?? null,
+            orgSubTypeInd: $attributes['org_sub_type_ind'] ?? null,
+            orgLocId: self::string($attributes['org_loc_id'] ?? null),
+            orgDisId: self::string($attributes['org_dis_id'] ?? null),
+            orgNeiId: self::string($attributes['org_nei_id'] ?? null),
+            orgOrgId: self::string($attributes['org_org_id'] ?? null),
+            orgName: self::string($attributes['org_name'] ?? null),
+            orgNameTrans: self::string($attributes['org_name_trans'] ?? null),
+            orgLocSfx: self::string($attributes['org_loc_sfx'] ?? null),
+            orgLocSfxTrans: self::string($attributes['org_loc_sfx_trans'] ?? null),
+            orgAdr: self::string($attributes['org_adr'] ?? null),
+            orgAdrTrans: self::string($attributes['org_adr_trans'] ?? null),
+            orgPoInd: $attributes['org_po_ind'] ?? null,
+            orgPoStart: self::string($attributes['org_po_start'] ?? null),
+            orgPoEnd: self::string($attributes['org_po_end'] ?? null),
+            orgDsc: self::string($attributes['org_dsc'] ?? null),
+            orgDscTrans: self::string($attributes['org_dsc_trans'] ?? null),
+            orgPcode: self::string($attributes['org_pcode'] ?? null),
+            orgPcodeFin: self::string($attributes['org_pcode_fin'] ?? null),
+            orgScript: self::string($attributes['org_script'] ?? null),
+            orgLanguage: self::string($attributes['org_language'] ?? null),
+            strId: self::string($attributes['str_id'] ?? null),
+            strKey: self::string($attributes['str_key'] ?? null),
+            strLocId: self::string($attributes['str_loc_id'] ?? null),
+            strDisId: self::string($attributes['str_dis_id'] ?? null),
+            strNeiId: self::string($attributes['str_nei_id'] ?? null),
+            strOrgId: self::string($attributes['str_org_id'] ?? null),
+            strPfx: self::string($attributes['str_pfx'] ?? null),
+            strPfxTrans: self::string($attributes['str_pfx_trans'] ?? null),
+            strQlfPre: self::string($attributes['str_qlf_pre'] ?? null),
+            strQlfPreTrans: self::string($attributes['str_qlf_pre_trans'] ?? null),
+            strQlfSuc: self::string($attributes['str_qlf_suc'] ?? null),
+            strQlfSucTrans: self::string($attributes['str_qlf_suc_trans'] ?? null),
+            strName: self::string($attributes['str_name'] ?? null),
+            strNameTrans: self::string($attributes['str_name_trans'] ?? null),
+            strLocSfx: self::string($attributes['str_loc_sfx'] ?? null),
+            strLocSfxTrans: self::string($attributes['str_loc_sfx_trans'] ?? null),
+            strType: self::string($attributes['str_type'] ?? null),
+            strTypeTrans: self::string($attributes['str_type_trans'] ?? null),
+            strTypeAbv: self::string($attributes['str_type_abv'] ?? null),
+            strTypeAbvTrans: self::string($attributes['str_type_abv_trans'] ?? null),
+            strAdrNumKey: self::string($attributes['str_adr_num_key'] ?? null),
+            strFromNum: $attributes['str_from_num'] ?? null,
+            strFromUnit: self::string($attributes['str_from_unit'] ?? null),
+            strFromAlph: self::string($attributes['str_from_alph'] ?? null),
+            strToNum: $attributes['str_to_num'] ?? null,
+            strToUnit: self::string($attributes['str_to_unit'] ?? null),
+            strToAlph: self::string($attributes['str_to_alph'] ?? null),
+            strEvenodd: $attributes['str_evenodd'] ?? null,
+            strDsc: self::string($attributes['str_dsc'] ?? null),
+            strDscTrans: self::string($attributes['str_dsc_trans'] ?? null),
+            strBlgId: self::string($attributes['str_blg_id'] ?? null),
+            strBlgName: self::string($attributes['str_blg_name'] ?? null),
+            strBlgNameTrans: self::string($attributes['str_blg_name_trans'] ?? null),
+            strBlgType: self::string($attributes['str_blg_type'] ?? null),
+            strBlgTypeTrans: self::string($attributes['str_blg_type_trans'] ?? null),
+            strBlgDsc: self::string($attributes['str_blg_dsc'] ?? null),
+            strBlgDscTrans: self::string($attributes['str_blg_dsc_trans'] ?? null),
+            strRefStrId: self::string($attributes['str_ref_str_id'] ?? null),
+            strPcode: self::string($attributes['str_pcode'] ?? null),
+            strScript: self::string($attributes['str_script'] ?? null),
+            strLanguage: self::string($attributes['str_language'] ?? null),
+            subDisId: self::string($attributes['sub_dis_id'] ?? null),
+            subDisKey: self::string($attributes['sub_dis_key'] ?? null),
+            subLocId: self::string($attributes['sub_loc_id'] ?? null),
+            subLocSfx: self::string($attributes['sub_loc_sfx'] ?? null),
+            subLocSfxTrans: self::string($attributes['sub_loc_sfx_trans'] ?? null),
+            subDisName: self::string($attributes['sub_dis_name'] ?? null),
+            subDisNameTrans: self::string($attributes['sub_dis_name_trans'] ?? null),
+            subDisSfx: self::string($attributes['sub_dis_sfx'] ?? null),
+            subDisSfxTrans: self::string($attributes['sub_dis_sfx_trans'] ?? null),
+            subDisDsc: self::string($attributes['sub_dis_dsc'] ?? null),
+            subDisDscTrans: self::string($attributes['sub_dis_dsc_trans'] ?? null),
+            subDisPcode: self::string($attributes['sub_dis_pcode'] ?? null),
+            subDisPcodeFin: self::string($attributes['sub_dis_pcode_fin'] ?? null),
+            subNeiId: self::string($attributes['sub_nei_id'] ?? null),
+            subNeiKey: self::string($attributes['sub_nei_key'] ?? null),
+            subNeiName: self::string($attributes['sub_nei_name'] ?? null),
+            subNeiNameTrans: self::string($attributes['sub_nei_name_trans'] ?? null),
+            subNeiSfx: self::string($attributes['sub_nei_sfx'] ?? null),
+            subNeiSfxTrans: self::string($attributes['sub_nei_sfx_trans'] ?? null),
+            subNeiZoneFrom: self::string($attributes['sub_nei_zone_from'] ?? null),
+            subNeiZoneTo: self::string($attributes['sub_nei_zone_to'] ?? null),
+            subNeiDsc: self::string($attributes['sub_nei_dsc'] ?? null),
+            subNeiDscTrans: self::string($attributes['sub_nei_dsc_trans'] ?? null),
+            subNeiPcode: self::string($attributes['sub_nei_pcode'] ?? null),
+            subScript: self::string($attributes['sub_script'] ?? null),
+            subLanguage: self::string($attributes['sub_language'] ?? null),
+            locId: self::string($attributes['loc_id'] ?? null),
+            locKey: self::string($attributes['loc_key'] ?? null),
+            locAdm1Id: self::string($attributes['loc_adm1_id'] ?? null),
+            locAdm1Key: self::string($attributes['loc_adm1_key'] ?? null),
+            locAdm1Name: self::string($attributes['loc_adm1_name'] ?? null),
+            locAdm1NameTrans: self::string($attributes['loc_adm1_name_trans'] ?? null),
+            locAdm1Sfx: self::string($attributes['loc_adm1_sfx'] ?? null),
+            locAdm1SfxTrans: self::string($attributes['loc_adm1_sfx_trans'] ?? null),
+            locAdm1Abv: self::string($attributes['loc_adm1_abv'] ?? null),
+            locAdm1AbvTrans: self::string($attributes['loc_adm1_abv_trans'] ?? null),
+            locAdm2Id: self::string($attributes['loc_adm2_id'] ?? null),
+            locAdm2Key: self::string($attributes['loc_adm2_key'] ?? null),
+            locAdm2Name: self::string($attributes['loc_adm2_name'] ?? null),
+            locAdm2NameTrans: self::string($attributes['loc_adm2_name_trans'] ?? null),
+            locAdm2Sfx: self::string($attributes['loc_adm2_sfx'] ?? null),
+            locAdm2SfxTrans: self::string($attributes['loc_adm2_sfx_trans'] ?? null),
+            locAdm2Abv: self::string($attributes['loc_adm2_abv'] ?? null),
+            locAdm2AbvTrans: self::string($attributes['loc_adm2_abv_trans'] ?? null),
+            locAdm3Id: self::string($attributes['loc_adm3_id'] ?? null),
+            locAdm3Key: self::string($attributes['loc_adm3_key'] ?? null),
+            locAdm3Name: self::string($attributes['loc_adm3_name'] ?? null),
+            locAdm3NameTrans: self::string($attributes['loc_adm3_name_trans'] ?? null),
+            locAdm3Sfx: self::string($attributes['loc_adm3_sfx'] ?? null),
+            locAdm3SfxTrans: self::string($attributes['loc_adm3_sfx_trans'] ?? null),
+            locAdm3Abv: self::string($attributes['loc_adm3_abv'] ?? null),
+            locAdm3AbvTrans: self::string($attributes['loc_adm3_abv_trans'] ?? null),
+            locName: self::string($attributes['loc_name'] ?? null),
+            locNameTrans: self::string($attributes['loc_name_trans'] ?? null),
+            locSfx: self::string($attributes['loc_sfx'] ?? null),
+            locSfxTrans: self::string($attributes['loc_sfx_trans'] ?? null),
+            locPcode: self::string($attributes['loc_pcode'] ?? null),
+            locPcodeFin: self::string($attributes['loc_pcode_fin'] ?? null),
+            locDsc: self::string($attributes['loc_dsc'] ?? null),
+            locDscTrans: self::string($attributes['loc_dsc_trans'] ?? null),
+            locScript: self::string($attributes['loc_script'] ?? null),
+            locLanguage: self::string($attributes['loc_language'] ?? null),
         );
     }
 

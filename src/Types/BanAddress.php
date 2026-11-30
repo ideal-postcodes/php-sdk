@@ -32,144 +32,200 @@ final class BanAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'ban'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'France'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'FRA'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'FR'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'fr'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * The house number of the address (`numero`), without any suffix.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * First address line (house number, suffix, and street name).
+         *
+         * @var string|null
          */
-        public readonly ?string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line (postcode and municipality name).
+         *
+         * @var string|null
          */
-        public readonly ?string $line2,
+        public readonly mixed $line2,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * FANTOIR street identifier
+         *
+         * @var string|null
          */
-        public readonly ?string $idFantoir,
+        public readonly mixed $idFantoir,
         /**
          * House number
+         *
+         * @var int|null
          */
-        public readonly ?int $numero,
+        public readonly mixed $numero,
         /**
          * House number suffix / répétition (`bis`, `ter`, `quater`, etc.)
+         *
+         * @var string|null
          */
-        public readonly ?string $rep,
+        public readonly mixed $rep,
         /**
          * Street name
+         *
+         * @var string
          */
-        public readonly string $nomVoie,
+        public readonly mixed $nomVoie,
         /**
          * 5-digit postal code
+         *
+         * @var string|null
          */
-        public readonly ?string $codePostal,
+        public readonly mixed $codePostal,
         /**
          * INSEE commune code (2-digit département + 3-digit commune)
+         *
+         * @var string
          */
-        public readonly string $codeInsee,
+        public readonly mixed $codeInsee,
         /**
          * Municipality name
+         *
+         * @var string
          */
-        public readonly string $nomCommune,
+        public readonly mixed $nomCommune,
         /**
          * INSEE code of the pre-fusion commune (for merged municipalities)
+         *
+         * @var string|null
          */
-        public readonly ?string $codeInseeAncienneCommune,
+        public readonly mixed $codeInseeAncienneCommune,
         /**
          * Name of the pre-fusion commune (for merged municipalities)
+         *
+         * @var string|null
          */
-        public readonly ?string $nomAncienneCommune,
+        public readonly mixed $nomAncienneCommune,
         /**
          * Lambert 93 easting coordinate
+         *
+         * @var string|null
          */
-        public readonly ?string $x,
+        public readonly mixed $x,
         /**
          * Lambert 93 northing coordinate
+         *
+         * @var string|null
          */
-        public readonly ?string $y,
+        public readonly mixed $y,
         /**
          * Longitude (WGS84) as returned from source data
+         *
+         * @var string|null
          */
-        public readonly ?string $lon,
+        public readonly mixed $lon,
         /**
          * Latitude (WGS84) as returned from source data
+         *
+         * @var string|null
          */
-        public readonly ?string $lat,
+        public readonly mixed $lat,
         /**
          * Positional accuracy type (`entrée`, `bâtiment`, `parcelle`, `délivrance postale`, etc.)
+         *
+         * @var string|null
          */
-        public readonly ?string $typePosition,
+        public readonly mixed $typePosition,
         /**
          * Address alias
+         *
+         * @var string|null
          */
-        public readonly ?string $alias,
+        public readonly mixed $alias,
         /**
          * Lieu-dit (named place) label
+         *
+         * @var string|null
          */
-        public readonly ?string $nomLd,
+        public readonly mixed $nomLd,
         /**
          * Postal routing label
+         *
+         * @var string|null
          */
-        public readonly ?string $libelleAcheminement,
+        public readonly mixed $libelleAcheminement,
         /**
          * AFNOR-normalised street name
+         *
+         * @var string|null
          */
-        public readonly ?string $nomAfnor,
+        public readonly mixed $nomAfnor,
         /**
          * Source of position data (`commune`, `IGN`, etc.)
+         *
+         * @var string|null
          */
-        public readonly ?string $sourcePosition,
+        public readonly mixed $sourcePosition,
         /**
          * Source of street name data
+         *
+         * @var string|null
          */
-        public readonly ?string $sourceNomVoie,
+        public readonly mixed $sourceNomVoie,
         /**
          * Whether the municipality has certified this address
+         *
+         * @var bool|null
          */
-        public readonly ?bool $certificationCommune,
+        public readonly mixed $certificationCommune,
         /**
          * Cadastral parcel reference(s)
+         *
+         * @var string|null
          */
-        public readonly ?string $cadParcelles,
+        public readonly mixed $cadParcelles,
     ) {}
 
     /**
@@ -178,39 +234,39 @@ final class BanAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? null,
-            line2: $attributes['line_2'] ?? null,
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            idFantoir: $attributes['id_fantoir'] ?? null,
-            numero: $attributes['numero'] ?? null,
-            rep: $attributes['rep'] ?? null,
-            nomVoie: $attributes['nom_voie'] ?? throw self::missing('nom_voie'),
-            codePostal: $attributes['code_postal'] ?? null,
-            codeInsee: $attributes['code_insee'] ?? throw self::missing('code_insee'),
-            nomCommune: $attributes['nom_commune'] ?? throw self::missing('nom_commune'),
-            codeInseeAncienneCommune: $attributes['code_insee_ancienne_commune'] ?? null,
-            nomAncienneCommune: $attributes['nom_ancienne_commune'] ?? null,
-            x: $attributes['x'] ?? null,
-            y: $attributes['y'] ?? null,
-            lon: $attributes['lon'] ?? null,
-            lat: $attributes['lat'] ?? null,
-            typePosition: $attributes['type_position'] ?? null,
-            alias: $attributes['alias'] ?? null,
-            nomLd: $attributes['nom_ld'] ?? null,
-            libelleAcheminement: $attributes['libelle_acheminement'] ?? null,
-            nomAfnor: $attributes['nom_afnor'] ?? null,
-            sourcePosition: $attributes['source_position'] ?? null,
-            sourceNomVoie: $attributes['source_nom_voie'] ?? null,
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            language: $attributes['language'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            idFantoir: self::string($attributes['id_fantoir'] ?? null),
+            numero: self::int($attributes['numero'] ?? null),
+            rep: self::string($attributes['rep'] ?? null),
+            nomVoie: self::string($attributes['nom_voie'] ?? null),
+            codePostal: self::string($attributes['code_postal'] ?? null),
+            codeInsee: self::string($attributes['code_insee'] ?? null),
+            nomCommune: self::string($attributes['nom_commune'] ?? null),
+            codeInseeAncienneCommune: self::string($attributes['code_insee_ancienne_commune'] ?? null),
+            nomAncienneCommune: self::string($attributes['nom_ancienne_commune'] ?? null),
+            x: self::string($attributes['x'] ?? null),
+            y: self::string($attributes['y'] ?? null),
+            lon: self::string($attributes['lon'] ?? null),
+            lat: self::string($attributes['lat'] ?? null),
+            typePosition: self::string($attributes['type_position'] ?? null),
+            alias: self::string($attributes['alias'] ?? null),
+            nomLd: self::string($attributes['nom_ld'] ?? null),
+            libelleAcheminement: self::string($attributes['libelle_acheminement'] ?? null),
+            nomAfnor: self::string($attributes['nom_afnor'] ?? null),
+            sourcePosition: self::string($attributes['source_position'] ?? null),
+            sourceNomVoie: self::string($attributes['source_nom_voie'] ?? null),
             certificationCommune: $attributes['certification_commune'] ?? null,
-            cadParcelles: $attributes['cad_parcelles'] ?? null,
+            cadParcelles: self::string($attributes['cad_parcelles'] ?? null),
         );
     }
 

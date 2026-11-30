@@ -28,16 +28,18 @@ final class LicenseesResponse implements ResponseContract
     private function __construct(
         /**
          * List of licensees
+         *
+         * @var LicenseesResult
          */
-        public readonly LicenseesResult $result,
+        public readonly mixed $result,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
+        public readonly mixed $message,
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
     ) {}
 
     /**
@@ -46,16 +48,16 @@ final class LicenseesResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            result: LicenseesResult::from(($attributes['result'] ?? throw self::missing('result'))),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            code: $attributes['code'] ?? throw self::missing('code'),
+            result: self::object($attributes['result'] ?? null, LicenseesResult::from(...)),
+            message: $attributes['message'] ?? null,
+            code: $attributes['code'] ?? null,
         );
     }
 
     public function toArray(): array
     {
         return [
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
             'message' => $this->message,
             'code' => $this->code,
         ];

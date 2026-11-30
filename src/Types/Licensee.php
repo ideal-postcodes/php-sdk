@@ -27,35 +27,50 @@ final class Licensee implements ResponseContract
     private function __construct(
         /**
          * An immutable ID provided for every licensee. Primarily used for paginated list requests.
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Uniquely identifies a licensee for a key.
+         *
+         * @var string
          */
-        public readonly string $key,
+        public readonly mixed $key,
         /**
          * Timestamp for when the licensee was created
+         *
+         * @var string
          */
-        public readonly string $createdAt,
+        public readonly mixed $createdAt,
         /**
          * Licensee individual or organisation name
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * Licensee's first, second and third line address as well as post town concatenated by commas
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * Licensee's postcode
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * A list of allowed URLs. An empty list disables the check.
          *
          * @var list<string>
          */
-        public readonly array $whitelist,
-        public readonly LicenseeDailyUsage $daily,
+        public readonly mixed $whitelist,
+        /**
+         * @var LicenseeDailyUsage
+         */
+        public readonly mixed $daily,
     ) {}
 
     /**
@@ -64,14 +79,14 @@ final class Licensee implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            key: $attributes['key'] ?? throw self::missing('key'),
-            createdAt: $attributes['createdAt'] ?? throw self::missing('createdAt'),
-            name: $attributes['name'] ?? throw self::missing('name'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            whitelist: $attributes['whitelist'] ?? throw self::missing('whitelist'),
-            daily: LicenseeDailyUsage::from(($attributes['daily'] ?? throw self::missing('daily'))),
+            id: self::string($attributes['id'] ?? null),
+            key: self::string($attributes['key'] ?? null),
+            createdAt: self::string($attributes['createdAt'] ?? null),
+            name: self::string($attributes['name'] ?? null),
+            address: self::string($attributes['address'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            whitelist: self::map($attributes['whitelist'] ?? [], static fn ($item) => self::string($item)),
+            daily: self::object($attributes['daily'] ?? null, LicenseeDailyUsage::from(...)),
         );
     }
 
@@ -85,7 +100,7 @@ final class Licensee implements ResponseContract
             'address' => $this->address,
             'postcode' => $this->postcode,
             'whitelist' => $this->whitelist,
-            'daily' => $this->daily->toArray(),
+            'daily' => self::export($this->daily),
         ];
     }
 }

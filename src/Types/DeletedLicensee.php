@@ -24,7 +24,10 @@ final class DeletedLicensee implements ResponseContract
     use ArrayAccessible;
 
     private function __construct(
-        public readonly int $deleted,
+        /**
+         * @var int
+         */
+        public readonly mixed $deleted,
     ) {}
 
     /**
@@ -33,7 +36,7 @@ final class DeletedLicensee implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            deleted: $attributes['deleted'] ?? throw self::missing('deleted'),
+            deleted: self::int($attributes['deleted'] ?? null),
         );
     }
 

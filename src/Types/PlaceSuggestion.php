@@ -28,20 +28,28 @@ final class PlaceSuggestion implements ResponseContract
     private function __construct(
         /**
          * Unique identifier for place
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Place name
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * Longer form description of the place.
+         *
+         * @var string
          */
-        public readonly string $descriptiveName,
+        public readonly mixed $descriptiveName,
         /**
          * 3 letter country code (ISO 3166-1)
+         *
+         * @var string
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
     ) {}
 
     /**
@@ -50,10 +58,10 @@ final class PlaceSuggestion implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            name: $attributes['name'] ?? throw self::missing('name'),
-            descriptiveName: $attributes['descriptive_name'] ?? throw self::missing('descriptive_name'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
+            id: self::string($attributes['id'] ?? null),
+            name: self::string($attributes['name'] ?? null),
+            descriptiveName: self::string($attributes['descriptive_name'] ?? null),
+            countryIso: self::string($attributes['country_iso'] ?? null),
         );
     }
 

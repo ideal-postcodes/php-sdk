@@ -38,208 +38,296 @@ final class CannarAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'cannar'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Canada'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'CAN'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'CA'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'|'fr'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * House number, prefixed with the apartment or suite number and a hyphen where one is present. E.g. `1425` or `10-123 1/2`.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * First address line. House number and street.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line. Carries the PO Box or Rural Route delivery information where present.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * Globally unique identifier for location.
+         *
+         * @var string
          */
-        public readonly string $locGuid,
+        public readonly mixed $locGuid,
         /**
          * Globally unique identifier for address.
+         *
+         * @var string
          */
-        public readonly string $addrGuid,
+        public readonly mixed $addrGuid,
         /**
          * Apartment or suite number.
+         *
+         * @var string
          */
-        public readonly string $aptNoLabel,
+        public readonly mixed $aptNoLabel,
         /**
          * The building number assigned to the address.
+         *
+         * @var string
          */
-        public readonly string $civicNo,
+        public readonly mixed $civicNo,
         /**
          * A suffix attached to the civic number. E.g. `A` or `1/2`.
+         *
+         * @var string
          */
-        public readonly string $civicNoSuffix,
+        public readonly mixed $civicNoSuffix,
         /**
          * Official street name.
+         *
+         * @var string
          */
-        public readonly string $officialStreetName,
+        public readonly mixed $officialStreetName,
         /**
          * Official street designator. E.g. `St`, `Ave`.
+         *
+         * @var string
          */
-        public readonly string $officialStreetType,
+        public readonly mixed $officialStreetType,
         /**
          * Official street direction. E.g. `N`, `SE`.
+         *
+         * @var string
          */
-        public readonly string $officialStreetDir,
+        public readonly mixed $officialStreetDir,
         /**
          * Province code. E.g. `59` for British Columbia.
+         *
+         * @var string
          */
-        public readonly string $provCode,
+        public readonly mixed $provCode,
         /**
          * Census subdivision English name.
+         *
+         * @var string
          */
-        public readonly string $csdEngName,
+        public readonly mixed $csdEngName,
         /**
          * Census subdivision French name.
+         *
+         * @var string
          */
-        public readonly string $csdFreName,
+        public readonly mixed $csdFreName,
         /**
          * English code indicating the type of Census Subdivision.
+         *
+         * @var string
          */
-        public readonly string $csdTypeEngCode,
+        public readonly mixed $csdTypeEngCode,
         /**
          * French code indicating the type of Census Subdivision.
+         *
+         * @var string
          */
-        public readonly string $csdTypeFreCode,
+        public readonly mixed $csdTypeFreCode,
         /**
          * Name of the street used in the mailing address.
+         *
+         * @var string
          */
-        public readonly string $mailStreetName,
+        public readonly mixed $mailStreetName,
         /**
          * Designator of the street used in the mailing address.
+         *
+         * @var string
          */
-        public readonly string $mailStreetType,
+        public readonly mixed $mailStreetType,
         /**
          * Direction of the street used in the mailing address.
+         *
+         * @var string
          */
-        public readonly string $mailStreetDir,
+        public readonly mixed $mailStreetDir,
         /**
          * Municipality name used in the mailing address.
+         *
+         * @var string
          */
-        public readonly string $mailMunName,
+        public readonly mixed $mailMunName,
         /**
          * Province abbreviation used in the mailing address.
+         *
+         * @var string
          */
-        public readonly string $mailProvAbvn,
+        public readonly mixed $mailProvAbvn,
         /**
          * Postal code used in the mailing address. Returned as supplied by the provider, without a space between the forward sortation area and local delivery unit.
+         *
+         * @var string
          */
-        public readonly string $mailPostalCode,
+        public readonly mixed $mailPostalCode,
         /**
          * Legal Subdivision number within the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsLsd,
+        public readonly mixed $bgDlsLsd,
         /**
          * Quarter section within a section of the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsQtr,
+        public readonly mixed $bgDlsQtr,
         /**
          * Section number within a township of the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsSctn,
+        public readonly mixed $bgDlsSctn,
         /**
          * Township number within the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsTwnshp,
+        public readonly mixed $bgDlsTwnshp,
         /**
          * Range number within a meridian of the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsRng,
+        public readonly mixed $bgDlsRng,
         /**
          * Meridian number within the Dominion Land Survey system for the address location.
+         *
+         * @var string
          */
-        public readonly string $bgDlsMrd,
+        public readonly mixed $bgDlsMrd,
         /**
          * X coordinate of the building in the EPSG:3347 projected grid, in metres, returned as a string.
+         *
+         * @var string
          */
-        public readonly string $bgX,
+        public readonly mixed $bgX,
         /**
          * Y coordinate of the building in the EPSG:3347 projected grid, in metres, returned as a string.
+         *
+         * @var string
          */
-        public readonly string $bgY,
+        public readonly mixed $bgY,
         /**
          * Additional delivery information for the mailing address, such as a PO Box or Rural Route. Upper cased, with the first `BOX` token recased to `Box` (`PO Box 377`).
+         *
+         * @var string
          */
-        public readonly string $buNCivicAdd,
+        public readonly mixed $buNCivicAdd,
         /**
          * Building usage code.
+         *
+         * @var string
          */
-        public readonly string $buUse,
+        public readonly mixed $buUse,
         /**
          * Unique identifier code for a Census Subdivision (CSD).
+         *
+         * @var string
          */
-        public readonly string $csdCode,
+        public readonly mixed $csdCode,
         /**
          * Unique identifier code for a federal electoral district.
+         *
+         * @var string
          */
-        public readonly string $fedCode,
+        public readonly mixed $fedCode,
         /**
          * Name of the federal electoral district in English.
+         *
+         * @var string
          */
-        public readonly string $fedEngName,
+        public readonly mixed $fedEngName,
         /**
          * Name of the federal electoral district in French.
+         *
+         * @var string
          */
-        public readonly string $fedFreName,
+        public readonly mixed $fedFreName,
         /**
          * Unique identifier code for an economic region.
+         *
+         * @var string
          */
-        public readonly string $erCode,
+        public readonly mixed $erCode,
         /**
          * Name of the economic region in English.
+         *
+         * @var string
          */
-        public readonly string $erEngName,
+        public readonly mixed $erEngName,
         /**
          * Name of the economic region in French.
+         *
+         * @var string
          */
-        public readonly string $erFreName,
+        public readonly mixed $erFreName,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $reppointLatitude,
+        public readonly mixed $reppointLatitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $reppointLongitude,
+        public readonly mixed $reppointLongitude,
     ) {}
 
     /**
@@ -248,55 +336,55 @@ final class CannarAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            locGuid: $attributes['loc_guid'] ?? throw self::missing('loc_guid'),
-            addrGuid: $attributes['addr_guid'] ?? throw self::missing('addr_guid'),
-            aptNoLabel: $attributes['apt_no_label'] ?? throw self::missing('apt_no_label'),
-            civicNo: $attributes['civic_no'] ?? throw self::missing('civic_no'),
-            civicNoSuffix: $attributes['civic_no_suffix'] ?? throw self::missing('civic_no_suffix'),
-            officialStreetName: $attributes['official_street_name'] ?? throw self::missing('official_street_name'),
-            officialStreetType: $attributes['official_street_type'] ?? throw self::missing('official_street_type'),
-            officialStreetDir: $attributes['official_street_dir'] ?? throw self::missing('official_street_dir'),
-            provCode: $attributes['prov_code'] ?? throw self::missing('prov_code'),
-            csdEngName: $attributes['csd_eng_name'] ?? throw self::missing('csd_eng_name'),
-            csdFreName: $attributes['csd_fre_name'] ?? throw self::missing('csd_fre_name'),
-            csdTypeEngCode: $attributes['csd_type_eng_code'] ?? throw self::missing('csd_type_eng_code'),
-            csdTypeFreCode: $attributes['csd_type_fre_code'] ?? throw self::missing('csd_type_fre_code'),
-            mailStreetName: $attributes['mail_street_name'] ?? throw self::missing('mail_street_name'),
-            mailStreetType: $attributes['mail_street_type'] ?? throw self::missing('mail_street_type'),
-            mailStreetDir: $attributes['mail_street_dir'] ?? throw self::missing('mail_street_dir'),
-            mailMunName: $attributes['mail_mun_name'] ?? throw self::missing('mail_mun_name'),
-            mailProvAbvn: $attributes['mail_prov_abvn'] ?? throw self::missing('mail_prov_abvn'),
-            mailPostalCode: $attributes['mail_postal_code'] ?? throw self::missing('mail_postal_code'),
-            bgDlsLsd: $attributes['bg_dls_lsd'] ?? throw self::missing('bg_dls_lsd'),
-            bgDlsQtr: $attributes['bg_dls_qtr'] ?? throw self::missing('bg_dls_qtr'),
-            bgDlsSctn: $attributes['bg_dls_sctn'] ?? throw self::missing('bg_dls_sctn'),
-            bgDlsTwnshp: $attributes['bg_dls_twnshp'] ?? throw self::missing('bg_dls_twnshp'),
-            bgDlsRng: $attributes['bg_dls_rng'] ?? throw self::missing('bg_dls_rng'),
-            bgDlsMrd: $attributes['bg_dls_mrd'] ?? throw self::missing('bg_dls_mrd'),
-            bgX: $attributes['bg_x'] ?? throw self::missing('bg_x'),
-            bgY: $attributes['bg_y'] ?? throw self::missing('bg_y'),
-            buNCivicAdd: $attributes['bu_n_civic_add'] ?? throw self::missing('bu_n_civic_add'),
-            buUse: $attributes['bu_use'] ?? throw self::missing('bu_use'),
-            csdCode: $attributes['csd_code'] ?? throw self::missing('csd_code'),
-            fedCode: $attributes['fed_code'] ?? throw self::missing('fed_code'),
-            fedEngName: $attributes['fed_eng_name'] ?? throw self::missing('fed_eng_name'),
-            fedFreName: $attributes['fed_fre_name'] ?? throw self::missing('fed_fre_name'),
-            erCode: $attributes['er_code'] ?? throw self::missing('er_code'),
-            erEngName: $attributes['er_eng_name'] ?? throw self::missing('er_eng_name'),
-            erFreName: $attributes['er_fre_name'] ?? throw self::missing('er_fre_name'),
-            reppointLatitude: $attributes['reppoint_latitude'] ?? throw self::missing('reppoint_latitude'),
-            reppointLongitude: $attributes['reppoint_longitude'] ?? throw self::missing('reppoint_longitude'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            language: $attributes['language'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            locGuid: self::string($attributes['loc_guid'] ?? null),
+            addrGuid: self::string($attributes['addr_guid'] ?? null),
+            aptNoLabel: self::string($attributes['apt_no_label'] ?? null),
+            civicNo: self::string($attributes['civic_no'] ?? null),
+            civicNoSuffix: self::string($attributes['civic_no_suffix'] ?? null),
+            officialStreetName: self::string($attributes['official_street_name'] ?? null),
+            officialStreetType: self::string($attributes['official_street_type'] ?? null),
+            officialStreetDir: self::string($attributes['official_street_dir'] ?? null),
+            provCode: self::string($attributes['prov_code'] ?? null),
+            csdEngName: self::string($attributes['csd_eng_name'] ?? null),
+            csdFreName: self::string($attributes['csd_fre_name'] ?? null),
+            csdTypeEngCode: self::string($attributes['csd_type_eng_code'] ?? null),
+            csdTypeFreCode: self::string($attributes['csd_type_fre_code'] ?? null),
+            mailStreetName: self::string($attributes['mail_street_name'] ?? null),
+            mailStreetType: self::string($attributes['mail_street_type'] ?? null),
+            mailStreetDir: self::string($attributes['mail_street_dir'] ?? null),
+            mailMunName: self::string($attributes['mail_mun_name'] ?? null),
+            mailProvAbvn: self::string($attributes['mail_prov_abvn'] ?? null),
+            mailPostalCode: self::string($attributes['mail_postal_code'] ?? null),
+            bgDlsLsd: self::string($attributes['bg_dls_lsd'] ?? null),
+            bgDlsQtr: self::string($attributes['bg_dls_qtr'] ?? null),
+            bgDlsSctn: self::string($attributes['bg_dls_sctn'] ?? null),
+            bgDlsTwnshp: self::string($attributes['bg_dls_twnshp'] ?? null),
+            bgDlsRng: self::string($attributes['bg_dls_rng'] ?? null),
+            bgDlsMrd: self::string($attributes['bg_dls_mrd'] ?? null),
+            bgX: self::string($attributes['bg_x'] ?? null),
+            bgY: self::string($attributes['bg_y'] ?? null),
+            buNCivicAdd: self::string($attributes['bu_n_civic_add'] ?? null),
+            buUse: self::string($attributes['bu_use'] ?? null),
+            csdCode: self::string($attributes['csd_code'] ?? null),
+            fedCode: self::string($attributes['fed_code'] ?? null),
+            fedEngName: self::string($attributes['fed_eng_name'] ?? null),
+            fedFreName: self::string($attributes['fed_fre_name'] ?? null),
+            erCode: self::string($attributes['er_code'] ?? null),
+            erEngName: self::string($attributes['er_eng_name'] ?? null),
+            erFreName: self::string($attributes['er_fre_name'] ?? null),
+            reppointLatitude: $attributes['reppoint_latitude'] ?? null,
+            reppointLongitude: $attributes['reppoint_longitude'] ?? null,
         );
     }
 

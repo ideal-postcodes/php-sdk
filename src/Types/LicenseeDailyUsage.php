@@ -26,16 +26,22 @@ final class LicenseeDailyUsage implements ResponseContract
     private function __construct(
         /**
          * The maximum number of lookups this licensee can perform in a day. `null` indicates the limit is not active
+         *
+         * @var int|null
          */
-        public readonly ?int $limit,
+        public readonly mixed $limit,
         /**
          * The number of lookups performed by the licensee on the day represented by `licensees.daily.updatedAt`
+         *
+         * @var int
          */
-        public readonly int $count,
+        public readonly mixed $count,
         /**
          * The timestamp when the limit was last used.
+         *
+         * @var string
          */
-        public readonly string $updatedAt,
+        public readonly mixed $updatedAt,
     ) {}
 
     /**
@@ -44,9 +50,9 @@ final class LicenseeDailyUsage implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            limit: $attributes['limit'] ?? null,
-            count: $attributes['count'] ?? throw self::missing('count'),
-            updatedAt: $attributes['updatedAt'] ?? throw self::missing('updatedAt'),
+            limit: self::int($attributes['limit'] ?? null),
+            count: self::int($attributes['count'] ?? null),
+            updatedAt: self::string($attributes['updatedAt'] ?? null),
         );
     }
 

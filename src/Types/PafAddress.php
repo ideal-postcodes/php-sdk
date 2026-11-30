@@ -29,73 +29,103 @@ final class PafAddress implements ResponseContract
         /**
          * @var 'paf'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Postcode, space separated
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Royal Mail post town, title cased
+         *
+         * @var string
          */
-        public readonly string $postTown,
+        public readonly mixed $postTown,
         /**
          * Dependant locality. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $dependantLocality,
+        public readonly mixed $dependantLocality,
         /**
          * Double dependant locality. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $doubleDependantLocality,
+        public readonly mixed $doubleDependantLocality,
         /**
          * Street name
+         *
+         * @var string
          */
-        public readonly string $thoroughfare,
+        public readonly mixed $thoroughfare,
         /**
          * Dependant street name. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $dependantThoroughfare,
+        public readonly mixed $dependantThoroughfare,
         /**
          * Building number. Empty string when not present, or when PAF merges it into the building name
+         *
+         * @var string
          */
-        public readonly string $buildingNumber,
+        public readonly mixed $buildingNumber,
         /**
          * Building name. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * Sub building name. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $subBuildingName,
+        public readonly mixed $subBuildingName,
         /**
          * Department name within an organisation. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $departmentName,
+        public readonly mixed $departmentName,
         /**
          * Organisation name. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $organisationName,
+        public readonly mixed $organisationName,
         /**
          * Unique Delivery Point Reference Number
+         *
+         * @var int
          */
-        public readonly int $udprn,
+        public readonly mixed $udprn,
         /**
          * Postcode type.
          *
          * @var 'S'|'L'|''
          */
-        public readonly string $postcodeType,
+        public readonly mixed $postcodeType,
         /**
          * Small user organisation indicator. `Y` where the small user postcode is held by an organisation
+         *
+         * @var string
          */
-        public readonly string $suOrganisationIndicator,
+        public readonly mixed $suOrganisationIndicator,
         /**
          * Royal Mail delivery point suffix
+         *
+         * @var string
          */
-        public readonly string $deliveryPointSuffix,
+        public readonly mixed $deliveryPointSuffix,
         /**
          * PO Box number. Empty string when not present
+         *
+         * @var string
          */
-        public readonly string $poBox,
+        public readonly mixed $poBox,
     ) {}
 
     /**
@@ -104,23 +134,23 @@ final class PafAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            postTown: $attributes['post_town'] ?? throw self::missing('post_town'),
-            dependantLocality: $attributes['dependant_locality'] ?? throw self::missing('dependant_locality'),
-            doubleDependantLocality: $attributes['double_dependant_locality'] ?? throw self::missing('double_dependant_locality'),
-            thoroughfare: $attributes['thoroughfare'] ?? throw self::missing('thoroughfare'),
-            dependantThoroughfare: $attributes['dependant_thoroughfare'] ?? throw self::missing('dependant_thoroughfare'),
-            buildingNumber: $attributes['building_number'] ?? throw self::missing('building_number'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            subBuildingName: $attributes['sub_building_name'] ?? throw self::missing('sub_building_name'),
-            departmentName: $attributes['department_name'] ?? throw self::missing('department_name'),
-            organisationName: $attributes['organisation_name'] ?? throw self::missing('organisation_name'),
-            udprn: $attributes['udprn'] ?? throw self::missing('udprn'),
-            postcodeType: $attributes['postcode_type'] ?? throw self::missing('postcode_type'),
-            suOrganisationIndicator: $attributes['su_organisation_indicator'] ?? throw self::missing('su_organisation_indicator'),
-            deliveryPointSuffix: $attributes['delivery_point_suffix'] ?? throw self::missing('delivery_point_suffix'),
-            poBox: $attributes['po_box'] ?? throw self::missing('po_box'),
+            dataset: $attributes['dataset'] ?? null,
+            postcode: self::string($attributes['postcode'] ?? null),
+            postTown: self::string($attributes['post_town'] ?? null),
+            dependantLocality: self::string($attributes['dependant_locality'] ?? null),
+            doubleDependantLocality: self::string($attributes['double_dependant_locality'] ?? null),
+            thoroughfare: self::string($attributes['thoroughfare'] ?? null),
+            dependantThoroughfare: self::string($attributes['dependant_thoroughfare'] ?? null),
+            buildingNumber: self::string($attributes['building_number'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            subBuildingName: self::string($attributes['sub_building_name'] ?? null),
+            departmentName: self::string($attributes['department_name'] ?? null),
+            organisationName: self::string($attributes['organisation_name'] ?? null),
+            udprn: self::int($attributes['udprn'] ?? null),
+            postcodeType: $attributes['postcode_type'] ?? null,
+            suOrganisationIndicator: self::string($attributes['su_organisation_indicator'] ?? null),
+            deliveryPointSuffix: self::string($attributes['delivery_point_suffix'] ?? null),
+            poBox: self::string($attributes['po_box'] ?? null),
         );
     }
 

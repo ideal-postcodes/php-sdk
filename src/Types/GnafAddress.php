@@ -32,322 +32,512 @@ final class GnafAddress implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * @var 'gnaf'
          */
-        public readonly string $dataset,
+        public readonly mixed $dataset,
         /**
          * Full country names (ISO 3166)
          *
          * @var 'Australia'|'Cocos (Keeling) Islands'|'Christmas Island'|'Norfolk Island'
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * 3 letter country code (ISO 3166-1)
          *
          * @var 'AUS'|'CCK'|'CXR'|'NFK'
          */
-        public readonly string $countryIso,
+        public readonly mixed $countryIso,
         /**
          * 2 letter country code (ISO 3166-1)
          *
          * @var 'AU'|'CC'|'CX'|'NF'
          */
-        public readonly string $countryIso2,
+        public readonly mixed $countryIso2,
         /**
          * First address line. The building name where one is recorded, otherwise the street line.
+         *
+         * @var string
          */
-        public readonly string $line1,
+        public readonly mixed $line1,
         /**
          * Second address line. The street line where `line_1` carries a building name.
+         *
+         * @var string
          */
-        public readonly string $line2,
+        public readonly mixed $line2,
         /**
          * Language represented by 2 letter ISO Code (639-1)
          *
          * @var 'en'
          */
-        public readonly string $language,
+        public readonly mixed $language,
         /**
          * Address / House Number uniquely identifying the address along the specified street. For a ranged address this is the number matched from the query, not the whole range.
+         *
+         * @var string
          */
-        public readonly string $address,
+        public readonly mixed $address,
         /**
          * The latitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $latitude,
+        public readonly mixed $latitude,
         /**
          * The longitude of the address or postcode (WGS84).
+         *
+         * @var string|float
          */
-        public readonly string|float $longitude,
+        public readonly mixed $longitude,
         /**
          * The Persistent Identifier is unique to the real world feature this record represents.
+         *
+         * @var string
          */
-        public readonly string $addressDetailPid,
+        public readonly mixed $addressDetailPid,
         /**
          * ISO 8601 date-time this record was created.
+         *
+         * @var string
          */
-        public readonly string $dateCreated,
+        public readonly mixed $dateCreated,
         /**
          * ISO 8601 date-time this record was last modified (not retired/recreated in line with ICSM standard).
+         *
+         * @var string
          */
-        public readonly string $dateLastModified,
+        public readonly mixed $dateLastModified,
         /**
          * ISO 8601 date-time this record was retired.
+         *
+         * @var string
          */
-        public readonly string $dateRetired,
+        public readonly mixed $dateRetired,
         /**
          * Combines both building/property name fields. Field length: up to 200 alphanumeric characters (AS4590:2006 5.7).
+         *
+         * @var string
          */
-        public readonly string $buildingName,
+        public readonly mixed $buildingName,
         /**
          * Lot number prefix. Field length: up to two alphanumeric characters (AS4590:2006 5.8.1).
+         *
+         * @var string
          */
-        public readonly string $lotNumberPrefix,
+        public readonly mixed $lotNumberPrefix,
         /**
          * Lot number. Field length: up to five alphanumeric characters (AS4590:2006 5.8.1).
+         *
+         * @var string
          */
-        public readonly string $lotNumber,
+        public readonly mixed $lotNumber,
         /**
          * Lot number suffix. Field length: up to two alphanumeric characters (AS4590:2006 5.8.1).
+         *
+         * @var string
          */
-        public readonly string $lotNumberSuffix,
+        public readonly mixed $lotNumberSuffix,
         /**
          * Specification of the type of a separately identifiable portion within a building/complex. Field Length: up to seven upper case alpha characters (AS4590:2006 5.5.1.1).
+         *
+         * @var string
          */
-        public readonly string $flatTypeCode,
+        public readonly mixed $flatTypeCode,
         /**
          * Flat/unit number prefix. Field length: up to two alphanumeric characters (AS4590:2006 5.5.1.2).
+         *
+         * @var string
          */
-        public readonly string $flatNumberPrefix,
-        public readonly string|int $flatNumber,
+        public readonly mixed $flatNumberPrefix,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $flatNumber,
         /**
          * Flat/unit number suffix. Field length: up to two alphanumeric characters (AS4590:2006 5.5.1.2).
+         *
+         * @var string
          */
-        public readonly string $flatNumberSuffix,
+        public readonly mixed $flatNumberSuffix,
         /**
          * Level type. Field length: up to four alphanumeric characters (AS4590:2006 5.5.2.1).
+         *
+         * @var string
          */
-        public readonly string $levelTypeCode,
+        public readonly mixed $levelTypeCode,
         /**
          * Level number prefix. Field length: up to two alphanumeric characters (AS4590:2006 5.5.2.2).
+         *
+         * @var string
          */
-        public readonly string $levelNumberPrefix,
-        public readonly string|int $levelNumber,
+        public readonly mixed $levelNumberPrefix,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $levelNumber,
         /**
          * Level number suffix. Field length: up to two alphanumeric characters (AS4590:2006 5.5.2.2).
+         *
+         * @var string
          */
-        public readonly string $levelNumberSuffix,
+        public readonly mixed $levelNumberSuffix,
         /**
          * Prefix for the first (or only) number in range. Field length: up to three uppercase alphanumeric characters (AS4590:2006 5.5.3.1).
+         *
+         * @var string
          */
-        public readonly string $numberFirstPrefix,
-        public readonly string|int $numberFirst,
+        public readonly mixed $numberFirstPrefix,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $numberFirst,
         /**
          * Suffix for the first (or only) number in range. Field length: up to two uppercase alphanumeric characters (AS4590:2006 5.5.3.1).
+         *
+         * @var string
          */
-        public readonly string $numberFirstSuffix,
+        public readonly mixed $numberFirstSuffix,
         /**
          * Prefix for the last number in range. Field length: up to three uppercase alphanumeric characters (AS4590:2006 5.5.3.2).
+         *
+         * @var string
          */
-        public readonly string $numberLastPrefix,
-        public readonly string|int $numberLast,
+        public readonly mixed $numberLastPrefix,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $numberLast,
         /**
          * Suffix for the last number in range. Field length: up to two uppercase alphanumeric characters (AS4590:2006 5.5.3.2).
+         *
+         * @var string
          */
-        public readonly string $numberLastSuffix,
+        public readonly mixed $numberLastSuffix,
         /**
          * Identifier of the street locality this address sits on. Not mandatory - some G-NAF records do not require a street (e.g. a remote rural property).
+         *
+         * @var string
          */
-        public readonly string $streetLocalityPid,
+        public readonly mixed $streetLocalityPid,
         /**
          * A = Alias record, P = Principal record.
+         *
+         * @var string
          */
-        public readonly string $aliasPrincipal,
+        public readonly mixed $aliasPrincipal,
         /**
          * Postcodes are optional as prescribed by AS4819 and AS4590:2006 5.13.
+         *
+         * @var string
          */
-        public readonly string $postcode,
+        public readonly mixed $postcode,
         /**
          * Private street information. This is not broken up into name/type/suffix. Field length: up to 75 alphanumeric characters. This is not currently populated.
+         *
+         * @var string
          */
-        public readonly string $privateStreet,
+        public readonly mixed $privateStreet,
         /**
          * Generic parcel id field derived from the Geoscape Australia's Cadastre parcel where available.
+         *
+         * @var string
          */
-        public readonly string $legalParcelId,
-        public readonly string|int $confidence,
+        public readonly mixed $legalParcelId,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $confidence,
         /**
          * Binary indicator of the level of geocoding this address has. e.g. 0 = 000 = (No geocode), 1 = 001 = (No Locality geocode, No Street geocode, Address geocode), etc.
+         *
+         * @var int
          */
-        public readonly int $levelGeocodedCode,
+        public readonly mixed $levelGeocodedCode,
         /**
          * Indicator that identifies if the address is P (Primary) or S (secondary).
+         *
+         * @var string
          */
-        public readonly string $primarySecondary,
+        public readonly mixed $primarySecondary,
         /**
          * Comma separated alias types for this address (e.g. "Synonym"), one per alias record.
+         *
+         * @var string
          */
-        public readonly string $aliasTypeCode,
+        public readonly mixed $aliasTypeCode,
         /**
          * Unique abbreviation for the geocode type of the default geocode.
+         *
+         * @var string
          */
-        public readonly string $geocodeTypeCode,
-        public readonly string|float $defaultLatitude,
-        public readonly string|float $defaultLongitude,
+        public readonly mixed $geocodeTypeCode,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $defaultLatitude,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $defaultLongitude,
         /**
          * The code indicating the type of change, for example, LOC-STN for locality name and street name change.
+         *
+         * @var string
          */
-        public readonly string $addressChangeTypeCode,
+        public readonly mixed $addressChangeTypeCode,
         /**
          * Code for the 2016 mesh block match e.g. 1.
+         *
+         * @var string
          */
-        public readonly string $mb2016MatchCode,
+        public readonly mixed $mb2016MatchCode,
         /**
          * Code for the 2021 mesh block match e.g. 1.
+         *
+         * @var string
          */
-        public readonly string $mb2021MatchCode,
+        public readonly mixed $mb2021MatchCode,
         /**
          * Address type (e.g. "Postal", "Physical").
+         *
+         * @var string
          */
-        public readonly string $addressType,
+        public readonly mixed $addressType,
         /**
          * Address site name. Field length: 200 alphanumeric characters.
+         *
+         * @var string
          */
-        public readonly string $addressSiteName,
+        public readonly mixed $addressSiteName,
         /**
          * Comma separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.
+         *
+         * @var string
          */
-        public readonly string $geocodeSiteName,
+        public readonly mixed $geocodeSiteName,
         /**
          * Comma separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.
+         *
+         * @var string
          */
-        public readonly string $siteGeocodeTypeCode,
+        public readonly mixed $siteGeocodeTypeCode,
         /**
          * Comma separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).
+         *
+         * @var string
          */
-        public readonly string $reliabilityCode,
+        public readonly mixed $reliabilityCode,
         /**
          * Comma separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.
+         *
+         * @var string
          */
-        public readonly string $siteBoundaryExtent,
+        public readonly mixed $siteBoundaryExtent,
         /**
          * Comma separated planimetric accuracy of each site geocode.
+         *
+         * @var string
          */
-        public readonly string $sitePlanimetricAccuracy,
+        public readonly mixed $sitePlanimetricAccuracy,
         /**
          * Comma separated elevation of each site geocode. This field is not currently populated.
+         *
+         * @var string
          */
-        public readonly string $elevation,
+        public readonly mixed $elevation,
         /**
          * Comma separated longitude of each site geocode (GDA2020).
+         *
+         * @var string
          */
-        public readonly string $siteLongitude,
+        public readonly mixed $siteLongitude,
         /**
          * Comma separated latitude of each site geocode (GDA2020).
+         *
+         * @var string
          */
-        public readonly string $siteLatitude,
-        public readonly string|int $geocodeTypePriorityOrder,
+        public readonly mixed $siteLatitude,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $geocodeTypePriorityOrder,
         /**
          * Comma separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.
+         *
+         * @var string
          */
-        public readonly string $siteGeocodePriorityOrder,
+        public readonly mixed $siteGeocodePriorityOrder,
         /**
          * The name of the locality or suburb.
+         *
+         * @var string
          */
-        public readonly string $localityName,
+        public readonly mixed $localityName,
         /**
          * Required to differentiate localities of the same name within a state.
+         *
+         * @var string
          */
-        public readonly string $primaryPostcode,
+        public readonly mixed $primaryPostcode,
         /**
          * Describes the class of locality (e.g. Gazetted, topographic feature etc.). Lookup to locality class.
+         *
+         * @var string
          */
-        public readonly string $localityClassCode,
-        public readonly string|int $localityGnafReliabilityCode,
+        public readonly mixed $localityClassCode,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $localityGnafReliabilityCode,
         /**
          * Comma separated alias names for the locality or suburb.
+         *
+         * @var string
          */
-        public readonly string $localityAliasName,
+        public readonly mixed $localityAliasName,
         /**
          * Comma separated postcodes, one per locality alias.
+         *
+         * @var string
          */
-        public readonly string $localityAliasPostcode,
+        public readonly mixed $localityAliasPostcode,
         /**
          * Comma separated alias type codes, one per locality alias.
+         *
+         * @var string
          */
-        public readonly string $localityAliasTypeCode,
-        public readonly string|int $localityPlanimetricAccuracy,
-        public readonly string|float $localityLatitude,
-        public readonly string|float $localityLongitude,
+        public readonly mixed $localityAliasTypeCode,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $localityPlanimetricAccuracy,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $localityLatitude,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $localityLongitude,
         /**
          * The 2016 mesh block code.
+         *
+         * @var string
          */
-        public readonly string $mb2016Code,
+        public readonly mixed $mb2016Code,
         /**
          * The 2021 mesh block code.
+         *
+         * @var string
          */
-        public readonly string $mb2021Code,
+        public readonly mixed $mb2021Code,
         /**
          * Comma separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-
+         *
+         * @var string
          */
-        public readonly string $psJoinTypeCode,
+        public readonly mixed $psJoinTypeCode,
         /**
          * The state or territory name, title cased. E.g. Tasmania.
+         *
+         * @var string
          */
-        public readonly string $stateName,
+        public readonly mixed $stateName,
         /**
          * The state or territory abbreviation.
+         *
+         * @var string
          */
-        public readonly string $stateAbbreviation,
+        public readonly mixed $stateAbbreviation,
         /**
          * Defines whether this street represents a confirmed or unconfirmed street.
+         *
+         * @var string
          */
-        public readonly string $streetClassCode,
+        public readonly mixed $streetClassCode,
         /**
          * Street name. e.g. "Barney".
+         *
+         * @var string
          */
-        public readonly string $streetName,
+        public readonly mixed $streetName,
         /**
          * The street type code. e.g. "Street".
+         *
+         * @var string
          */
-        public readonly string $streetTypeCode,
+        public readonly mixed $streetTypeCode,
         /**
          * The street suffix code. e.g. "West".
+         *
+         * @var string
          */
-        public readonly string $streetSuffixCode,
-        public readonly string|int $gnafStreetConfidence,
-        public readonly string|int $streetLocalityGnafReliabilityCode,
+        public readonly mixed $streetSuffixCode,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $gnafStreetConfidence,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $streetLocalityGnafReliabilityCode,
         /**
          * Comma separated street alias names. e.g. "Poplar".
+         *
+         * @var string
          */
-        public readonly string $streetLocalityAliasStreetName,
+        public readonly mixed $streetLocalityAliasStreetName,
         /**
          * Comma separated street type codes, one per street alias. e.g. "Place".
+         *
+         * @var string
          */
-        public readonly string $streetLocalityAliasStreetTypeCode,
+        public readonly mixed $streetLocalityAliasStreetTypeCode,
         /**
          * Comma separated street suffix codes, one per street alias. e.g. "West".
+         *
+         * @var string
          */
-        public readonly string $streetLocalityAliasStreetSuffixCode,
+        public readonly mixed $streetLocalityAliasStreetSuffixCode,
         /**
          * Comma separated alias type codes, one per street alias.
+         *
+         * @var string
          */
-        public readonly string $streetLocalityAliasTypeCode,
-        public readonly string|int $streetLocalityBoundaryExtent,
-        public readonly string|int $streetLocalityPlanimetricAccuracy,
-        public readonly string|float $streetLocalityLatitude,
-        public readonly string|float $streetLocalityLongitude,
+        public readonly mixed $streetLocalityAliasTypeCode,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $streetLocalityBoundaryExtent,
+        /**
+         * @var string|int
+         */
+        public readonly mixed $streetLocalityPlanimetricAccuracy,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $streetLocalityLatitude,
+        /**
+         * @var string|float
+         */
+        public readonly mixed $streetLocalityLongitude,
         /**
          * Abbreviation of the street type. e.g. "St".
+         *
+         * @var string
          */
-        public readonly string $streetTypeName,
+        public readonly mixed $streetTypeName,
         /**
          * Comma separated abbreviations of the street type, one per street alias. e.g. "St".
+         *
+         * @var string
          */
-        public readonly string $streetLocalityAliasStreetTypeName,
+        public readonly mixed $streetLocalityAliasStreetTypeName,
     ) {}
 
     /**
@@ -356,97 +546,97 @@ final class GnafAddress implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            dataset: $attributes['dataset'] ?? throw self::missing('dataset'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            countryIso: $attributes['country_iso'] ?? throw self::missing('country_iso'),
-            countryIso2: $attributes['country_iso_2'] ?? throw self::missing('country_iso_2'),
-            line1: $attributes['line_1'] ?? throw self::missing('line_1'),
-            line2: $attributes['line_2'] ?? throw self::missing('line_2'),
-            language: $attributes['language'] ?? throw self::missing('language'),
-            address: $attributes['address'] ?? throw self::missing('address'),
-            latitude: $attributes['latitude'] ?? throw self::missing('latitude'),
-            longitude: $attributes['longitude'] ?? throw self::missing('longitude'),
-            addressDetailPid: $attributes['address_detail_pid'] ?? throw self::missing('address_detail_pid'),
-            dateCreated: $attributes['date_created'] ?? throw self::missing('date_created'),
-            dateLastModified: $attributes['date_last_modified'] ?? throw self::missing('date_last_modified'),
-            dateRetired: $attributes['date_retired'] ?? throw self::missing('date_retired'),
-            buildingName: $attributes['building_name'] ?? throw self::missing('building_name'),
-            lotNumberPrefix: $attributes['lot_number_prefix'] ?? throw self::missing('lot_number_prefix'),
-            lotNumber: $attributes['lot_number'] ?? throw self::missing('lot_number'),
-            lotNumberSuffix: $attributes['lot_number_suffix'] ?? throw self::missing('lot_number_suffix'),
-            flatTypeCode: $attributes['flat_type_code'] ?? throw self::missing('flat_type_code'),
-            flatNumberPrefix: $attributes['flat_number_prefix'] ?? throw self::missing('flat_number_prefix'),
-            flatNumber: $attributes['flat_number'] ?? throw self::missing('flat_number'),
-            flatNumberSuffix: $attributes['flat_number_suffix'] ?? throw self::missing('flat_number_suffix'),
-            levelTypeCode: $attributes['level_type_code'] ?? throw self::missing('level_type_code'),
-            levelNumberPrefix: $attributes['level_number_prefix'] ?? throw self::missing('level_number_prefix'),
-            levelNumber: $attributes['level_number'] ?? throw self::missing('level_number'),
-            levelNumberSuffix: $attributes['level_number_suffix'] ?? throw self::missing('level_number_suffix'),
-            numberFirstPrefix: $attributes['number_first_prefix'] ?? throw self::missing('number_first_prefix'),
-            numberFirst: $attributes['number_first'] ?? throw self::missing('number_first'),
-            numberFirstSuffix: $attributes['number_first_suffix'] ?? throw self::missing('number_first_suffix'),
-            numberLastPrefix: $attributes['number_last_prefix'] ?? throw self::missing('number_last_prefix'),
-            numberLast: $attributes['number_last'] ?? throw self::missing('number_last'),
-            numberLastSuffix: $attributes['number_last_suffix'] ?? throw self::missing('number_last_suffix'),
-            streetLocalityPid: $attributes['street_locality_pid'] ?? throw self::missing('street_locality_pid'),
-            aliasPrincipal: $attributes['alias_principal'] ?? throw self::missing('alias_principal'),
-            postcode: $attributes['postcode'] ?? throw self::missing('postcode'),
-            privateStreet: $attributes['private_street'] ?? throw self::missing('private_street'),
-            legalParcelId: $attributes['legal_parcel_id'] ?? throw self::missing('legal_parcel_id'),
-            confidence: $attributes['confidence'] ?? throw self::missing('confidence'),
-            levelGeocodedCode: $attributes['level_geocoded_code'] ?? throw self::missing('level_geocoded_code'),
-            primarySecondary: $attributes['primary_secondary'] ?? throw self::missing('primary_secondary'),
-            aliasTypeCode: $attributes['alias_type_code'] ?? throw self::missing('alias_type_code'),
-            geocodeTypeCode: $attributes['geocode_type_code'] ?? throw self::missing('geocode_type_code'),
-            defaultLatitude: $attributes['default_latitude'] ?? throw self::missing('default_latitude'),
-            defaultLongitude: $attributes['default_longitude'] ?? throw self::missing('default_longitude'),
-            addressChangeTypeCode: $attributes['address_change_type_code'] ?? throw self::missing('address_change_type_code'),
-            mb2016MatchCode: $attributes['mb_2016_match_code'] ?? throw self::missing('mb_2016_match_code'),
-            mb2021MatchCode: $attributes['mb_2021_match_code'] ?? throw self::missing('mb_2021_match_code'),
-            addressType: $attributes['address_type'] ?? throw self::missing('address_type'),
-            addressSiteName: $attributes['address_site_name'] ?? throw self::missing('address_site_name'),
-            geocodeSiteName: $attributes['geocode_site_name'] ?? throw self::missing('geocode_site_name'),
-            siteGeocodeTypeCode: $attributes['site_geocode_type_code'] ?? throw self::missing('site_geocode_type_code'),
-            reliabilityCode: $attributes['reliability_code'] ?? throw self::missing('reliability_code'),
-            siteBoundaryExtent: $attributes['site_boundary_extent'] ?? throw self::missing('site_boundary_extent'),
-            sitePlanimetricAccuracy: $attributes['site_planimetric_accuracy'] ?? throw self::missing('site_planimetric_accuracy'),
-            elevation: $attributes['elevation'] ?? throw self::missing('elevation'),
-            siteLongitude: $attributes['site_longitude'] ?? throw self::missing('site_longitude'),
-            siteLatitude: $attributes['site_latitude'] ?? throw self::missing('site_latitude'),
-            geocodeTypePriorityOrder: $attributes['geocode_type_priority_order'] ?? throw self::missing('geocode_type_priority_order'),
-            siteGeocodePriorityOrder: $attributes['site_geocode_priority_order'] ?? throw self::missing('site_geocode_priority_order'),
-            localityName: $attributes['locality_name'] ?? throw self::missing('locality_name'),
-            primaryPostcode: $attributes['primary_postcode'] ?? throw self::missing('primary_postcode'),
-            localityClassCode: $attributes['locality_class_code'] ?? throw self::missing('locality_class_code'),
-            localityGnafReliabilityCode: $attributes['locality_gnaf_reliability_code'] ?? throw self::missing('locality_gnaf_reliability_code'),
-            localityAliasName: $attributes['locality_alias_name'] ?? throw self::missing('locality_alias_name'),
-            localityAliasPostcode: $attributes['locality_alias_postcode'] ?? throw self::missing('locality_alias_postcode'),
-            localityAliasTypeCode: $attributes['locality_alias_type_code'] ?? throw self::missing('locality_alias_type_code'),
-            localityPlanimetricAccuracy: $attributes['locality_planimetric_accuracy'] ?? throw self::missing('locality_planimetric_accuracy'),
-            localityLatitude: $attributes['locality_latitude'] ?? throw self::missing('locality_latitude'),
-            localityLongitude: $attributes['locality_longitude'] ?? throw self::missing('locality_longitude'),
-            mb2016Code: $attributes['mb_2016_code'] ?? throw self::missing('mb_2016_code'),
-            mb2021Code: $attributes['mb_2021_code'] ?? throw self::missing('mb_2021_code'),
-            psJoinTypeCode: $attributes['ps_join_type_code'] ?? throw self::missing('ps_join_type_code'),
-            stateName: $attributes['state_name'] ?? throw self::missing('state_name'),
-            stateAbbreviation: $attributes['state_abbreviation'] ?? throw self::missing('state_abbreviation'),
-            streetClassCode: $attributes['street_class_code'] ?? throw self::missing('street_class_code'),
-            streetName: $attributes['street_name'] ?? throw self::missing('street_name'),
-            streetTypeCode: $attributes['street_type_code'] ?? throw self::missing('street_type_code'),
-            streetSuffixCode: $attributes['street_suffix_code'] ?? throw self::missing('street_suffix_code'),
-            gnafStreetConfidence: $attributes['gnaf_street_confidence'] ?? throw self::missing('gnaf_street_confidence'),
-            streetLocalityGnafReliabilityCode: $attributes['street_locality_gnaf_reliability_code'] ?? throw self::missing('street_locality_gnaf_reliability_code'),
-            streetLocalityAliasStreetName: $attributes['street_locality_alias_street_name'] ?? throw self::missing('street_locality_alias_street_name'),
-            streetLocalityAliasStreetTypeCode: $attributes['street_locality_alias_street_type_code'] ?? throw self::missing('street_locality_alias_street_type_code'),
-            streetLocalityAliasStreetSuffixCode: $attributes['street_locality_alias_street_suffix_code'] ?? throw self::missing('street_locality_alias_street_suffix_code'),
-            streetLocalityAliasTypeCode: $attributes['street_locality_alias_type_code'] ?? throw self::missing('street_locality_alias_type_code'),
-            streetLocalityBoundaryExtent: $attributes['street_locality_boundary_extent'] ?? throw self::missing('street_locality_boundary_extent'),
-            streetLocalityPlanimetricAccuracy: $attributes['street_locality_planimetric_accuracy'] ?? throw self::missing('street_locality_planimetric_accuracy'),
-            streetLocalityLatitude: $attributes['street_locality_latitude'] ?? throw self::missing('street_locality_latitude'),
-            streetLocalityLongitude: $attributes['street_locality_longitude'] ?? throw self::missing('street_locality_longitude'),
-            streetTypeName: $attributes['street_type_name'] ?? throw self::missing('street_type_name'),
-            streetLocalityAliasStreetTypeName: $attributes['street_locality_alias_street_type_name'] ?? throw self::missing('street_locality_alias_street_type_name'),
+            id: self::string($attributes['id'] ?? null),
+            dataset: $attributes['dataset'] ?? null,
+            country: $attributes['country'] ?? null,
+            countryIso: $attributes['country_iso'] ?? null,
+            countryIso2: $attributes['country_iso_2'] ?? null,
+            line1: self::string($attributes['line_1'] ?? null),
+            line2: self::string($attributes['line_2'] ?? null),
+            language: $attributes['language'] ?? null,
+            address: self::string($attributes['address'] ?? null),
+            latitude: $attributes['latitude'] ?? null,
+            longitude: $attributes['longitude'] ?? null,
+            addressDetailPid: self::string($attributes['address_detail_pid'] ?? null),
+            dateCreated: self::string($attributes['date_created'] ?? null),
+            dateLastModified: self::string($attributes['date_last_modified'] ?? null),
+            dateRetired: self::string($attributes['date_retired'] ?? null),
+            buildingName: self::string($attributes['building_name'] ?? null),
+            lotNumberPrefix: self::string($attributes['lot_number_prefix'] ?? null),
+            lotNumber: self::string($attributes['lot_number'] ?? null),
+            lotNumberSuffix: self::string($attributes['lot_number_suffix'] ?? null),
+            flatTypeCode: self::string($attributes['flat_type_code'] ?? null),
+            flatNumberPrefix: self::string($attributes['flat_number_prefix'] ?? null),
+            flatNumber: $attributes['flat_number'] ?? null,
+            flatNumberSuffix: self::string($attributes['flat_number_suffix'] ?? null),
+            levelTypeCode: self::string($attributes['level_type_code'] ?? null),
+            levelNumberPrefix: self::string($attributes['level_number_prefix'] ?? null),
+            levelNumber: $attributes['level_number'] ?? null,
+            levelNumberSuffix: self::string($attributes['level_number_suffix'] ?? null),
+            numberFirstPrefix: self::string($attributes['number_first_prefix'] ?? null),
+            numberFirst: $attributes['number_first'] ?? null,
+            numberFirstSuffix: self::string($attributes['number_first_suffix'] ?? null),
+            numberLastPrefix: self::string($attributes['number_last_prefix'] ?? null),
+            numberLast: $attributes['number_last'] ?? null,
+            numberLastSuffix: self::string($attributes['number_last_suffix'] ?? null),
+            streetLocalityPid: self::string($attributes['street_locality_pid'] ?? null),
+            aliasPrincipal: self::string($attributes['alias_principal'] ?? null),
+            postcode: self::string($attributes['postcode'] ?? null),
+            privateStreet: self::string($attributes['private_street'] ?? null),
+            legalParcelId: self::string($attributes['legal_parcel_id'] ?? null),
+            confidence: $attributes['confidence'] ?? null,
+            levelGeocodedCode: self::int($attributes['level_geocoded_code'] ?? null),
+            primarySecondary: self::string($attributes['primary_secondary'] ?? null),
+            aliasTypeCode: self::string($attributes['alias_type_code'] ?? null),
+            geocodeTypeCode: self::string($attributes['geocode_type_code'] ?? null),
+            defaultLatitude: $attributes['default_latitude'] ?? null,
+            defaultLongitude: $attributes['default_longitude'] ?? null,
+            addressChangeTypeCode: self::string($attributes['address_change_type_code'] ?? null),
+            mb2016MatchCode: self::string($attributes['mb_2016_match_code'] ?? null),
+            mb2021MatchCode: self::string($attributes['mb_2021_match_code'] ?? null),
+            addressType: self::string($attributes['address_type'] ?? null),
+            addressSiteName: self::string($attributes['address_site_name'] ?? null),
+            geocodeSiteName: self::string($attributes['geocode_site_name'] ?? null),
+            siteGeocodeTypeCode: self::string($attributes['site_geocode_type_code'] ?? null),
+            reliabilityCode: self::string($attributes['reliability_code'] ?? null),
+            siteBoundaryExtent: self::string($attributes['site_boundary_extent'] ?? null),
+            sitePlanimetricAccuracy: self::string($attributes['site_planimetric_accuracy'] ?? null),
+            elevation: self::string($attributes['elevation'] ?? null),
+            siteLongitude: self::string($attributes['site_longitude'] ?? null),
+            siteLatitude: self::string($attributes['site_latitude'] ?? null),
+            geocodeTypePriorityOrder: $attributes['geocode_type_priority_order'] ?? null,
+            siteGeocodePriorityOrder: self::string($attributes['site_geocode_priority_order'] ?? null),
+            localityName: self::string($attributes['locality_name'] ?? null),
+            primaryPostcode: self::string($attributes['primary_postcode'] ?? null),
+            localityClassCode: self::string($attributes['locality_class_code'] ?? null),
+            localityGnafReliabilityCode: $attributes['locality_gnaf_reliability_code'] ?? null,
+            localityAliasName: self::string($attributes['locality_alias_name'] ?? null),
+            localityAliasPostcode: self::string($attributes['locality_alias_postcode'] ?? null),
+            localityAliasTypeCode: self::string($attributes['locality_alias_type_code'] ?? null),
+            localityPlanimetricAccuracy: $attributes['locality_planimetric_accuracy'] ?? null,
+            localityLatitude: $attributes['locality_latitude'] ?? null,
+            localityLongitude: $attributes['locality_longitude'] ?? null,
+            mb2016Code: self::string($attributes['mb_2016_code'] ?? null),
+            mb2021Code: self::string($attributes['mb_2021_code'] ?? null),
+            psJoinTypeCode: self::string($attributes['ps_join_type_code'] ?? null),
+            stateName: self::string($attributes['state_name'] ?? null),
+            stateAbbreviation: self::string($attributes['state_abbreviation'] ?? null),
+            streetClassCode: self::string($attributes['street_class_code'] ?? null),
+            streetName: self::string($attributes['street_name'] ?? null),
+            streetTypeCode: self::string($attributes['street_type_code'] ?? null),
+            streetSuffixCode: self::string($attributes['street_suffix_code'] ?? null),
+            gnafStreetConfidence: $attributes['gnaf_street_confidence'] ?? null,
+            streetLocalityGnafReliabilityCode: $attributes['street_locality_gnaf_reliability_code'] ?? null,
+            streetLocalityAliasStreetName: self::string($attributes['street_locality_alias_street_name'] ?? null),
+            streetLocalityAliasStreetTypeCode: self::string($attributes['street_locality_alias_street_type_code'] ?? null),
+            streetLocalityAliasStreetSuffixCode: self::string($attributes['street_locality_alias_street_suffix_code'] ?? null),
+            streetLocalityAliasTypeCode: self::string($attributes['street_locality_alias_type_code'] ?? null),
+            streetLocalityBoundaryExtent: $attributes['street_locality_boundary_extent'] ?? null,
+            streetLocalityPlanimetricAccuracy: $attributes['street_locality_planimetric_accuracy'] ?? null,
+            streetLocalityLatitude: $attributes['street_locality_latitude'] ?? null,
+            streetLocalityLongitude: $attributes['street_locality_longitude'] ?? null,
+            streetTypeName: self::string($attributes['street_type_name'] ?? null),
+            streetLocalityAliasStreetTypeName: self::string($attributes['street_locality_alias_street_type_name'] ?? null),
         );
     }
 

@@ -30,7 +30,7 @@ final class PlaceResult implements ResponseContract
          *
          * @var list<PlaceSuggestion>
          */
-        public readonly array $hits,
+        public readonly mixed $hits,
     ) {}
 
     /**
@@ -39,14 +39,14 @@ final class PlaceResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            hits: array_map(static fn ($item) => self::hydrateHit($item), ($attributes['hits'] ?? throw self::missing('hits'))),
+            hits: self::map($attributes['hits'] ?? [], static fn ($item) => self::object($item, self::hydrateHit(...))),
         );
     }
 
     public function toArray(): array
     {
         return [
-            'hits' => array_map(static fn ($item) => $item->toArray(), $this->hits),
+            'hits' => self::exportList($this->hits),
         ];
     }
 

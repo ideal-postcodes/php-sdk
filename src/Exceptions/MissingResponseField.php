@@ -7,8 +7,7 @@ namespace IdealPostcodes\Exceptions;
 use UnexpectedValueException;
 
 /**
- * A success response without a field the SDK's types require, such as an API
- * change the spec does not yet describe.
+ * @deprecated Never thrown: a missing field hydrates as null. Kept so existing catch blocks still resolve.
  */
 final class MissingResponseField extends UnexpectedValueException implements IdealPostcodesException
 {

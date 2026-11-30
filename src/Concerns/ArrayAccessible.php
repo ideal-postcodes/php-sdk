@@ -6,7 +6,6 @@ namespace IdealPostcodes\Concerns;
 
 use BadMethodCallException;
 use IdealPostcodes\Contracts\ResponseContract;
-use IdealPostcodes\Exceptions\MissingResponseField;
 
 /**
  * Read-only array access and JSON serialisation over `toArray()`.
@@ -45,9 +44,100 @@ trait ArrayAccessible
         return $this->toArray();
     }
 
-    private static function missing(string $field): MissingResponseField
+    // Hydration never throws: the types are the spec's promise to PHPStan and IDEs, and
+    // these helpers pass through whatever the API sent when it breaks that promise.
+
+    /**
+     * Hydrate an object or union from its array form; anything else passes through.
+     *
+     * @template TIn of array
+     * @template TOut
+     *
+     * @param  TIn|null  $value
+     * @param  callable(TIn): TOut  $from
+     * @return ($value is null ? null : TOut)
+     */
+    private static function object(mixed $value, callable $from): mixed
     {
-        return new MissingResponseField(self::class, $field);
+        return is_array($value) ? $from($value) : $value; // @phpstan-ignore function.alreadyNarrowedType, return.type
+    }
+
+    /**
+     * Map a list; anything else passes through.
+     *
+     * @template TIn
+     * @template TOut
+     *
+     * @param  list<TIn>  $value
+     * @param  callable(TIn): TOut  $map
+     * @return list<TOut>
+     */
+    private static function map(mixed $value, callable $map): mixed
+    {
+        return is_array($value) ? array_map($map, $value) : $value; // @phpstan-ignore function.alreadyNarrowedType, return.type
+    }
+
+    /**
+     * An object's array form; anything else passes through.
+     *
+     * @template TShape of array<mixed>
+     *
+     * @param  ResponseContract<TShape>  $value
+     * @return TShape
+     */
+    private static function export(mixed $value): mixed
+    {
+        return $value instanceof ResponseContract ? $value->toArray() : $value; // @phpstan-ignore instanceof.alwaysTrue, return.type
+    }
+
+    /**
+     * A list of objects in array form; anything else passes through.
+     *
+     * @template TShape of array<mixed>
+     *
+     * @param  list<ResponseContract<TShape>>  $value
+     * @return list<TShape>
+     */
+    private static function exportList(mixed $value): mixed
+    {
+        return is_array($value) ? array_map(static fn (mixed $item): mixed => $item instanceof ResponseContract ? $item->toArray() : $item, $value) : $value; // @phpstan-ignore function.alreadyNarrowedType, instanceof.alwaysTrue, return.type
+    }
+
+    // The scalar helpers convert as PHP's weak typing does, and only where nothing is lost.
+
+    /**
+     * An integer field sent as a whole float or numeric string, converted. `2.5` stays raw.
+     *
+     * @return int
+     */
+    private static function int(mixed $value): mixed
+    {
+        $number = is_string($value) && is_numeric($value) ? $value + 0 : $value;
+        if (is_int($number)) {
+            return $number;
+        }
+
+        return is_float($number) && is_finite($number) && $number === (float) (int) $number ? (int) $number : $value; // @phpstan-ignore return.type
+    }
+
+    /**
+     * A number field sent as an integer or numeric string, converted.
+     *
+     * @return float
+     */
+    private static function float(mixed $value): mixed
+    {
+        return is_int($value) || (is_string($value) && is_numeric($value)) ? (float) $value : $value; // @phpstan-ignore return.type
+    }
+
+    /**
+     * A string field sent as a number, converted. A bool stays raw.
+     *
+     * @return string
+     */
+    private static function string(mixed $value): mixed
+    {
+        return is_int($value) || is_float($value) ? (string) $value : $value; // @phpstan-ignore return.type
     }
 
     /**

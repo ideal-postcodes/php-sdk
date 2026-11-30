@@ -30,10 +30,19 @@ final class AddressResult implements ResponseContract
          *
          * @var list<AddressListItem>
          */
-        public readonly array $hits,
-        public readonly int $total,
-        public readonly int $limit,
-        public readonly int $page,
+        public readonly mixed $hits,
+        /**
+         * @var int
+         */
+        public readonly mixed $total,
+        /**
+         * @var int
+         */
+        public readonly mixed $limit,
+        /**
+         * @var int
+         */
+        public readonly mixed $page,
     ) {}
 
     /**
@@ -42,17 +51,17 @@ final class AddressResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            hits: array_map(static fn ($item) => AddressListItem::from($item), ($attributes['hits'] ?? throw self::missing('hits'))),
-            total: $attributes['total'] ?? throw self::missing('total'),
-            limit: $attributes['limit'] ?? throw self::missing('limit'),
-            page: $attributes['page'] ?? throw self::missing('page'),
+            hits: self::map($attributes['hits'] ?? [], static fn ($item) => self::object($item, AddressListItem::from(...))),
+            total: self::int($attributes['total'] ?? null),
+            limit: self::int($attributes['limit'] ?? null),
+            page: self::int($attributes['page'] ?? null),
         );
     }
 
     public function toArray(): array
     {
         return [
-            'hits' => array_map(static fn ($item) => $item->toArray(), $this->hits),
+            'hits' => self::exportList($this->hits),
             'total' => $this->total,
             'limit' => $this->limit,
             'page' => $this->page,

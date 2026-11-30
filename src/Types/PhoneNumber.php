@@ -28,35 +28,49 @@ final class PhoneNumber implements ResponseContract
         /**
          * @var true
          */
-        public readonly bool $valid,
+        public readonly mixed $valid,
         /**
          * Phone number formatted to local standard
+         *
+         * @var string
          */
-        public readonly string $nationalFormat,
+        public readonly mixed $nationalFormat,
         /**
          * Phone number formatted to international standard
+         *
+         * @var string
          */
-        public readonly string $internationalFormat,
+        public readonly mixed $internationalFormat,
         /**
          * Country code in 3 letter ISO format
+         *
+         * @var string
          */
-        public readonly string $isoCountry,
+        public readonly mixed $isoCountry,
         /**
          * Country code in 2 letter ISO format
+         *
+         * @var string
          */
-        public readonly string $isoCountry2,
+        public readonly mixed $isoCountry2,
         /**
          * Full country name
+         *
+         * @var string
          */
-        public readonly string $country,
+        public readonly mixed $country,
         /**
          * Representation of current phone carrier information like network code, name, country, network type
+         *
+         * @var Carrier|null
          */
-        public readonly ?Carrier $currentCarrier,
+        public readonly mixed $currentCarrier,
         /**
          * Representation of original phone carrier information like network code, name, country, network type
+         *
+         * @var Carrier|null
          */
-        public readonly ?Carrier $originalCarrier,
+        public readonly mixed $originalCarrier,
     ) {}
 
     /**
@@ -65,14 +79,14 @@ final class PhoneNumber implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            valid: $attributes['valid'] ?? throw self::missing('valid'),
-            nationalFormat: $attributes['national_format'] ?? throw self::missing('national_format'),
-            internationalFormat: $attributes['international_format'] ?? throw self::missing('international_format'),
-            isoCountry: $attributes['iso_country'] ?? throw self::missing('iso_country'),
-            isoCountry2: $attributes['iso_country_2'] ?? throw self::missing('iso_country_2'),
-            country: $attributes['country'] ?? throw self::missing('country'),
-            currentCarrier: ($attributes['current_carrier'] ?? null) === null ? null : Carrier::from($attributes['current_carrier']),
-            originalCarrier: ($attributes['original_carrier'] ?? null) === null ? null : Carrier::from($attributes['original_carrier']),
+            valid: $attributes['valid'] ?? null,
+            nationalFormat: self::string($attributes['national_format'] ?? null),
+            internationalFormat: self::string($attributes['international_format'] ?? null),
+            isoCountry: self::string($attributes['iso_country'] ?? null),
+            isoCountry2: self::string($attributes['iso_country_2'] ?? null),
+            country: self::string($attributes['country'] ?? null),
+            currentCarrier: self::object($attributes['current_carrier'] ?? null, Carrier::from(...)),
+            originalCarrier: self::object($attributes['original_carrier'] ?? null, Carrier::from(...)),
         );
     }
 
@@ -85,8 +99,8 @@ final class PhoneNumber implements ResponseContract
             'iso_country' => $this->isoCountry,
             'iso_country_2' => $this->isoCountry2,
             'country' => $this->country,
-            'current_carrier' => $this->currentCarrier === null ? null : $this->currentCarrier->toArray(),
-            'original_carrier' => $this->originalCarrier === null ? null : $this->originalCarrier->toArray(),
+            'current_carrier' => $this->currentCarrier === null ? null : self::export($this->currentCarrier),
+            'original_carrier' => $this->originalCarrier === null ? null : self::export($this->originalCarrier),
         ];
     }
 }

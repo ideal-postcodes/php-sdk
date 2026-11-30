@@ -12,7 +12,10 @@ use JsonSerializable;
  * return the API's own field names, so `$address->line1` and
  * `$address['line_1']` are the same value.
  *
- * @template TArray of array
+ * Covariant so a union of response classes exports as the union of their shapes.
+ * The `ArrayAccess` write position never takes a value: `offsetSet()` always throws.
+ *
+ * @template-covariant TArray of array
  *
  * @extends ArrayAccess<key-of<TArray>, value-of<TArray>>
  */

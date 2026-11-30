@@ -26,20 +26,28 @@ final class Config implements ResponseContract
     private function __construct(
         /**
          * Timestamp for when the config was last updated
+         *
+         * @var string
          */
-        public readonly string $updatedAt,
+        public readonly mixed $updatedAt,
         /**
          * Timestamp for when the config was created
+         *
+         * @var string
          */
-        public readonly string $createdAt,
+        public readonly mixed $createdAt,
         /**
          * A unique name to identify the configuration payload
+         *
+         * @var string
          */
-        public readonly string $name,
+        public readonly mixed $name,
         /**
          * A serialised payload of up to `65536` characters
+         *
+         * @var string
          */
-        public readonly string $payload,
+        public readonly mixed $payload,
     ) {}
 
     /**
@@ -48,10 +56,10 @@ final class Config implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            updatedAt: $attributes['updatedAt'] ?? throw self::missing('updatedAt'),
-            createdAt: $attributes['createdAt'] ?? throw self::missing('createdAt'),
-            name: $attributes['name'] ?? throw self::missing('name'),
-            payload: $attributes['payload'] ?? throw self::missing('payload'),
+            updatedAt: self::string($attributes['updatedAt'] ?? null),
+            createdAt: self::string($attributes['createdAt'] ?? null),
+            name: self::string($attributes['name'] ?? null),
+            payload: self::string($attributes['payload'] ?? null),
         );
     }
 

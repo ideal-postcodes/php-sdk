@@ -28,18 +28,22 @@ final class AddressSuggestion implements ResponseContract
     private function __construct(
         /**
          * Globally unique internally generated identifier for an address
+         *
+         * @var string
          */
-        public readonly string $id,
+        public readonly mixed $id,
         /**
          * Address Suggestion to be displayed to the user
+         *
+         * @var string
          */
-        public readonly string $suggestion,
+        public readonly mixed $suggestion,
         /**
          * Always an empty object (`{}`). Retrieve the full address with `id`
          *
          * @var array<string, mixed>
          */
-        public readonly array $urls,
+        public readonly mixed $urls,
     ) {}
 
     /**
@@ -48,9 +52,9 @@ final class AddressSuggestion implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            id: $attributes['id'] ?? throw self::missing('id'),
-            suggestion: $attributes['suggestion'] ?? throw self::missing('suggestion'),
-            urls: $attributes['urls'] ?? throw self::missing('urls'),
+            id: self::string($attributes['id'] ?? null),
+            suggestion: self::string($attributes['suggestion'] ?? null),
+            urls: $attributes['urls'] ?? [],
         );
     }
 

@@ -31,18 +31,27 @@ final class PostcodeResponse implements ResponseContract
          *
          * @var list<AddressListItem>
          */
-        public readonly array $result,
+        public readonly mixed $result,
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
-        public readonly int $page,
-        public readonly int $limit,
-        public readonly int $total,
+        public readonly mixed $message,
+        /**
+         * @var int
+         */
+        public readonly mixed $page,
+        /**
+         * @var int
+         */
+        public readonly mixed $limit,
+        /**
+         * @var int
+         */
+        public readonly mixed $total,
     ) {}
 
     /**
@@ -51,19 +60,19 @@ final class PostcodeResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            result: array_map(static fn ($item) => AddressListItem::from($item), ($attributes['result'] ?? throw self::missing('result'))),
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            page: $attributes['page'] ?? throw self::missing('page'),
-            limit: $attributes['limit'] ?? throw self::missing('limit'),
-            total: $attributes['total'] ?? throw self::missing('total'),
+            result: self::map($attributes['result'] ?? [], static fn ($item) => self::object($item, AddressListItem::from(...))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            page: self::int($attributes['page'] ?? null),
+            limit: self::int($attributes['limit'] ?? null),
+            total: self::int($attributes['total'] ?? null),
         );
     }
 
     public function toArray(): array
     {
         return [
-            'result' => array_map(static fn ($item) => $item->toArray(), $this->result),
+            'result' => self::exportList($this->result),
             'code' => $this->code,
             'message' => $this->message,
             'page' => $this->page,

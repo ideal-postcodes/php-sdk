@@ -30,11 +30,13 @@ final class LicenseesResult implements ResponseContract
         /**
          * @var list<Licensee>
          */
-        public readonly array $licensees,
+        public readonly mixed $licensees,
         /**
          * Returns true if there are more licensees listed after the maximum number of results as implied by `limit`
+         *
+         * @var bool
          */
-        public readonly bool $hasMore,
+        public readonly mixed $hasMore,
     ) {}
 
     /**
@@ -43,15 +45,15 @@ final class LicenseesResult implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            licensees: array_map(static fn ($item) => Licensee::from($item), ($attributes['licensees'] ?? throw self::missing('licensees'))),
-            hasMore: $attributes['hasMore'] ?? throw self::missing('hasMore'),
+            licensees: self::map($attributes['licensees'] ?? [], static fn ($item) => self::object($item, Licensee::from(...))),
+            hasMore: $attributes['hasMore'] ?? null,
         );
     }
 
     public function toArray(): array
     {
         return [
-            'licensees' => array_map(static fn ($item) => $item->toArray(), $this->licensees),
+            'licensees' => self::exportList($this->licensees),
             'hasMore' => $this->hasMore,
         ];
     }

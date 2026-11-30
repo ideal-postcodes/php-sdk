@@ -29,15 +29,17 @@ final class GbrResolveAddressResponse implements ResponseContract
         /**
          * @var 2000
          */
-        public readonly int $code,
+        public readonly mixed $code,
         /**
          * @var 'Success'
          */
-        public readonly string $message,
+        public readonly mixed $message,
         /**
          * The standard Ideal Postcodes address, which maps both UK and International addresses.
+         *
+         * @var Address
          */
-        public readonly Address $result,
+        public readonly mixed $result,
     ) {}
 
     /**
@@ -46,9 +48,9 @@ final class GbrResolveAddressResponse implements ResponseContract
     public static function from(array $attributes): self
     {
         return new self(
-            code: $attributes['code'] ?? throw self::missing('code'),
-            message: $attributes['message'] ?? throw self::missing('message'),
-            result: Address::from(($attributes['result'] ?? throw self::missing('result'))),
+            code: $attributes['code'] ?? null,
+            message: $attributes['message'] ?? null,
+            result: self::object($attributes['result'] ?? null, Address::from(...)),
         );
     }
 
@@ -57,7 +59,7 @@ final class GbrResolveAddressResponse implements ResponseContract
         return [
             'code' => $this->code,
             'message' => $this->message,
-            'result' => $this->result->toArray(),
+            'result' => self::export($this->result),
         ];
     }
 }
