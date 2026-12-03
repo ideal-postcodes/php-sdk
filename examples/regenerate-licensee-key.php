@@ -6,8 +6,8 @@ use IdealPostcodes\IdealPostcodes;
 
 require __DIR__.'/../vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->regenerateLicenseeKey('ak_test', '56a11209ebe230380bf104c3');
+$response = $client->regenerateLicenseeKey('ak_test', 'YOUR_LICENSEE_ID');
 
 echo 'New licensee key: ', $response->result->key, PHP_EOL;

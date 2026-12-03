@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace IdealPostcodes;
 
+use Http\Discovery\Exception as DiscoveryException;
 use Http\Discovery\Psr17FactoryDiscovery;
 use Http\Discovery\Psr18ClientDiscovery;
+use IdealPostcodes\Exceptions\MissingHttpClient;
 use IdealPostcodes\Transporters\HttpTransporter;
 use IdealPostcodes\ValueObjects\BaseUri;
 use Psr\Http\Client\ClientInterface;
@@ -121,10 +123,18 @@ final class Factory
             throw new \InvalidArgumentException('An API key is required. Pass it to IdealPostcodes::client() or Factory::withApiKey().');
         }
 
+        try {
+            $httpClient = $this->httpClient ?? Psr18ClientDiscovery::find();
+            $requestFactory = $this->requestFactory ?? Psr17FactoryDiscovery::findRequestFactory();
+            $streamFactory = $this->streamFactory ?? Psr17FactoryDiscovery::findStreamFactory();
+        } catch (DiscoveryException $exception) {
+            throw new MissingHttpClient($exception);
+        }
+
         $transporter = new HttpTransporter(
-            client: $this->httpClient ?? Psr18ClientDiscovery::find(),
-            requestFactory: $this->requestFactory ?? Psr17FactoryDiscovery::findRequestFactory(),
-            streamFactory: $this->streamFactory ?? Psr17FactoryDiscovery::findStreamFactory(),
+            client: $httpClient,
+            requestFactory: $requestFactory,
+            streamFactory: $streamFactory,
             baseUri: BaseUri::from($this->baseUri ?? self::DEFAULT_BASE_URI),
             credentials: new Credentials($apiKey, $this->managementKey),
             headers: $this->headersWithUserAgent(),

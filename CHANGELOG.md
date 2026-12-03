@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.4 (2026-12-03)
+
+### Bug Fixes
+
+* Regenerate from the spec, UK suggestion first in hits
+* Throw MissingHttpClient, naming a client to install, when no HTTP client is found
+* SDK audit 2026-12-02 PHP findings
+
 ## 0.1.3 (2026-11-30)
 
 ### Bug Fixes

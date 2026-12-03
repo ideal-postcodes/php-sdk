@@ -16,7 +16,7 @@ use IdealPostcodes\Contracts\ResponseContract;
  *
  * @phpstan-import-type AddressSuggestionArray from AddressSuggestion
  * @phpstan-import-type UkAddressSuggestionArray from UkAddressSuggestion
- * @phpstan-type AutocompleteResultArray array{hits: list<AddressSuggestionArray|UkAddressSuggestionArray>}
+ * @phpstan-type AutocompleteResultArray array{hits: list<UkAddressSuggestionArray|AddressSuggestionArray>}
  *
  * @implements ResponseContract<AutocompleteResultArray>
  */
@@ -27,7 +27,9 @@ final class AutocompleteResult implements ResponseContract
 
     private function __construct(
         /**
-         * @var list<AddressSuggestion|UkAddressSuggestion>
+         * UK hits (the default `GBR` context) take the UK Address Suggestion shape, with `udprn`, optional `umprn` and populated `urls`. Hits in other contexts take the Address Suggestion shape, whose `urls` is empty.
+         *
+         * @var list<UkAddressSuggestion|AddressSuggestion>
          */
         public readonly mixed $hits,
     ) {}
@@ -50,9 +52,9 @@ final class AutocompleteResult implements ResponseContract
     }
 
     /**
-     * @param  AddressSuggestionArray|UkAddressSuggestionArray  $value
+     * @param  UkAddressSuggestionArray|AddressSuggestionArray  $value
      */
-    private static function hydrateHit(array $value): AddressSuggestion|UkAddressSuggestion
+    private static function hydrateHit(array $value): UkAddressSuggestion|AddressSuggestion
     {
         if (self::matches($value, [], ['id', 'suggestion', 'udprn', 'urls'])) {
             /** @var UkAddressSuggestionArray $variant */

@@ -6,7 +6,7 @@ use IdealPostcodes\IdealPostcodes;
 
 require __DIR__.'/../vendor/autoload.php';
 
-$client = IdealPostcodes::client('ak_test', 'uk_test');
+$client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
 $response = $client->listConfigs('ak_test');
 
