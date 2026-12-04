@@ -2,7 +2,7 @@
 
 # Ideal Postcodes PHP SDK
 
-Typed calls to the Ideal Postcodes API over any PSR-18 HTTP client. PHP 8.2 or later.
+Typed calls to the Ideal Postcodes API over any PSR-18 HTTP client. PHP 8.3 or later.
 
 ```bash
 composer require ideal-postcodes/sdk

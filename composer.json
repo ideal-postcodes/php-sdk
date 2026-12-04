@@ -27,7 +27,7 @@
         "issues": "https://github.com/ideal-postcodes/feedback/issues"
     },
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "ext-json": "*",
         "php-http/discovery": "^1.20",
         "psr/http-client": "^1.0",
