@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+### Features
+
+* Release as 0.2.0, the version the Symfony bundle and Laravel package require
+
 ## 0.1.6 (2026-12-04)
 
 ### Features
