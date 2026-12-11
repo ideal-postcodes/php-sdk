@@ -7,7 +7,7 @@ namespace IdealPostcodes;
 final class IdealPostcodes
 {
     /** The SDK version, sent as the User-Agent. */
-    public const VERSION = '0.2.0'; // x-release-please-version
+    public const VERSION = '0.2.1'; // x-release-please-version
 
     /**
      * The SDK and PHP versions, as sent in the User-Agent.
@@ -21,8 +21,9 @@ final class IdealPostcodes
 
     /**
      * Create a client with an API key and, for account operations, a Management Key.
+     * An empty or `false` Management Key, such as an unset `getenv()`, means none.
      */
-    public static function client(string $apiKey, ?string $managementKey = null): Client
+    public static function client(string $apiKey, string|false|null $managementKey = null): Client
     {
         return self::factory()
             ->withApiKey($apiKey)

@@ -8,6 +8,6 @@ require __DIR__.'/../vendor/autoload.php';
 
 $client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_ID');
+$response = $client->deleteLicensee('ak_test', 'YOUR_LICENSEE_KEY');
 
 echo 'Deleted: ', $response->result->deleted, PHP_EOL;

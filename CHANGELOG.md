@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.1 (2026-12-11)
+
+### Bug Fixes
+
+* Unset Management Key, MissingApiKey and PHP setup guide fixes
+
 ## 0.2.0 (2026-12-08)
 
 ### Features

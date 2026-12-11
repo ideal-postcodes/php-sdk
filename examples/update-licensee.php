@@ -8,8 +8,8 @@ require __DIR__.'/../vendor/autoload.php';
 
 $client = IdealPostcodes::client('ak_test', getenv('IDPC_MANAGEMENT_KEY') ?: null);
 
-$response = $client->updateLicensee('ak_test', 'YOUR_LICENSEE_ID', [
-    'name' => 'Acme Limited',
+$response = $client->updateLicensee('ak_test', 'YOUR_LICENSEE_KEY', [
+    'whitelist' => ['https://www.example.com'],
 ]);
 
-echo $response->result->name, PHP_EOL;
+echo implode(', ', $response->result->whitelist), PHP_EOL;
