@@ -47,13 +47,13 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'DNK'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'DK'
          */
@@ -77,7 +77,7 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $line2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'da'
          */
@@ -155,7 +155,7 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $nedlagt,
         /**
-         * Four digit street identifier.
+         * Four-digit street identifier.
          *
          * @var string
          */
@@ -311,7 +311,7 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $ddknKm10,
         /**
-         * Four digit identifier of the municipality in which the address is located.
+         * Four-digit identifier of the municipality in which the address is located.
          *
          * @var string
          */
@@ -335,7 +335,7 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $landsdelsnavn,
         /**
-         * Four digit identifier of the region in which the address is located.
+         * Four-digit identifier of the region in which the address is located.
          *
          * @var string
          */
@@ -431,7 +431,7 @@ final class SdfiAddress implements ResponseContract
          */
         public readonly mixed $politikredsnavn,
         /**
-         * Four digit identifier of the judicial district in which the address is located.
+         * Four-digit identifier of the judicial district in which the address is located.
          *
          * @var string
          */

@@ -54,19 +54,19 @@ final class FodbosaAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'BEL'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'BE'
          */
         public readonly mixed $countryIso2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'de'|'fr'|'nl'
          */

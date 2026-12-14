@@ -14,6 +14,8 @@ use IdealPostcodes\Contracts\ResponseContract;
 /**
  * No Address Match
  *
+ * Returned only when the input is too short to search or the search finds no candidate. Free. Weak input usually returns an Address Match with low scores instead.
+ *
  * @phpstan-type GbrCleanseNoMatchArray array{query: string, match: array<string, mixed>|null, count: 0, fit: 0, confidence: 0, organisation_match: 'NO_MATCH', premise_match: 'NO_MATCH', postcode_match: 'NO_MATCH', thoroughfare_match: 'NO_MATCH', locality_match: 'NO_MATCH', post_town_match: 'NO_MATCH'}
  *
  * @implements ResponseContract<GbrCleanseNoMatchArray>
@@ -25,50 +27,68 @@ final class GbrCleanseNoMatch implements ResponseContract
 
     private function __construct(
         /**
-         * Originally submitted query
+         * Always an empty string on a no-match
          *
          * @var string
          */
         public readonly mixed $query,
         /**
-         * Nearest matching address
+         * Always null. The input was too short to search or the search found no candidate
          *
          * @var array<string, mixed>|null
          */
         public readonly mixed $match,
         /**
+         * Always 0
+         *
          * @var 0
          */
         public readonly mixed $count,
         /**
+         * Always 0
+         *
          * @var 0
          */
         public readonly mixed $fit,
         /**
+         * Always 0
+         *
          * @var 0
          */
         public readonly mixed $confidence,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $organisationMatch,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $premiseMatch,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $postcodeMatch,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $thoroughfareMatch,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $localityMatch,
         /**
+         * Always NO_MATCH
+         *
          * @var 'NO_MATCH'
          */
         public readonly mixed $postTownMatch,

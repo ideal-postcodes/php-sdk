@@ -52,13 +52,13 @@ final class Place implements ResponseContract
          */
         public readonly mixed $descriptiveName,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var string
          */
         public readonly mixed $countryIso,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */

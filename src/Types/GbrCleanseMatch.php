@@ -26,67 +26,67 @@ final class GbrCleanseMatch implements ResponseContract
 
     private function __construct(
         /**
-         * Originally submitted query
+         * The address searched, which is your query with any `postcode`, `post_town` or `county` from the request appended
          *
          * @var string
          */
         public readonly mixed $query,
         /**
-         * Nearest matching address
+         * The nearest address. Weak or nonsense input still returns one, so check `confidence` and `fit` before using it
          *
          * @var Address
          */
         public readonly mixed $match,
         /**
-         * The number of addresses we matched to the input. We return the closest match by default.
+         * The number of candidate addresses the search considered, up to 10. Cleanse returns the closest one.
          *
          * @var int
          */
         public readonly mixed $count,
         /**
-         * A score represented as a number between 1 and 0. Fit compares the address elements present in your query against the matching address elements. It does not incorporate elements you have not presented in the score. Fit and `confidence` are usually equal. Base decisions on `confidence`.
+         * The share of your input found in the matched address, from 0 to 1. Words the address does not explain lower it, so a wrong address scores a low fit. Elements you leave out do not lower it. Read it alongside `confidence`: a correct address given with little detail and a wrong address can have similar confidence, but the wrong one has the lower fit.
          *
          * @var float
          */
         public readonly mixed $fit,
         /**
-         * A confidence score represented as a number between 1 and 0. 1 indicates a full match. 0 indicates no complete matching elements.
+         * The share of the matched address that your input confirms, from 0 to 1. Each incorrect, missing or misspelt element lowers it, so an input without a postcode or post town scores lower even when the address is right. It is also lowered when another address matches the input nearly as well. 0 means no element of the matched address appears in the input: the address is a guess, but it is still returned and still costs a lookup.
          *
          * @var float
          */
         public readonly mixed $confidence,
         /**
-         * Match indicator for the organisation
+         * How closely the organisation of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
         public readonly mixed $organisationMatch,
         /**
-         * Match indicator for the premise
+         * How closely the premise of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
         public readonly mixed $premiseMatch,
         /**
-         * Match indicator for the postcode
+         * How closely the postcode of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
         public readonly mixed $postcodeMatch,
         /**
-         * Match indicator for the street
+         * How closely the street of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
         public readonly mixed $thoroughfareMatch,
         /**
-         * Match indicator for the locality
+         * How closely the locality of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */
         public readonly mixed $localityMatch,
         /**
-         * Match indicator for the post_town
+         * How closely the post town of the matched address appears in the input. FULL: appears in the input in full. PARTIAL: appears with small differences, such as an abbreviation or a typo. INCORRECT: only a trace appears in the input. MISSING: does not appear in the input. NA: the matched address has no such element.
          *
          * @var 'FULL'|'PARTIAL'|'INCORRECT'|'MISSING'|'NA'
          */

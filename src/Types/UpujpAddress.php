@@ -59,19 +59,19 @@ final class UpujpAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'JPN'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'JP'
          */
         public readonly mixed $countryIso2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'ja'|'en'
          */
@@ -437,7 +437,7 @@ final class UpujpAddress implements ResponseContract
          */
         public readonly mixed $strToAlph,
         /**
-         * Indicates whether the address range for this street contains even numbers, odd numbers, or both.
+         * Indicates whether the address range for this street contains even numbers, odd numbers or both.
          *
          * @var string|float
          */

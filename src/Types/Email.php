@@ -25,6 +25,8 @@ final class Email implements ResponseContract
 
     private function __construct(
         /**
+         * `not_deliverable` when the address was found not to accept email, otherwise `deliverable`. Agrees with `deliverable`
+         *
          * @var 'deliverable'|'not_deliverable'
          */
         public readonly mixed $result,
@@ -47,7 +49,7 @@ final class Email implements ResponseContract
          */
         public readonly mixed $free,
         /**
-         * Returns `true` if email address represents an organisational role like `admin`, `support`, `postmaster` etc
+         * Returns `true` if the address belongs to a role rather than a person, such as `admin`, `support` or `postmaster`
          *
          * @var bool
          */

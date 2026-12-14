@@ -14,7 +14,7 @@ use IdealPostcodes\Contracts\ResponseContract;
 /**
  * API Key Automated Topup
  *
- * Automated topup status
+ * Automated top-up status
  *
  * @phpstan-type ApiKeyAutomatedTopupArray array{enabled: bool}
  *

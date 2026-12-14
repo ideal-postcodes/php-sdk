@@ -25,19 +25,19 @@ final class AvailableContext implements ResponseContract
 
     private function __construct(
         /**
-         * 3 letter ISO code
+         * 3-letter ISO code
          *
          * @var string
          */
         public readonly mixed $iso3,
         /**
-         * 2 letter ISO code
+         * 2-letter ISO code
          *
          * @var string
          */
         public readonly mixed $iso2,
         /**
-         * Country descriptor to show in Address Finder
+         * Country descriptor to show in an address autocomplete widget
          *
          * @var string
          */

@@ -25,6 +25,8 @@ final class UnknownEmail implements ResponseContract
 
     private function __construct(
         /**
+         * `unknown`: the address could not be checked. Every other field is null and `suggestions` is empty
+         *
          * @var 'unknown'
          */
         public readonly mixed $result,

@@ -47,19 +47,19 @@ final class BanAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'FRA'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'FR'
          */
         public readonly mixed $countryIso2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'fr'
          */
@@ -71,7 +71,7 @@ final class BanAddress implements ResponseContract
          */
         public readonly mixed $address,
         /**
-         * First address line (house number, suffix, and street name).
+         * First address line (house number, suffix and street name).
          *
          * @var string|null
          */

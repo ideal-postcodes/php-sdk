@@ -45,13 +45,13 @@ final class KartverketAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'NOR'|'SJM'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'NO'|'SJ'
          */
@@ -69,7 +69,7 @@ final class KartverketAddress implements ResponseContract
          */
         public readonly mixed $line2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'no'
          */
@@ -251,7 +251,7 @@ final class KartverketAddress implements ResponseContract
          */
         public readonly mixed $grunnkretsnavn,
         /**
-         * Unique 8 digit identifier of a parish.
+         * Unique 8-digit identifier of a parish.
          *
          * @var string
          */
@@ -269,7 +269,7 @@ final class KartverketAddress implements ResponseContract
          */
         public readonly mixed $organisasjonsnummer,
         /**
-         * 4 digit code for tettsted (urban settlement).
+         * 4-digit code for tettsted (urban settlement).
          *
          * @var string
          */

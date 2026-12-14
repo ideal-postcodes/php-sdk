@@ -91,7 +91,7 @@ final class ApiKeyDetails implements ResponseContract
          */
         public readonly mixed $datasets,
         /**
-         * Automated topup status
+         * Automated top-up status
          *
          * @var ApiKeyAutomatedTopup
          */

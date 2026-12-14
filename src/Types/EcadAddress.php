@@ -39,13 +39,13 @@ final class EcadAddress implements ResponseContract
          */
         public readonly mixed $dataset,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'IRL'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'IE'
          */
@@ -57,7 +57,7 @@ final class EcadAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'en'|'ga'
          */
@@ -189,7 +189,7 @@ final class EcadAddress implements ResponseContract
          */
         public readonly mixed $postCounty,
         /**
-         * The seven character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
+         * The seven-character Eircode has an A65 F4E2 format. The Eircode is a mandatory address element. The last line of a Postal Address will contain the Eircode, displayed with a space. e.g. `A65 F4E2`.
          *
          * @var string
          */
@@ -297,7 +297,7 @@ final class EcadAddress implements ResponseContract
          */
         public readonly mixed $gaeltacht,
         /**
-         * Addresses points can assume one of the following values:
+         * Address points can assume one of the following values:
          *
          * @var string|null
          */

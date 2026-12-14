@@ -65,7 +65,7 @@ final class GeonamesPlace implements ResponseContract
          */
         public readonly mixed $alternatenames,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'en'|'ar'|'as'|'az'|'be'|'bg'|'bn'|'bs'|'ca'|'cs'|'cy'|'da'|'de'|'el'|'es'|'et'|'eu'|'fi'|'fo'|'fr'|'ga'|'gl'|'gn'|'he'|'hi'|'hr'|'hu'|'hy'|'id'|'is'|'it'|'ja'|'ka'|'kk'|'km'|'kn'|'ko'|'lt'|'lv'|'mk'|'mn'|'ms'|'mt'|'my'|'nl'|'no'|'pl'|'pt'|'rm'|'ro'|'ru'|'sk'|'sl'|'sq'|'sr'|'sv'|'ta'|'th'|'tr'|'uk'|'uz'|'vi'|'wa'|'zh'
          */
@@ -83,7 +83,7 @@ final class GeonamesPlace implements ResponseContract
          */
         public readonly mixed $longitude,
         /**
-         * GeoNames single letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed
+         * GeoNames single-letter feature class (http://www.geonames.org/export/codes.html). Only two are indexed
          *
          * @var 'A'|'P'
          */
@@ -95,13 +95,13 @@ final class GeonamesPlace implements ResponseContract
          */
         public readonly mixed $featureCode,
         /**
-         * 2 letter ISO country code. Empty string if not available
+         * 2-letter ISO country code. Empty string if not available
          *
          * @var string
          */
         public readonly mixed $countryCode,
         /**
-         * 3 letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved
+         * 3-letter ISO country code derived from `country_code`. Empty string if the country cannot be resolved
          *
          * @var string
          */
@@ -161,7 +161,7 @@ final class GeonamesPlace implements ResponseContract
          */
         public readonly mixed $admin4Code,
         /**
-         * Population at place. Represented as a string as it can be larger than a 32 bit integer
+         * Population at place. Represented as a string as it can be larger than a 32-bit integer
          *
          * @var string
          */

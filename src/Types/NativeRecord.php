@@ -37,7 +37,8 @@ namespace IdealPostcodes\Types;
  * @phpstan-import-type BevAddressArray from BevAddress
  * @phpstan-import-type BanAddressArray from BanAddress
  * @phpstan-import-type SwtAddressArray from SwtAddress
- * @phpstan-type NativeRecordArray PafAddressArray|MrAddressArray|NybAddressArray|PafaAddressArray|PafwAddressArray|AbAddressArray|AbpAddressArray|UspsAddressArray|EcadAddressArray|EcafAddressArray|HereAddressArray|GnafAddressArray|KadasterAddressArray|KartverketAddressArray|SdfiAddressArray|CannarAddressArray|FodbosaAddressArray|MoisAddressArray|UpujpAddressArray|BevAddressArray|BanAddressArray|SwtAddressArray|array<string, mixed>
+ * @phpstan-import-type SerpAddressArray from SerpAddress
+ * @phpstan-type NativeRecordArray PafAddressArray|MrAddressArray|NybAddressArray|PafaAddressArray|PafwAddressArray|AbAddressArray|AbpAddressArray|UspsAddressArray|EcadAddressArray|EcafAddressArray|HereAddressArray|GnafAddressArray|KadasterAddressArray|KartverketAddressArray|SdfiAddressArray|CannarAddressArray|FodbosaAddressArray|MoisAddressArray|UpujpAddressArray|BevAddressArray|BanAddressArray|SwtAddressArray|SerpAddressArray|array<string, mixed>
  */
 final class NativeRecord
 {
@@ -64,11 +65,11 @@ final class NativeRecord
     }
 
     /**
-     * @param  PafAddressArray|MrAddressArray|NybAddressArray|PafaAddressArray|PafwAddressArray|AbAddressArray|AbpAddressArray|UspsAddressArray|EcadAddressArray|EcafAddressArray|HereAddressArray|GnafAddressArray|KadasterAddressArray|KartverketAddressArray|SdfiAddressArray|CannarAddressArray|FodbosaAddressArray|MoisAddressArray|UpujpAddressArray|BevAddressArray|BanAddressArray|SwtAddressArray|array<string, mixed>  $value
+     * @param  PafAddressArray|MrAddressArray|NybAddressArray|PafaAddressArray|PafwAddressArray|AbAddressArray|AbpAddressArray|UspsAddressArray|EcadAddressArray|EcafAddressArray|HereAddressArray|GnafAddressArray|KadasterAddressArray|KartverketAddressArray|SdfiAddressArray|CannarAddressArray|FodbosaAddressArray|MoisAddressArray|UpujpAddressArray|BevAddressArray|BanAddressArray|SwtAddressArray|SerpAddressArray|array<string, mixed>  $value
      *
-     * @return PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|array<string, mixed>
+     * @return PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|SerpAddress|array<string, mixed>
      */
-    public static function from(array $value): PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|array
+    public static function from(array $value): PafAddress|MrAddress|NybAddress|PafaAddress|PafwAddress|AbAddress|AbpAddress|UspsAddress|EcadAddress|EcafAddress|HereAddress|GnafAddress|KadasterAddress|KartverketAddress|SdfiAddress|CannarAddress|FodbosaAddress|MoisAddress|UpujpAddress|BevAddress|BanAddress|SwtAddress|SerpAddress|array
     {
         if (self::matches($value, ['dataset' => ['paf']], ['dataset', 'postcode', 'post_town', 'dependant_locality', 'double_dependant_locality', 'thoroughfare', 'dependant_thoroughfare', 'building_number', 'building_name', 'sub_building_name', 'department_name', 'organisation_name', 'udprn', 'postcode_type', 'su_organisation_indicator', 'delivery_point_suffix', 'po_box'])) {
             /** @var PafAddressArray $variant */
@@ -222,6 +223,13 @@ final class NativeRecord
             $variant = $value;
 
             return SwtAddress::from($variant);
+        }
+
+        if (self::matches($value, ['dataset' => ['serp']], ['dataset', 'country', 'country_iso', 'country_iso_2', 'address_line', 'last_line', 'municipality', 'province_code', 'postal_code', 'civic_number', 'unit_number', 'street_name', 'street_type', 'street_direction', 'codes'])) {
+            /** @var SerpAddressArray $variant */
+            $variant = $value;
+
+            return SerpAddress::from($variant);
         }
 
         return $value;

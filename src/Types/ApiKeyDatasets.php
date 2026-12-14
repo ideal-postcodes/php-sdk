@@ -16,7 +16,7 @@ use IdealPostcodes\Contracts\ResponseContract;
  *
  * Indicates which datasets are available and added by default to the address responses
  *
- * @phpstan-type ApiKeyDatasetsArray array{paf: bool, pafa: bool, pafw: bool, mr: bool, nyb: bool, ab: bool, abp?: bool, nip: bool, usps: bool, ecad: bool, ecaf: bool, gnaf: bool, hereap: bool, herehk: bool, herei: bool, herem: bool, heremea: bool, heremeas: bool, herena: bool, hereo: bool, heresa: bool, heret: bool, hereee: bool, herewe: bool, phone: bool, email: bool, kadaster: bool, kartverket: bool, mois: bool, sdfi: bool, cannar: bool, fodbosa: bool, upujp: bool, bev: bool, ban: bool, swt: bool, gbrcleanse: bool, uspscleanse: bool}
+ * @phpstan-type ApiKeyDatasetsArray array{paf: bool, pafa: bool, pafw: bool, mr: bool, nyb: bool, ab: bool, abp?: bool, nip: bool, usps: bool, ecad: bool, ecaf: bool, gnaf: bool, hereap: bool, herehk: bool, herei: bool, herem: bool, heremea: bool, heremeas: bool, herena: bool, hereo: bool, heresa: bool, heret: bool, hereee: bool, herewe: bool, phone: bool, email: bool, kadaster: bool, kartverket: bool, mois: bool, sdfi: bool, cannar: bool, fodbosa: bool, upujp: bool, bev: bool, ban: bool, swt: bool, gbrcleanse: bool, uspscleanse: bool, serp: bool}
  *
  * @implements ResponseContract<ApiKeyDatasetsArray>
  */
@@ -254,6 +254,12 @@ final class ApiKeyDatasets implements ResponseContract
          * @var bool
          */
         public readonly mixed $uspscleanse,
+        /**
+         * Canada: address validation against Canada Post data
+         *
+         * @var bool
+         */
+        public readonly mixed $serp,
     ) {}
 
     /**
@@ -300,6 +306,7 @@ final class ApiKeyDatasets implements ResponseContract
             swt: $attributes['swt'] ?? null,
             gbrcleanse: $attributes['gbrcleanse'] ?? null,
             uspscleanse: $attributes['uspscleanse'] ?? null,
+            serp: $attributes['serp'] ?? null,
         );
     }
 
@@ -343,6 +350,7 @@ final class ApiKeyDatasets implements ResponseContract
             'swt' => $this->swt,
             'gbrcleanse' => $this->gbrcleanse,
             'uspscleanse' => $this->uspscleanse,
+            'serp' => $this->serp,
         ];
 
         if ($this->abp !== null) {

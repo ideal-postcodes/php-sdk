@@ -18,7 +18,7 @@ use IdealPostcodes\Contracts\ResponseContract;
  *
  * Every attribute is always present. The API returns fields with no value as an empty string `""`.
  *
- * The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
+ * The API returns attributes sourced from a one-to-many table (address aliases, site geocodes, locality aliases, street locality aliases) as a single comma-separated string, with one element per related record. Related lists share an ordering, so the nth element of each describes the same record.
  *
  * @phpstan-type GnafAddressArray array{id: string, dataset: 'gnaf', country: 'Australia'|'Cocos (Keeling) Islands'|'Christmas Island'|'Norfolk Island', country_iso: 'AUS'|'CCK'|'CXR'|'NFK', country_iso_2: 'AU'|'CC'|'CX'|'NF', line_1: string, line_2: string, language: 'en', address: string, latitude: string|float|int, longitude: string|float|int, address_detail_pid: string, date_created: string, date_last_modified: string, date_retired: string, building_name: string, lot_number_prefix: string, lot_number: string, lot_number_suffix: string, flat_type_code: string, flat_number_prefix: string, flat_number: string|int, flat_number_suffix: string, level_type_code: string, level_number_prefix: string, level_number: string|int, level_number_suffix: string, number_first_prefix: string, number_first: string|int, number_first_suffix: string, number_last_prefix: string, number_last: string|int, number_last_suffix: string, street_locality_pid: string, alias_principal: string, postcode: string, private_street: string, legal_parcel_id: string, confidence: string|int, level_geocoded_code: int, primary_secondary: string, alias_type_code: string, geocode_type_code: string, default_latitude: string|float|int, default_longitude: string|float|int, address_change_type_code: string, mb_2016_match_code: string, mb_2021_match_code: string, address_type: string, address_site_name: string, geocode_site_name: string, site_geocode_type_code: string, reliability_code: string, site_boundary_extent: string, site_planimetric_accuracy: string, elevation: string, site_longitude: string, site_latitude: string, geocode_type_priority_order: string|int, site_geocode_priority_order: string, locality_name: string, primary_postcode: string, locality_class_code: string, locality_gnaf_reliability_code: string|int, locality_alias_name: string, locality_alias_postcode: string, locality_alias_type_code: string, locality_planimetric_accuracy: string|int, locality_latitude: string|float|int, locality_longitude: string|float|int, mb_2016_code: string, mb_2021_code: string, ps_join_type_code: string, state_name: string, state_abbreviation: string, street_class_code: string, street_name: string, street_type_code: string, street_suffix_code: string, gnaf_street_confidence: string|int, street_locality_gnaf_reliability_code: string|int, street_locality_alias_street_name: string, street_locality_alias_street_type_code: string, street_locality_alias_street_suffix_code: string, street_locality_alias_type_code: string, street_locality_boundary_extent: string|int, street_locality_planimetric_accuracy: string|int, street_locality_latitude: string|float|int, street_locality_longitude: string|float|int, street_type_name: string, street_locality_alias_street_type_name: string}
  *
@@ -47,13 +47,13 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'AUS'|'CCK'|'CXR'|'NFK'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'AU'|'CC'|'CX'|'NF'
          */
@@ -71,7 +71,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $line2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'en'
          */
@@ -95,7 +95,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $longitude,
         /**
-         * The Persistent Identifier is unique to the real world feature this record represents.
+         * The Persistent Identifier is unique to the real-world feature this record represents.
          *
          * @var string
          */
@@ -243,7 +243,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $privateStreet,
         /**
-         * Generic parcel id field derived from the Geoscape Australia's Cadastre parcel where available.
+         * Generic parcel id field derived from Geoscape Australia's Cadastre parcel where available.
          *
          * @var string
          */
@@ -265,7 +265,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $primarySecondary,
         /**
-         * Comma separated alias types for this address (e.g. "Synonym"), one per alias record.
+         * Comma-separated alias types for this address (e.g. "Synonym"), one per alias record.
          *
          * @var string
          */
@@ -315,49 +315,49 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $addressSiteName,
         /**
-         * Comma separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.
+         * Comma-separated identifiers relating to each geocoded site (e.g. "Transformer 75658"), one per site geocode record.
          *
          * @var string
          */
         public readonly mixed $geocodeSiteName,
         /**
-         * Comma separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.
+         * Comma-separated abbreviations for each site geocode feature (e.g. "PRCL") (SAWG 7.4.1), one per site geocode record.
          *
          * @var string
          */
         public readonly mixed $siteGeocodeTypeCode,
         /**
-         * Comma separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).
+         * Comma-separated spatial precision of each site geocode, expressed as a number in the range 1 (unique identification of feature) to 6 (feature associated to region i.e. postcode).
          *
          * @var string
          */
         public readonly mixed $reliabilityCode,
         /**
-         * Comma separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.
+         * Comma-separated measurements (metres) of each site geocode from other geocodes associated with the same address persistent identifier.
          *
          * @var string
          */
         public readonly mixed $siteBoundaryExtent,
         /**
-         * Comma separated planimetric accuracy of each site geocode.
+         * Comma-separated planimetric accuracy of each site geocode.
          *
          * @var string
          */
         public readonly mixed $sitePlanimetricAccuracy,
         /**
-         * Comma separated elevation of each site geocode. This field is not currently populated.
+         * Comma-separated elevation of each site geocode. This field is not currently populated.
          *
          * @var string
          */
         public readonly mixed $elevation,
         /**
-         * Comma separated longitude of each site geocode (GDA2020).
+         * Comma-separated longitude of each site geocode (GDA2020).
          *
          * @var string
          */
         public readonly mixed $siteLongitude,
         /**
-         * Comma separated latitude of each site geocode (GDA2020).
+         * Comma-separated latitude of each site geocode (GDA2020).
          *
          * @var string
          */
@@ -367,7 +367,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $geocodeTypePriorityOrder,
         /**
-         * Comma separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.
+         * Comma-separated priority order of each site geocode type, 1 (most precise) to 29 (least precise), one per site geocode record.
          *
          * @var string
          */
@@ -395,19 +395,19 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $localityGnafReliabilityCode,
         /**
-         * Comma separated alias names for the locality or suburb.
+         * Comma-separated alias names for the locality or suburb.
          *
          * @var string
          */
         public readonly mixed $localityAliasName,
         /**
-         * Comma separated postcodes, one per locality alias.
+         * Comma-separated postcodes, one per locality alias.
          *
          * @var string
          */
         public readonly mixed $localityAliasPostcode,
         /**
-         * Comma separated alias type codes, one per locality alias.
+         * Comma-separated alias type codes, one per locality alias.
          *
          * @var string
          */
@@ -437,7 +437,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $mb2021Code,
         /**
-         * Comma separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-
+         * Comma-separated join type codes, one per primary/secondary link on this address. Each is 1 OR 2 when the root address:-
          *
          * @var string
          */
@@ -487,25 +487,25 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $streetLocalityGnafReliabilityCode,
         /**
-         * Comma separated street alias names. e.g. "Poplar".
+         * Comma-separated street alias names. e.g. "Poplar".
          *
          * @var string
          */
         public readonly mixed $streetLocalityAliasStreetName,
         /**
-         * Comma separated street type codes, one per street alias. e.g. "Place".
+         * Comma-separated street type codes, one per street alias. e.g. "Place".
          *
          * @var string
          */
         public readonly mixed $streetLocalityAliasStreetTypeCode,
         /**
-         * Comma separated street suffix codes, one per street alias. e.g. "West".
+         * Comma-separated street suffix codes, one per street alias. e.g. "West".
          *
          * @var string
          */
         public readonly mixed $streetLocalityAliasStreetSuffixCode,
         /**
-         * Comma separated alias type codes, one per street alias.
+         * Comma-separated alias type codes, one per street alias.
          *
          * @var string
          */
@@ -533,7 +533,7 @@ final class GnafAddress implements ResponseContract
          */
         public readonly mixed $streetTypeName,
         /**
-         * Comma separated abbreviations of the street type, one per street alias. e.g. "St".
+         * Comma-separated abbreviations of the street type, one per street alias. e.g. "St".
          *
          * @var string
          */

@@ -44,7 +44,7 @@ final class Licensee implements ResponseContract
          */
         public readonly mixed $createdAt,
         /**
-         * Licensee individual or organisation name
+         * Licensee individual or company name
          *
          * @var string
          */

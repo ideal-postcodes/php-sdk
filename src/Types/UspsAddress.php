@@ -17,7 +17,7 @@ use IdealPostcodes\Contracts\ResponseContract;
  * The USPS ZIP + 4 record backing a `usps` address.
  * Carries the complete USPS field set for the delivery point, including elements the standard address format does not expose.
  *
- * @phpstan-type UspsAddressArray array{id: string, dataset: 'usps', country: 'American Samoa'|'Federated States of Micronesia'|'Guam'|'Marshall Islands'|'Northern Mariana Islands'|'Palau'|'Puerto Rico'|'United States'|'United States Virgin Islands', country_iso: 'ASM'|'FSM'|'GUM'|'MHL'|'MNP'|'PLW'|'PRI'|'USA'|'VIR', country_iso_2: 'AS'|'FM'|'GU'|'MH'|'MP'|'PR'|'PW'|'US'|'VI', language: 'en', primary_number: string, secondary_number: string, plus_4_code: string, line_1: string, line_2: string, last_line: string, zip_code: string, zip_plus_4_code: string, update_key_number: string, record_type_code: 'G'|'H'|'F'|'S'|'P'|'R'|'M'|'', carrier_route_id: string, street_pre_directional_abbreviation: string, street_name: string, street_suffix_abbreviation: string, street_post_directional_abbreviation: string, building_or_firm_name: string, address_secondary_abbreviation: string, base_alternate_code: 'A'|'B'|'', lacs_status_indicator: ''|'L', government_building_indicator: ''|'A'|'B'|'C'|'D'|'E'|'F'|'G', state_abbreviation: string, state: string, municipality_city_state_key: string, urbanization_city_state_key: string, preferred_last_line_city_state_key: string, county: string, city: string, city_abbreviation: string, preferred_city: string, city_state_name_facility_code: 'B'|'C'|'N'|'P'|'S'|'U'|'Y'|'', zip_classification_code: ''|'M'|'P'|'U', city_state_mailing_name_indicator: string, carrier_route_rate_sortation: string, finance_number: string|float|int, congressional_district_number: string|float|int, county_number: string|float|int}
+ * @phpstan-type UspsAddressArray array{id: string, dataset: 'usps', country: 'American Samoa'|'Federated States of Micronesia'|'Guam'|'Marshall Islands'|'Northern Mariana Islands'|'Palau'|'Puerto Rico'|'United States'|'United States Virgin Islands', country_iso: 'ASM'|'FSM'|'GUM'|'MHL'|'MNP'|'PLW'|'PRI'|'USA'|'VIR', country_iso_2: 'AS'|'FM'|'GU'|'MH'|'MP'|'PR'|'PW'|'US'|'VI', language: 'en', primary_number: string, secondary_number: string, plus_4_code: string, line_1: string, line_2: string, last_line: string, zip_code: string, zip_plus_4_code: string, update_key_number: string, record_type_code: 'G'|'H'|'F'|'S'|'P'|'R'|'M'|'', carrier_route_id: string, street_pre_directional_abbreviation: string, street_name: string, street_suffix_abbreviation: string, street_post_directional_abbreviation: string, building_or_firm_name: string, address_secondary_abbreviation: string, base_alternate_code: 'A'|'B'|'', lacs_status_indicator: ''|'L', government_building_indicator: ''|'A'|'B'|'C'|'D'|'E'|'F'|'G', state_abbreviation: string, state: string, municipality_city_state_key: string, urbanization_city_state_key: string, preferred_last_line_city_state_key: string, county: string, city: string, city_abbreviation: string, preferred_city: string, city_state_name_facility_code: 'B'|'C'|'N'|'P'|'S'|'U'|'Y'|'', zip_classification_code: ''|'M'|'P'|'U', city_state_mailing_name_indicator: string, carrier_route_rate_sortation: string, finance_number: string|int, congressional_district_number: string|int, county_number: string|int}
  *
  * @implements ResponseContract<UspsAddressArray>
  */
@@ -46,37 +46,37 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $country,
         /**
-         * 3 letter country code (ISO 3166-1)
+         * 3-letter country code (ISO 3166-1)
          *
          * @var 'ASM'|'FSM'|'GUM'|'MHL'|'MNP'|'PLW'|'PRI'|'USA'|'VIR'
          */
         public readonly mixed $countryIso,
         /**
-         * 2 letter country code (ISO 3166-1)
+         * 2-letter country code (ISO 3166-1)
          *
          * @var 'AS'|'FM'|'GU'|'MH'|'MP'|'PR'|'PW'|'US'|'VI'
          */
         public readonly mixed $countryIso2,
         /**
-         * Language represented by 2 letter ISO Code (639-1)
+         * Language represented by 2-letter ISO Code (639-1)
          *
          * @var 'en'
          */
         public readonly mixed $language,
         /**
-         * A house, rural route, contract box, or Post Office Box number. The numeric or alphanumeric component of an address preceding the street name. Often referred to as house number.
+         * A house, rural route, contract box or Post Office Box number. The numeric or alphanumeric component of an address preceding the street name. Often referred to as house number.
          *
          * @var string
          */
         public readonly mixed $primaryNumber,
         /**
-         * Number of the sub unit, apartment, suite etc
+         * Number of the subunit, apartment, suite etc
          *
          * @var string
          */
         public readonly mixed $secondaryNumber,
         /**
-         * 4 digit ZIP add-on code.
+         * 4-digit ZIP add-on code.
          *
          * @var string
          */
@@ -94,7 +94,7 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $line2,
         /**
-         * Last line of the address comprising of city, state, zip code and zip+4
+         * Last line of the address comprising city, state, ZIP Code and ZIP+4
          *
          * @var string
          */
@@ -112,19 +112,19 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $zipPlus4Code,
         /**
-         * Field that contains a number that uniquely identifies a record; used to identify the base record to which an add or delete transaction is being directed. The Update Key Number field is used only when applying transactions to the base file; it is not used in address matching and remains fixed for the life of the record. The field is alphanumeric and consists of the database segment code (V1, V2, W1, W2, X1, X2, Y1, Y2, Z1, or Z2) and eight characters containing an alphanumeric value ranging from 00000001 to AAAAAAAA.
+         * Field that contains a number that uniquely identifies a record; used to identify the base record to which an add or delete transaction is being directed. The Update Key Number field is used only when applying transactions to the base file; it is not used in address matching and remains fixed for the life of the record. The field is alphanumeric and consists of the database segment code (V1, V2, W1, W2, X1, X2, Y1, Y2, Z1 or Z2) and eight characters containing an alphanumeric value ranging from 00000001 to AAAAAAAA.
          *
          * @var string
          */
         public readonly mixed $updateKeyNumber,
         /**
-         * An alphabetic value that identifies the type of data in the record. - G = General delivery (5-Digit ZIP, ZIP + 4, and Carrier Route products) - H = High-rise (ZIP + 4 only) - F = Firm (ZIP + 4 only) - S = Street (5-Digit ZIP, ZIP + 4, and Carrier Route products) - P = PO Box (5-Digit ZIP, ZIP + 4, and Carrier Route products) - R = Rural route/contract (5-Digit ZIP, ZIP + 4, and Carrier Route products) - M = Multi-carrier (Carrier Route product only)
+         * An alphabetic value that identifies the type of data in the record. - G = General delivery (5-Digit ZIP, ZIP + 4 and Carrier Route products) - H = High-rise (ZIP + 4 only) - F = Firm (ZIP + 4 only) - S = Street (5-Digit ZIP, ZIP + 4 and Carrier Route products) - P = PO Box (5-Digit ZIP, ZIP + 4 and Carrier Route products) - R = Rural route/contract (5-Digit ZIP, ZIP + 4 and Carrier Route products) - M = Multi-carrier (Carrier Route product only)
          *
          * @var 'G'|'H'|'F'|'S'|'P'|'R'|'M'|''
          */
         public readonly mixed $recordTypeCode,
         /**
-         * A 4 character ID identifying the postal route for the address. The first character indicates the route type. Specifically: - "B" indicates PO Box - "H" indicates highway - "C" indicates city - "G" indicates general - "R" indicates rural
+         * A 4-character ID identifying the postal route for the address. The first character indicates the route type. Specifically: - "B" indicates PO Box - "H" indicates highway - "C" indicates city - "G" indicates general - "R" indicates rural
          *
          * @var string
          */
@@ -136,7 +136,7 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $streetPreDirectionalAbbreviation,
         /**
-         * The official name of a street as assigned by a local governing authority. The Street Name field contains only the street name and does not include directionals (EAST, WEST, etc.) or suffixes (ST, DR, BLVD, etc.). This element may also contain literals, such as PO BOX, GENERAL DELIVERY, USS, PSC, or UNIT.
+         * The official name of a street as assigned by a local governing authority. The Street Name field contains only the street name and does not include directionals (EAST, WEST, etc.) or suffixes (ST, DR, BLVD, etc.). This element may also contain literals, such as PO BOX, GENERAL DELIVERY, USS, PSC or UNIT.
          *
          * @var string
          */
@@ -154,19 +154,19 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $streetPostDirectionalAbbreviation,
         /**
-         * The name of a company, building, apartment complex, shopping center, or other distinguishing secondary address information. This field is normally used with firm and highrise records but may also contain literals such as “Postmaster” or “United States Postal Service.”
+         * The name of a company, building, apartment complex, shopping center or other distinguishing secondary address information. This field is normally used with firm and highrise records but may also contain literals such as “Postmaster” or “United States Postal Service.”
          *
          * @var string
          */
         public readonly mixed $buildingOrFirmName,
         /**
-         * A descriptive code used to identify the type of address secondary range information in the Address Secondary Range field. This code may be useful in address matching, e.g., the secondary address numbers may indicate apartment, suite, or trailer numbers.
+         * A descriptive code used to identify the type of address secondary range information in the Address Secondary Range field. This code may be useful in address matching, e.g., the secondary address numbers may indicate apartment, suite or trailer numbers.
          *
          * @var string
          */
         public readonly mixed $addressSecondaryAbbreviation,
         /**
-         * Code that specifies whether a record is a base (preferred) or alternate record. Base records (represented as "B") can represent a range of addresses or an individual address, such as a firm record, while alternate records (represented as "A") are individual delivery points. Base records are generally preferred over alternate records. Government deliveries will only be listed on alternate records with the appropriate government building indicator (federal, state, or city) set.
+         * Code that specifies whether a record is a base (preferred) or alternate record. Base records (represented as "B") can represent a range of addresses or an individual address, such as a firm record, while alternate records (represented as "A") are individual delivery points. Base records are generally preferred over alternate records. Government deliveries will only be listed on alternate records with the appropriate government building indicator (federal, state or city) set.
          *
          * @var 'A'|'B'|''
          */
@@ -184,13 +184,13 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $governmentBuildingIndicator,
         /**
-         * A 2-character abbreviation for the name of a state, U.S. territory, or armed forces ZIP Code designation. If APO/FPO/DPO, then the state abbreviation will be “AA,” “AE,” or “AP.”
+         * A 2-character abbreviation for the name of a state, U.S. territory or armed forces ZIP Code designation. If APO/FPO/DPO, then the state abbreviation will be “AA,” “AE” or “AP.”
          *
          * @var string
          */
         public readonly mixed $stateAbbreviation,
         /**
-         * Full name of a state, U.S. territory, or armed forces ZIP Code designation.
+         * Full name of a state, U.S. territory or armed forces ZIP Code designation.
          *
          * @var string
          */
@@ -208,7 +208,7 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $urbanizationCityStateKey,
         /**
-         * In the Carrier Route, Five-Digit ZIP Code, Delivery Statistics, and ZIP + 4 products, an index to the City State product record that provides the preferred last-line name for this address range. In the City State product, the preferred last line city/state key contains the key value of a City State product record that has the default preferred or alternate preferred last-line key for a given ZIP Code.
+         * In the Carrier Route, Five-Digit ZIP Code, Delivery Statistics and ZIP + 4 products, an index to the City State product record that provides the preferred last-line name for this address range. In the City State product, the preferred last line city/state key contains the key value of a City State product record that has the default preferred or alternate preferred last-line key for a given ZIP Code.
          *
          * @var string
          */
@@ -238,13 +238,13 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $preferredCity,
         /**
-         * The type of locale identified in the city/state name. The facility may be a USPS facility, such as a post office, station, or branch, or it may be a non-postal place name. City/state name facility codes include the following: - B = Branch - C = Community post office (CPO) - N = Non-postal community name, former USPS facility, or place name - P = Post Office - S = Station - U = Urbanization
+         * The type of locale identified in the city/state name. The facility may be a USPS facility, such as a post office, station or branch, or it may be a non-postal place name. City/state name facility codes include the following: - B = Branch - C = Community post office (CPO) - N = Non-postal community name, former USPS facility or place name - P = Post Office - S = Station - U = Urbanization
          *
          * @var 'B'|'C'|'N'|'P'|'S'|'U'|'Y'|''
          */
         public readonly mixed $cityStateNameFacilityCode,
         /**
-         * A field that describes the type of ZIP area that a 5-digit ZIP Code serves, e.g., a single educational institution, post office boxes only, or a single address that has unusually high mail volume or many different addresses. - M = Military ZIP Code - P = ZIP Code having only Post Office Boxes - U = Unique ZIP Code (ZIP assigned to a single organization) - Blank = Standard ZIP with many addresses assigned to it
+         * A field that describes the type of ZIP area that a 5-digit ZIP Code serves, e.g., a single educational institution, post office boxes only or a single address that has unusually high mail volume or many different addresses. - M = Military ZIP Code - P = ZIP Code having only Post Office Boxes - U = Unique ZIP Code (ZIP assigned to a single organization) - Blank = Standard ZIP with many addresses assigned to it
          *
          * @var ''|'M'|'P'|'U'
          */
@@ -262,21 +262,21 @@ final class UspsAddress implements ResponseContract
          */
         public readonly mixed $carrierRouteRateSortation,
         /**
-         * A code assigned to Postal Service facilities (primarily Post Offices) to collect cost and statistical data and compile revenue and expense data.
+         * A code assigned to Postal Service facilities (primarily Post Offices) to collect cost and statistical data and compile revenue and expense data. Returned as an integer, so leading zeros are dropped: pad to 6 digits to recover the code. An empty string if not available.
          *
-         * @var string|float
+         * @var string|int
          */
         public readonly mixed $financeNumber,
         /**
-         * A standard value identifying a geographic area within the United States served by a member of the U.S. House of Representatives. If Army/Air Force (APO), Fleet Post Office (FPO), or Diplomatic/Defense Post Office (DPO), this field will be blank. If there is only one member of Congress within a state, the code will be "AL" (at large).
+         * A standard value identifying a geographic area within the United States served by a member of the U.S. House of Representatives, returned as an integer, e.g. `12`. An empty string for APO/FPO/DPO addresses and for states with a single at-large member.
          *
-         * @var string|float
+         * @var string|int
          */
         public readonly mixed $congressionalDistrictNumber,
         /**
-         * The Federal Information Processing Standard (FIPS) code assigned to a given county or parish within a state. In Alaska, it identifies a region within the state. If APO/FPO/DPO, and the record type is “S,” “H,” or “F,” the county number will be blank.
+         * The 3-digit Federal Information Processing Standard (FIPS) code of the county or parish within its state. In Alaska it identifies a region within the state. Returned as an integer, so leading zeros are dropped: `61` is FIPS code `061`. Pad to 3 digits to recover the code. An empty string for APO/FPO/DPO addresses whose record type is "S", "H" or "F".
          *
-         * @var string|float
+         * @var string|int
          */
         public readonly mixed $countyNumber,
     ) {}

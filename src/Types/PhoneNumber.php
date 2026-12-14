@@ -26,6 +26,8 @@ final class PhoneNumber implements ResponseContract
 
     private function __construct(
         /**
+         * `true`: the number is a valid phone number, described by the other fields
+         *
          * @var true
          */
         public readonly mixed $valid,
@@ -42,13 +44,13 @@ final class PhoneNumber implements ResponseContract
          */
         public readonly mixed $internationalFormat,
         /**
-         * Country code in 3 letter ISO format
+         * Country code in 3-letter ISO format
          *
          * @var string
          */
         public readonly mixed $isoCountry,
         /**
-         * Country code in 2 letter ISO format
+         * Country code in 2-letter ISO format
          *
          * @var string
          */

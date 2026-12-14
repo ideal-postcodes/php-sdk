@@ -25,6 +25,8 @@ final class InvalidPhoneNumber implements ResponseContract
 
     private function __construct(
         /**
+         * `false`: the number cannot be parsed or is not a valid phone number. Every other field is null
+         *
          * @var false
          */
         public readonly mixed $valid,
@@ -41,13 +43,13 @@ final class InvalidPhoneNumber implements ResponseContract
          */
         public readonly mixed $internationalFormat,
         /**
-         * Country code in 3 letter ISO format
+         * Country code in 3-letter ISO format
          *
          * @var null
          */
         public readonly mixed $isoCountry,
         /**
-         * Country code in 2 letter ISO format
+         * Country code in 2-letter ISO format
          *
          * @var null
          */

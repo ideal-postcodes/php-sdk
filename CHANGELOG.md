@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.2 (2026-12-14)
+
+### Features
+
+* Export C# code samples, SERP records and LicenseeUpdate
+* Add the SERP Canada record and the serp key dataset flag
+
 ## 0.2.1 (2026-12-11)
 
 ### Bug Fixes
